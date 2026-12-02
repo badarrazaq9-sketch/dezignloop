@@ -88,9 +88,13 @@ const brandingSchema = {
 
 
 export default function BrandingPage() {
-  <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(brandingSchema) }}
       />
-  return <BrandingClient />;
+      <BrandingClient />
+    </>
+  );
 }

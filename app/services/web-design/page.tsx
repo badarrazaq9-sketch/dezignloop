@@ -89,10 +89,13 @@ const webDesignSchema = {
 
 
 export default function WebDesignPage() {
-
-  <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webDesignSchema) }}
       />
-  return <WebDesignClient />;
+      <WebDesignClient />
+    </>
+  );
 }

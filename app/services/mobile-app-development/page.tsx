@@ -89,10 +89,13 @@ const appDevSchema = {
 
 
 export default function AppDevelopmentPage() {
-
-     <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(appDevSchema) }}
       />
-  return <AppDevelopmentClient />;
+      <AppDevelopmentClient />
+    </>
+  );
 }

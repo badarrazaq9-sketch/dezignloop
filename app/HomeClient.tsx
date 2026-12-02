@@ -103,6 +103,21 @@ const HomePageContent = () => {
       {/* <LaunchStarterSection /> */}
       <Comparison />
 
+      {/* Chicago — serving Chicago and clients across the US and UK */}
+      <section className="py-16 bg-slate-50 dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
+        <div className="container mx-auto px-4 max-w-3xl text-center">
+          <h2 className="text-3xl md:text-4xl font-black tracking-tighter text-slate-900 dark:text-white mb-4">
+            Custom Software Development for Chicago Businesses
+          </h2>
+          <p className="text-lg text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+            DezignLoop builds custom software, web apps and websites for companies in Chicago, Illinois — and for clients across the United States and the United Kingdom.{' '}
+            <Link href="/chicago-custom-software-development" className="text-primary font-bold hover:underline">
+              See our Chicago custom software development service
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
 
       {/* Services */}
       <section id="services">

@@ -88,10 +88,13 @@ const videoEditingSchema = {
 };
 
 export default function VideoEditingPage() {
-
-    <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoEditingSchema) }}
       />
-  return <VideoEditingClient />;
+      <VideoEditingClient />
+    </>
+  );
 }

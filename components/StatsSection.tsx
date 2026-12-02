@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useEffect, useRef, useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 
 const stats = [
   { value: '500+', label: 'Projects Completed' },
@@ -20,66 +20,12 @@ function AnimatedNumber({
   prefix?: string;
   suffix?: string;
 }) {
-  const [count, setCount] = useState(0);
-  const [isInView, setIsInView] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
-  const animationRef = useRef<number | null>(null);
-
-  // Simplified Intersection Observer
-  useEffect(() => {
-    if (!ref.current) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: '-50px' }
-    );
-
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  // Optimized animation with reduced duration
-  useEffect(() => {
-    if (!isInView) return;
-
-    const duration = 1200; // Reduced from 1800ms to 1200ms
-    const startTime = performance.now();
-    
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      
-      // Faster easing function
-      const eased = progress < 0.5 
-        ? 2 * progress * progress 
-        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-      
-      const current = Math.floor(eased * endValue);
-      setCount(current);
-      
-      if (progress < 1) {
-        animationRef.current = requestAnimationFrame(animate);
-      } else {
-        setCount(endValue); // Ensure exact final value
-      }
-    };
-    
-    animationRef.current = requestAnimationFrame(animate);
-    
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, [isInView, endValue]);
+  // Final value from the first render: crawlers and fast scrollers see the
+  // real number instead of 0 while a count-up animation would still be running.
+  const [count] = useState(endValue);
 
   return (
-    <span ref={ref} className="inline-block">
+    <span className="inline-block">
       {prefix}
       {count}
       {suffix}

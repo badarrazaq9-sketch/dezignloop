@@ -348,6 +348,24 @@ export default function CustomDevelopmentPage() {
           </div>
         </section>
 
+        {/* CHICAGO */}
+        <section className="py-16 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800">
+          <div className="container mx-auto px-4 max-w-3xl text-center">
+            <BlurIn>
+              <h2 className="text-3xl md:text-4xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
+                Custom Software for Chicago Businesses
+              </h2>
+              <p className="text-lg text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                We build custom software for companies in Chicago, Illinois — and for clients across the United States and the United Kingdom. Wherever your team works, your software is built around your process, with a fixed quote, weekly demos and 100% code ownership.{' '}
+                <Link href="/chicago-custom-software-development" className="text-primary font-bold hover:underline">
+                  See our dedicated Chicago custom software development page
+                </Link>
+                .
+              </p>
+            </BlurIn>
+          </div>
+        </section>
+
         {/* WHO IT'S FOR */}
         <section className="py-20 bg-slate-50 dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800">
           <div className="container mx-auto px-4">

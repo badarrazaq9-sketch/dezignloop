@@ -5,7 +5,9 @@ import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, ShieldCheck, Clock } from 'lucide-react';
 
-const POPUP_DELAY_MS = 8000; // 8 seconds
+const POPUP_DELAY_MS = 30000; // 30 seconds
+const POPUP_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+const POPUP_STORAGE_KEY = 'dezignloopLeadPopupLastSeen';
 
 const TIME_SLOTS = [
   '10am - 1pm',
@@ -42,15 +44,25 @@ const [submitMessage, setSubmitMessage] = useState<string | null>(null);
   });
 
  useEffect(() => {
-    const hasSeen = sessionStorage.getItem('hasSeenLeadPopup');
-    if (!hasSeen) {
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-        sessionStorage.setItem('hasSeenLeadPopup', 'true');
-      }, POPUP_DELAY_MS);
-
-      return () => clearTimeout(timer);
+    // Show at most once per 30 days (localStorage timestamp survives sessions).
+    try {
+      const lastSeen = localStorage.getItem(POPUP_STORAGE_KEY);
+      if (lastSeen && Date.now() - Number(lastSeen) < POPUP_COOLDOWN_MS) {
+        return;
+      }
+    } catch {
+      // Storage unavailable — fall through and show the popup.
     }
+    const timer = setTimeout(() => {
+      setIsOpen(true);
+      try {
+        localStorage.setItem(POPUP_STORAGE_KEY, String(Date.now()));
+      } catch {
+        // Storage unavailable — popup will simply show again next visit.
+      }
+    }, POPUP_DELAY_MS);
+
+    return () => clearTimeout(timer);
   }, []);
 
   if (!isOpen) return null;

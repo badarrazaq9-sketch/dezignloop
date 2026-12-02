@@ -140,9 +140,13 @@ const portfolioSchema = {
 
 
 export default function Portfolio() {
-   <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
       />
-  return <PortfolioClient />;
+      <PortfolioClient />
+    </>
+  );
 }

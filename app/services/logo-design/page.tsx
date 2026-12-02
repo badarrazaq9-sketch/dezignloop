@@ -89,9 +89,13 @@ const logoDesignSchema = {
 
 
 export default function LogoDesignPage() {
-     <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(logoDesignSchema) }}
       />
-  return <LogoDesignClient />;
+      <LogoDesignClient />
+    </>
+  );
 }

@@ -88,10 +88,13 @@ const leadGenSchema = {
 };
 
 export default function LeadGenerationPage() {
- <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(leadGenSchema) }}
       />
-
-  return <LeadGenerationClient />;
+      <LeadGenerationClient />
+    </>
+  );
 }

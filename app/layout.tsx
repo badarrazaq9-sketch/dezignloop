@@ -60,7 +60,7 @@ const organizationSchema = {
     "https://www.linkedin.com/company/dezignloop",
     "https://twitter.com/dezignloop"
   ],
-  "description": "USA-based premium web design agency and digital growth partner specializing in small business websites, brand transformation, high-performing websites, lead generation systems, CRM solutions, web applications, logo design, and full-scale ecommerce development.",
+  "description": "Web design agency and digital growth partner serving clients across the United States and the United Kingdom, specializing in small business websites, brand transformation, high-performing websites, lead generation systems, CRM solutions, web applications, logo design, and full-scale ecommerce development.",
   "foundingDate": "2019",
   "telephone": "+1-843-284-3078",
   "email": "support@dezignloop.com",
@@ -92,6 +92,18 @@ const organizationSchema = {
     {
       "@type": "Country",
       "name": "United States"
+    },
+    {
+      "@type": "Country",
+      "name": "United Kingdom"
+    },
+    {
+      "@type": "City",
+      "name": "Chicago",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Illinois"
+      }
     }
   ],
   "contactPoint": {

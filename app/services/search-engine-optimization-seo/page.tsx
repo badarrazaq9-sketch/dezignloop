@@ -89,10 +89,13 @@ const seoSchema = {
 
 
 export default function SeoPage() {
-
-     <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(seoSchema) }}
       />
-  return <SeoClient />;
+      <SeoClient />
+    </>
+  );
 }

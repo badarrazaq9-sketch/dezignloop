@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import ServicesClient from './ServicesClient';
 
 export const metadata: Metadata = {
-  title: 'Web Design, Apps & SEO for Small Businesses',
+  title: 'Custom Software Development, Web Design, Apps & SEO',
   description:
-    'Web design, branding, e-commerce, apps, SEO and marketing for small businesses — one expert team, transparent pricing, real results. Start today.',
+    'Custom software development, web design, branding, e-commerce, apps, SEO and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results. Start today.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services',
   },
@@ -34,14 +34,14 @@ const servicesSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/services/#webpage",
       "url": "https://www.dezignloop.com/services",
-      "name": "Web Design, Apps & SEO for Small Businesses – DezignLoop",
+      "name": "Custom Software Development, Web Design, Apps & SEO – DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Full range of digital services for small businesses: professional web design, branding, local SEO, mobile app development, and growth marketing.",
+      "description": "Custom software development, web design, branding, e-commerce, apps, SEO and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -81,6 +81,19 @@ const servicesSchema = {
           "position": 2,
           "item": {
             "@type": "Service",
+            "name": "Custom Development",
+            "description": "Web applications and software built around your unique business requirements.",
+            "url": "https://www.dezignloop.com/services/custom-development",
+            "provider": {
+              "@id": "https://www.dezignloop.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Service",
             "name": "E-commerce Development",
             "description": "Custom e-commerce websites that scale and provide seamless shopping experiences.",
             "url": "https://www.dezignloop.com/services/ecommerce-web-development",
@@ -91,7 +104,7 @@ const servicesSchema = {
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "item": {
             "@type": "Service",
             "name": "Logo Design",
@@ -104,7 +117,7 @@ const servicesSchema = {
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "item": {
             "@type": "Service",
             "name": "Lead Generation",
@@ -117,7 +130,7 @@ const servicesSchema = {
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "item": {
             "@type": "Service",
             "name": "SEO",
@@ -130,7 +143,7 @@ const servicesSchema = {
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "item": {
             "@type": "Service",
             "name": "Social Media Marketing",
@@ -143,7 +156,7 @@ const servicesSchema = {
         },
         {
           "@type": "ListItem",
-          "position": 7,
+          "position": 8,
           "item": {
             "@type": "Service",
             "name": "Branding",
@@ -156,25 +169,12 @@ const servicesSchema = {
         },
         {
           "@type": "ListItem",
-          "position": 8,
+          "position": 9,
           "item": {
             "@type": "Service",
             "name": "App Development",
             "description": "iOS and Android apps designed to drive user engagement and business growth.",
             "url": "https://www.dezignloop.com/services/mobile-app-development",
-            "provider": {
-              "@id": "https://www.dezignloop.com/#organization"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "item": {
-            "@type": "Service",
-            "name": "Custom Development",
-            "description": "Web applications and software built around your unique business requirements.",
-            "url": "https://www.dezignloop.com/services/custom-development",
             "provider": {
               "@id": "https://www.dezignloop.com/#organization"
             }
@@ -185,9 +185,13 @@ const servicesSchema = {
   ]
 };
 export default function ServicesPage() {
-   <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
       />
-  return <ServicesClient />;
+      <ServicesClient />
+    </>
+  );
 }

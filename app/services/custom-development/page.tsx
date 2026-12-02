@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import CustomDevelopmentClient from './CustomDevelopmentClient';
 
 export const metadata: Metadata = {
-  title: 'Custom Software Development for Small Businesses',
+  title: 'Custom Software Development in Chicago, IL',
   description:
-    'Custom software, dashboards, portals and automations built around your process — fixed quotes from $2,999, weekly demos, 100% code ownership.',
+    'Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services/custom-development',
   },
   openGraph: {
-    title: 'Custom Web & Software Development – DezignLoop',
-    description: 'Tailored web applications, SaaS platforms and complex systems built for your business.',
+    title: 'Custom Software Development in Chicago, IL – DezignLoop',
+    description: 'Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.',
     url: 'https://www.dezignloop.com/services/custom-development',
     images: [
       {
@@ -33,14 +33,14 @@ const customDevSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/services/custom-development/#webpage",
       "url": "https://www.dezignloop.com/services/custom-development",
-      "name": "Custom Web & Software Development – DezignLoop",
+      "name": "Custom Software Development in Chicago, IL – DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Custom software, dashboards, portals and automations built around your process — fixed quotes from $2,999, weekly demos, 100% code ownership.",
+      "description": "Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -71,11 +71,25 @@ const customDevSchema = {
       "provider": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "United States"
-      },
-      "description": "Custom software, dashboards, portals and automations built around your process — fixed quotes from $2,999, weekly demos, 100% code ownership.",
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chicago",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Illinois"
+          }
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        }
+      ],
+      "description": "Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -88,10 +102,13 @@ const customDevSchema = {
 
 
 export default function CustomDevelopmentPage() {
-
-  <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(customDevSchema) }}
       />
-  return <CustomDevelopmentClient />;
+      <CustomDevelopmentClient />
+    </>
+  );
 }
