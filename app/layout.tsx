@@ -262,9 +262,9 @@ keywords: [
     siteName: 'DezignLoop',
     images: [
       {
-        url: '/logob.png',
-        width: 1200,
-        height: 630,
+        url: '/assets/logob.png',
+        width: 3782,
+        height: 906,
         alt: 'DezignLoop – Small Business Web Agency',
       },
     ],
@@ -275,16 +275,13 @@ keywords: [
     title: 'DezignLoop | Small Business Web Agency',
     description:
       'High-conversion websites, branding & marketing for small businesses. Get online fast.',
-    images: ['/twitter-image.jpg'],
+    images: ['/assets/logob.png'],
     creator: '@dezignloop',
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    icon: '/icon.png',
+    shortcut: '/icon.png',
+    apple: '/apple-icon.png',
   },
   manifest: '/site.webmanifest',
 };

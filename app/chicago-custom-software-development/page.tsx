@@ -40,9 +40,9 @@ export const metadata: Metadata = {
     url: 'https://www.dezignloop.com/chicago-custom-software-development',
     images: [
       {
-        url: '/og-custom-development.jpg',
-        width: 1200,
-        height: 630,
+        url: '/assets/logob.png',
+        width: 3782,
+        height: 906,
         alt: 'DezignLoop Custom Software Development in Chicago',
       },
     ],

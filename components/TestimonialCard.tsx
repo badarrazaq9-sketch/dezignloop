@@ -50,7 +50,7 @@ export default function TestimonialCard({
             className="w-12 h-12 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden shrink-0"
           >
             <img
-              src="/trustpilot-logo.svg"
+              src="/assets/tpw.png"
               alt="Trustpilot"
               className="w-7 h-7 object-contain"
             />

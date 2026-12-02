@@ -9,6 +9,7 @@ import SectionHeader from '@/components/SectionHeader';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingSection from '@/components/BookingForm';
+import ContactForm from '@/components/ContactForm';
 import LeadPopup from '@/components/LeadPopup';
 import TestimonialsSection from '@/components/TestimonialsSection';
 
@@ -157,6 +158,9 @@ const ContactPage = () => {
         </p>
         <BookingSection />
       </BlurIn>
+
+      {/* Message Form - below the booking widget */}
+      <ContactForm />
 
       <LeadPopup />
       <TestimonialsSection />
