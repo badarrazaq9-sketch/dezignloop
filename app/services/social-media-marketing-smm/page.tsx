@@ -87,10 +87,13 @@ const socialMediaSchema = {
 };
 
 export default function SocialMediaPage() {
-
-  <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(socialMediaSchema) }}
       />
-  return <SocialMediaClient />;
+      <SocialMediaClient />
+    </>
+  );
 }

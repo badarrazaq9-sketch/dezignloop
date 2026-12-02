@@ -89,10 +89,13 @@ const ecommerceSchema = {
 
 
 export default function EcommercePage() {
-
-    <script
+  return (
+    <>
+      <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ecommerceSchema) }}
       />
-  return <EcommerceClient />;
+      <EcommerceClient />
+    </>
+  );
 }

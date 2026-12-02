@@ -56,6 +56,16 @@ const services: Service[] = [
   },
 
   {
+    title: 'Custom Development',
+    tagline: 'Tailored digital solutions',
+    description:
+      'Custom web applications and software solutions built around your unique business goals.',
+    whoFor: ['Enterprises', 'SaaS Platforms', 'Agencies'],
+    icon: Code,
+    slug: 'custom-development',
+  },
+
+  {
     title: '3D Logo Design',
     tagline: 'Premium logos with depth & style',
     description:
@@ -115,16 +125,6 @@ const services: Service[] = [
     whoFor: ['Startups', 'Businesses', 'SaaS Platforms'],
     icon: Smartphone,
     slug: 'mobile-app-development',
-  },
-
-  {
-    title: 'Custom Development',
-    tagline: 'Tailored digital solutions',
-    description:
-      'Custom web applications and software solutions built around your unique business goals.',
-    whoFor: ['Enterprises', 'SaaS Platforms', 'Agencies'],
-    icon: Code,
-    slug: 'custom-development',
   },
 
   // RETENTION & MARKETING SERVICES

@@ -3,16 +3,16 @@ import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 
 export const metadata: Metadata = {
-  title: 'Web Design That Turns Visitors Into Customers | DezignLoop',
+  title: 'Custom Software Development & Web Design | DezignLoop',
   description:
-    'Web design, branding, SEO and apps for US small businesses — fast, high-converting websites with transparent pricing. Get a free consultation today.',
+    'DezignLoop builds custom software, web apps and websites for clients across the US and UK, including Chicago. Fixed quotes, weekly demos, 100% code ownership.',
   alternates: {
     canonical: 'https://www.dezignloop.com',
   },
   openGraph: {
-    title: 'DezignLoop – Grow Your Small Business Online',
+    title: 'Custom Software Development & Web Design | DezignLoop',
     description:
-      'Custom websites, branding, local SEO, apps and marketing that help small businesses attract more customers and increase revenue.',
+      'DezignLoop builds custom software, web apps and websites for clients across the US and UK, including Chicago. Fixed quotes, weekly demos, 100% code ownership.',
     url: 'https://www.dezignloop.com',
     siteName: 'DezignLoop',
     images: [
@@ -43,14 +43,14 @@ const homePageSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/#webpage",  // ← FIXED: was missing / before #
       "url": "https://www.dezignloop.com",
-      "name": "Web Design That Turns Visitors Into Customers | DezignLoop",
+      "name": "Custom Software Development & Web Design | DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Affordable, high-conversion web design, branding, SEO, mobile apps & marketing built for small businesses in the USA.",
+      "description": "DezignLoop builds custom software, web apps and websites for clients across the US and UK, including Chicago. Fixed quotes, weekly demos, 100% code ownership.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
