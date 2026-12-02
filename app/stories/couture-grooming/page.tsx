@@ -76,9 +76,9 @@ const caseStudyData = {
   liveUrl: "https://www.couturegroominginc.com/",
   portfolioUrl: "/portfolio",
   images: [
-    { url: "/grooming/first-img.png", caption: "Professional Pet Grooming Services" },
-    { url: "/grooming/second-img.png", caption: "Pet Hotel & Boarding - Comfortable Stays" },
-    { url: "/grooming/third-img.png", caption: "Pet Store - Quality Food & Supplies" }
+    { url: "/Grooming/first-img.png", caption: "Professional Pet Grooming Services" },
+    { url: "/Grooming/second-img.png", caption: "Pet Hotel & Boarding - Comfortable Stays" },
+    { url: "/Grooming/third-img.png", caption: "Pet Store - Quality Food & Supplies" }
   ]
 };
 
@@ -472,12 +472,12 @@ export default function CoutureGroomingCaseStudy() {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <img 
-                src="/grooming/text-1.png" 
+                src="/Grooming/text-1.png" 
                 alt="Proxima Nova font sample"
                 className="w-full rounded-xl shadow-sm"
               />
               <img 
-                src="/grooming/text-2.png" 
+                src="/Grooming/text-2.png" 
                 alt="Playfair Display font sample"
                 className="w-full rounded-xl shadow-sm"
               />

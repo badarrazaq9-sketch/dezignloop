@@ -144,6 +144,14 @@ export default function Footer() {
                   Pricing
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/questionnaire"
+                  className="hover:text-primary transition-colors"
+                >
+                  Questionnaire
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -236,7 +244,7 @@ export default function Footer() {
             </Link>
 
             <a
-              href="https://www.google.com/maps/place/DezignLoop/@46.423669,-129.9427085,3z/data=!4m10!1m2!2m1!1sDezignLoop+St.+Petersburg+FL!3m6!1s0x49daa1addf075a13:0x4c4e4bd1b697b245!8m2!3d46.423669!4d-129.9427086!15sChxEZXppZ25Mb29wIFN0LiBQZXRlcnNidXJnIEZMkgEQc29mdHdhcmVfY29tcGFueeABAA!16s%2Fg%2F11ykvdj7pk"
+              href="https://www.google.com/maps/place/DezignLoop/@27.7676,-82.6403,3z/data=!4m10!1m2!2m1!1sDezignLoop+St.+Petersburg+FL!3m6!1s0x49daa1addf075a13:0x4c4e4bd1b697b245!8m2!3d27.7676!4d-82.6403!15sChxEZXppZ25Mb29wIFN0LiBQZXRlcnNidXJnIEZMkgEQc29mdHdhcmVfY29tcGFueeABAA!16s%2Fg%2F11ykvdj7pk"
               target="_blank"
               rel="noopener"
               className="hover:text-slate-900 dark:hover:text-white transition-colors"

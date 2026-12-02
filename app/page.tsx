@@ -17,9 +17,9 @@ export const metadata: Metadata = {
     siteName: 'DezignLoop',
     images: [
       {
-        url: '/og-home.jpg',
-        width: 1200,
-        height: 630,
+        url: '/assets/logob.png',
+        width: 3782,
+        height: 906,
         alt: 'DezignLoop – Small Business Digital Agency',
       },
     ],
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     title: 'DezignLoop | Small Business Web & Growth Agency',
     description:
       'Professional digital solutions for small businesses: websites, branding, SEO, apps & marketing. Get online and grow fast.',
-    images: ['/og-home.jpg'],
+    images: ['/assets/logob.png'],
     creator: '@dezignloop',
   },
 };

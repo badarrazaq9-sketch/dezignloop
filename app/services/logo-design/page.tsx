@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     url: 'https://www.dezignloop.com/services/logo-design',
     images: [
       {
-        url: '/og-logo-design.jpg',
-        width: 1200,
-        height: 630,
+        url: '/assets/logob.png',
+        width: 3782,
+        height: 906,
         alt: 'DezignLoop Logo Design Services',
       },
     ],

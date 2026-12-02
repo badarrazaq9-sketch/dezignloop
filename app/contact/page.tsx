@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     url: 'https://www.dezignloop.com/contact',
     images: [
       {
-        url: '/og-contact.jpg',
-        width: 1200,
-        height: 630,
+        url: '/assets/logob.png',
+        width: 3782,
+        height: 906,
         alt: 'DezignLoop Contact - Lets Talk Business',
       },
     ],

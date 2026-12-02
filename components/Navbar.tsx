@@ -89,6 +89,7 @@ export default function Navbar() {
           <Link href="/stories" className="hover:text-primary transition-colors">Stories</Link>
           <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
           <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
+          <Link href="/questionnaire" className="hover:text-primary transition-colors">Questionnaire</Link>
           <Link href="/about-us" className="hover:text-primary transition-colors">About Us</Link>
         </div>
 
@@ -131,6 +132,7 @@ export default function Navbar() {
             <Link href="/stories" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">Stories</Link>
             <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">Blog</Link>
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">Contact</Link>
+            <Link href="/questionnaire" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary">Questionnaire</Link>
           
 
             <button
