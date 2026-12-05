@@ -5,8 +5,9 @@
 // per-lead NDA / Project PDF / Email / Call actions.
 //
 // Lead types (rows are loaded on the server and passed in as props):
-//   popup          popup_leads (audit popup / questionnaire form, Supabase)
-//   questionnaire  questionnaire submissions saved as files (Vercel Blob)
+//   popup          popup_leads (exit-intent audit popup, Supabase)
+//   questionnaire  questionnaire_submissions (questionnaire form, Supabase)
+//   file           questionnaire submissions saved as files (Vercel Blob)
 //   booking        book_sessions (strategy-session bookings, Supabase)
 //   contact        contact_messages (contact form, Supabase)
 'use client';
@@ -15,7 +16,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import NdaModal, { type NdaLead } from '@/components/admin/NdaModal';
 
-export type LeadKind = 'popup' | 'questionnaire' | 'booking' | 'contact';
+export type LeadKind = 'popup' | 'questionnaire' | 'file' | 'booking' | 'contact';
 
 type LeadTypeFilter = 'all' | LeadKind;
 type SortOrder = 'newest' | 'oldest';
@@ -60,10 +61,26 @@ function mapPopupRows(rows: Record<string, unknown>[]): UnifiedLead[] {
   }));
 }
 
+function mapDbRows(rows: Record<string, unknown>[]): UnifiedLead[] {
+  return rows.map((row, index) => ({
+    key: `dbq-${String(row.id ?? index)}`,
+    kind: 'questionnaire' as const,
+    id: num(row.id),
+    created_at: str(row.created_at),
+    name: str(row.name) || 'Unknown Client',
+    email: str(row.email),
+    phone: str(row.phone),
+    business: str(row.business) || '—',
+    category: str(row.service) || 'Questionnaire',
+    secondary: str(row.budget) || 'Questionnaire submission',
+    raw: row,
+  }));
+}
+
 function mapFileRows(rows: Record<string, unknown>[]): UnifiedLead[] {
   return rows.map((row, index) => ({
     key: `file-${str(row.received_at) || index}`,
-    kind: 'questionnaire' as const,
+    kind: 'file' as const,
     id: null,
     created_at: str(row.received_at),
     name: str(row.name) || 'Unknown Client',
@@ -109,15 +126,17 @@ function mapContactRows(rows: Record<string, unknown>[]): UnifiedLead[] {
 }
 
 const KIND_LABEL: Record<LeadKind, string> = {
-  popup: 'Questionnaire',
-  questionnaire: 'Questionnaire File',
+  popup: 'Popup',
+  questionnaire: 'Questionnaire',
+  file: 'Questionnaire File',
   booking: 'Booking',
   contact: 'Contact',
 };
 
 const KIND_BADGE: Record<LeadKind, string> = {
   popup: 'bg-blue-50 text-blue-700',
-  questionnaire: 'bg-violet-50 text-violet-700',
+  questionnaire: 'bg-cyan-50 text-cyan-700',
+  file: 'bg-violet-50 text-violet-700',
   booking: 'bg-amber-50 text-amber-700',
   contact: 'bg-emerald-50 text-emerald-700',
 };
@@ -162,16 +181,19 @@ export default function UnifiedLeads({
   popupLeads,
   bookSessions,
   questionnaireFiles,
+  questionnaireDb,
   contactMessages,
 }: {
   popupLeads: Record<string, unknown>[];
   bookSessions: Record<string, unknown>[];
   questionnaireFiles: Record<string, unknown>[];
+  questionnaireDb: Record<string, unknown>[];
   contactMessages: Record<string, unknown>[];
 }) {
   const router = useRouter();
   const [search, setSearch] = useState('');
   const [leadType, setLeadType] = useState<LeadTypeFilter>('all');
+  const [serviceFilter, setServiceFilter] = useState('all');
   const [sortOrder, setSortOrder] = useState<SortOrder>('newest');
   const [selected, setSelected] = useState<UnifiedLead | null>(null);
   const [ndaOpen, setNdaOpen] = useState(false);
@@ -182,25 +204,60 @@ export default function UnifiedLeads({
   const [creatingNdaLink, setCreatingNdaLink] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
 
-  const allLeads = useMemo<UnifiedLead[]>(
-    () => [
+  const allLeads = useMemo<UnifiedLead[]>(() => {
+    const dbRows = mapDbRows(questionnaireDb);
+    // A submission saved to the database is also saved as a Blob file
+    // (dual capture). Show it once: hide the file row when a database
+    // row matches it (same email + service, received within 10 minutes).
+    // File rows with no database match (the database was down when they
+    // were submitted, or older files) keep showing.
+    const fileRows = mapFileRows(questionnaireFiles).filter((fileRow) => {
+      const fileTime = new Date(fileRow.created_at).getTime();
+      if (!fileRow.email || Number.isNaN(fileTime)) return true;
+      return !dbRows.some((dbRow) => {
+        const dbTime = new Date(dbRow.created_at).getTime();
+        return (
+          dbRow.email.toLowerCase() === fileRow.email.toLowerCase() &&
+          dbRow.category === fileRow.category &&
+          !Number.isNaN(dbTime) &&
+          Math.abs(dbTime - fileTime) <= 10 * 60 * 1000
+        );
+      });
+    });
+    return [
       ...mapPopupRows(popupLeads),
-      ...mapFileRows(questionnaireFiles),
+      ...dbRows,
+      ...fileRows,
       ...mapBookingRows(bookSessions),
       ...mapContactRows(contactMessages),
-    ],
-    [popupLeads, questionnaireFiles, bookSessions, contactMessages]
-  );
+    ];
+  }, [popupLeads, questionnaireDb, questionnaireFiles, bookSessions, contactMessages]);
 
   const counts = useMemo(() => {
     const byKind: Record<LeadKind, number> = {
       popup: 0,
       questionnaire: 0,
+      file: 0,
       booking: 0,
       contact: 0,
     };
     for (const lead of allLeads) byKind[lead.kind] += 1;
     return { total: allLeads.length, ...byKind };
+  }, [allLeads]);
+
+  // Services offered in questionnaire submissions (database + files),
+  // for the service filter below.
+  const services = useMemo(() => {
+    const found = new Set<string>();
+    for (const lead of allLeads) {
+      if (
+        (lead.kind === 'questionnaire' || lead.kind === 'file') &&
+        lead.category
+      ) {
+        found.add(lead.category);
+      }
+    }
+    return [...found].sort();
   }, [allLeads]);
 
   const latestLead = useMemo(() => {
@@ -218,6 +275,9 @@ export default function UnifiedLeads({
     let results = [...allLeads];
     if (leadType !== 'all') {
       results = results.filter((lead) => lead.kind === leadType);
+    }
+    if (serviceFilter !== 'all') {
+      results = results.filter((lead) => lead.category === serviceFilter);
     }
     if (query) {
       results = results.filter((lead) =>
@@ -241,7 +301,7 @@ export default function UnifiedLeads({
       return sortOrder === 'newest' ? second - first : first - second;
     });
     return results;
-  }, [allLeads, search, leadType, sortOrder]);
+  }, [allLeads, search, leadType, serviceFilter, sortOrder]);
 
   function openNdaForLead(lead: UnifiedLead) {
     setNdaLead({
@@ -393,8 +453,8 @@ export default function UnifiedLeads({
         />
         <StatCard
           title="Questionnaire"
-          value={String(counts.popup + counts.questionnaire)}
-          description="Popup leads + submission files"
+          value={String(counts.popup + counts.questionnaire + counts.file)}
+          description="Popup + questionnaire submissions"
           accent="blue"
         />
         <StatCard
@@ -435,13 +495,19 @@ export default function UnifiedLeads({
                 active={leadType === 'popup'}
                 onClick={() => setLeadType('popup')}
               >
-                Questionnaire <span>{counts.popup}</span>
+                Popup <span>{counts.popup}</span>
               </FilterButton>
               <FilterButton
                 active={leadType === 'questionnaire'}
                 onClick={() => setLeadType('questionnaire')}
               >
-                Questionnaire Files <span>{counts.questionnaire}</span>
+                Questionnaire <span>{counts.questionnaire}</span>
+              </FilterButton>
+              <FilterButton
+                active={leadType === 'file'}
+                onClick={() => setLeadType('file')}
+              >
+                Questionnaire Files <span>{counts.file}</span>
               </FilterButton>
               <FilterButton
                 active={leadType === 'booking'}
@@ -456,6 +522,22 @@ export default function UnifiedLeads({
                 Contact <span>{counts.contact}</span>
               </FilterButton>
             </div>
+
+            {services.length > 0 && (
+              <select
+                value={serviceFilter}
+                onChange={(event) => setServiceFilter(event.target.value)}
+                className="h-12 px-4 rounded-xl bg-gray-50 border border-gray-200 text-sm font-medium text-gray-700 outline-none focus:border-gray-400"
+                title="Filter by service"
+              >
+                <option value="all">All services</option>
+                {services.map((service) => (
+                  <option key={service} value={service}>
+                    {service}
+                  </option>
+                ))}
+              </select>
+            )}
 
             <select
               value={sortOrder}
@@ -579,7 +661,9 @@ export default function UnifiedLeads({
                           >
                             View
                           </button>
-                          {(lead.kind === 'popup' || lead.kind === 'questionnaire') && (
+                          {(lead.kind === 'popup' ||
+                            lead.kind === 'questionnaire' ||
+                            lead.kind === 'file') && (
                             <>
                               <button
                                 type="button"
@@ -662,7 +746,8 @@ function LeadDetail({
   linkCopied: boolean;
   actionError: string;
 }) {
-  const isQuestionnaire = lead.kind === 'popup' || lead.kind === 'questionnaire';
+  const isQuestionnaire =
+    lead.kind === 'popup' || lead.kind === 'questionnaire' || lead.kind === 'file';
   const raw = lead.raw;
 
   return (
@@ -761,7 +846,7 @@ function LeadDetail({
         </div>
       )}
 
-      {lead.kind === 'questionnaire' && (
+      {(lead.kind === 'questionnaire' || lead.kind === 'file') && (
         <div className="space-y-6">
           <InfoSection number="01" title="Client Information" subtitle="Primary client details">
             <InfoItem label="Name" value={str(raw.name)} />
