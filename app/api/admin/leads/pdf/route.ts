@@ -79,8 +79,10 @@ export async function POST(request: Request) {
       notes: str(record.notes) || str(record.message) || undefined,
       source:
         leadType === 'questionnaire'
-          ? 'Questionnaire submission (file)'
-          : 'Questionnaire lead',
+          ? 'Questionnaire submission (database)'
+          : leadType === 'file'
+            ? 'Questionnaire submission (file)'
+            : 'Questionnaire lead',
     });
 
     const filename = `Website-Requirements-${safeFileName(name)}-${
