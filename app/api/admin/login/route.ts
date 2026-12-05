@@ -7,6 +7,11 @@
 // attempts per IP or per email inside 15 minutes locks that key out for
 // 15 minutes. Wrong credentials always return the same generic message
 // (no user enumeration); only a locked-out key gets a 429.
+//
+// Login history (lib/admin-login-log.ts): every attempt — blocked,
+// failed or successful — is recorded with the IP, the device (browser +
+// OS from the user-agent) and the location (city + country from the IP).
+// Logging is best effort and never breaks the login flow.
 import { createHash, timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
 import {
@@ -20,6 +25,7 @@ import {
   isLoginBlocked,
   recordLoginFailure,
 } from '@/lib/admin-login-rate-limit';
+import { recordLoginAttempt } from '@/lib/admin-login-log';
 
 export const runtime = 'nodejs';
 
@@ -63,11 +69,14 @@ export async function POST(request: Request) {
     typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
   const password = typeof body?.password === 'string' ? body.password : '';
   const ip = clientIp(request);
+  const userAgent = request.headers.get('user-agent');
 
   // Locked out? Answer before checking credentials, so the lockout
   // itself reveals nothing about whether the email or password is right.
   const { blocked, retryAfterSeconds } = await isLoginBlocked(ip, email);
   if (blocked) {
+    // A blocked knock is still a login attempt — record it (failed).
+    await recordLoginAttempt({ ip, email, userAgent, success: false });
     return Response.json(
       {
         success: false,
@@ -90,6 +99,7 @@ export async function POST(request: Request) {
   if (!emailOk || !passwordOk) {
     // Same generic error either way — no user enumeration.
     await recordLoginFailure(ip, email);
+    await recordLoginAttempt({ ip, email, userAgent, success: false });
     return Response.json(REJECTED, { status: 401 });
   }
 
@@ -99,6 +109,7 @@ export async function POST(request: Request) {
   }
 
   await clearLoginAttempts(ip, email);
+  await recordLoginAttempt({ ip, email, userAgent, success: true });
 
   const cookieStore = await cookies();
   cookieStore.set(ADMIN_COOKIE, token, {
