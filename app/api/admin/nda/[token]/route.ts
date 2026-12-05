@@ -8,10 +8,26 @@ import { NextRequest, NextResponse } from 'next/server';
 import {
   fetchRowById,
   fetchRowsWhere,
+  missingTableFromError,
   updateRows,
 } from '@/lib/supabase-rest';
 
 export const runtime = 'nodejs';
+
+/**
+ * The NDA table has not been created yet (schema never run): the signing
+ * service is down for setup, not "link invalid". Public-facing, so no
+ * schema details leak — the admin dashboard names the table instead.
+ */
+function serviceUnavailable() {
+  return NextResponse.json(
+    {
+      error:
+        'The signing service is temporarily unavailable. Please try again later or contact support@dezignloop.com.',
+    },
+    { status: 503 }
+  );
+}
 
 const LEAD_TABLES: Record<string, string> = {
   popup: 'popup_leads',
@@ -83,6 +99,9 @@ export async function GET(
     });
   } catch (error) {
     console.error('Public NDA API error:', error);
+    if (missingTableFromError(error) === 'website_ndas') {
+      return serviceUnavailable();
+    }
     return NextResponse.json(
       { error: 'Something went wrong' },
       { status: 500 }
@@ -161,6 +180,9 @@ export async function POST(
     });
   } catch (error) {
     console.error('Public NDA sign error:', error);
+    if (missingTableFromError(error) === 'website_ndas') {
+      return serviceUnavailable();
+    }
     return NextResponse.json(
       { error: 'Something went wrong' },
       { status: 500 }

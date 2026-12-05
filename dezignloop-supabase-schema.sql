@@ -12,6 +12,13 @@
 --   questionnaire_submissions  Questionnaire form, for when the DB save is
 --                            re-enabled (mirrors the file-storage record)
 --   website_ndas             NDA signing links created from the admin panel
+--   admin_login_attempts     Failed admin login attempts for brute-force
+--                            protection (lib/admin-login-rate-limit.ts).
+--                            Service key only — no anonymous policy.
+--   admin_login_logs         Every admin login attempt (success + failure)
+--                            with IP, location and device
+--                            (lib/admin-login-log.ts). Service key only —
+--                            no anonymous policy.
 --
 -- Access model (matches lib/supabase-rest.ts):
 --   * Row Level Security is ON for every table.
@@ -22,6 +29,10 @@
 --     RLS entirely, so no SELECT policy is needed.
 --   * website_ndas has no anonymous policy at all: only the service key
 --     (admin API routes) can read or write it.
+--   * admin_login_attempts has no anonymous policy at all: only the
+--     service key (login route) can read or write it.
+--   * admin_login_logs has no anonymous policy at all: only the
+--     service key (login route + admin dashboard) can read or write it.
 --
 -- After running this, set these Vercel env vars (if not already set) and
 -- redeploy: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
@@ -105,6 +116,41 @@ create table if not exists public.website_ndas (
 );
 
 -- ---------------------------------------------------------------------------
+-- admin_login_attempts (brute-force protection for the admin login)
+-- ---------------------------------------------------------------------------
+-- One row per key: "ip:<client-ip>" or "email:<admin-email>". The login
+-- route counts failed attempts in a 15-minute window and locks the key
+-- for 15 minutes at 5 failures. Stale rows are harmless (their window
+-- simply expires) and can be deleted any time.
+create table if not exists public.admin_login_attempts (
+  key text primary key,
+  attempts integer not null default 0,
+  first_attempt_at timestamptz not null default now(),
+  last_attempt_at timestamptz not null default now(),
+  locked_until timestamptz
+);
+
+-- ---------------------------------------------------------------------------
+-- admin_login_logs (login history shown in the admin dashboard)
+-- ---------------------------------------------------------------------------
+-- One row per admin login attempt, success or failure: IP address,
+-- city + country resolved from the IP, device (browser + OS parsed from
+-- the user-agent), the email attempted, and whether it succeeded.
+-- Written best-effort by the login route (lib/admin-login-log.ts) — a
+-- missing table never breaks the login itself.
+create table if not exists public.admin_login_logs (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  email text,
+  ip text,
+  city text,
+  country text,
+  device text,
+  user_agent text,
+  success boolean not null default false
+);
+
+-- ---------------------------------------------------------------------------
 -- Indexes (admin lists read newest first)
 -- ---------------------------------------------------------------------------
 create index if not exists popup_leads_created_at_idx
@@ -117,6 +163,8 @@ create index if not exists questionnaire_submissions_created_at_idx
   on public.questionnaire_submissions (created_at desc);
 create index if not exists website_ndas_lead_idx
   on public.website_ndas (lead_id, status);
+create index if not exists admin_login_logs_created_at_idx
+  on public.admin_login_logs (created_at desc);
 
 -- ---------------------------------------------------------------------------
 -- Row Level Security
@@ -126,6 +174,8 @@ alter table public.book_sessions enable row level security;
 alter table public.contact_messages enable row level security;
 alter table public.questionnaire_submissions enable row level security;
 alter table public.website_ndas enable row level security;
+alter table public.admin_login_attempts enable row level security;
+alter table public.admin_login_logs enable row level security;
 
 -- Anonymous INSERT only (public forms). No SELECT/UPDATE/DELETE for anon.
 do $$
@@ -166,3 +216,26 @@ begin
       on public.questionnaire_submissions for insert to anon with check (true);
   end if;
 end $$;
+
+-- Privileges: RLS policies alone do not grant access — the roles also need
+-- table/sequence privileges, or every read/write fails with 42501
+-- ("permission denied for table ..."). The service key bypasses RLS but
+-- still needs these grants; anon is limited by the RLS policies above
+-- (insert-only on the four lead tables, nothing on website_ndas /
+-- admin_login_attempts).
+grant usage on schema public to anon, service_role;
+
+grant select, insert, update, delete on table public.popup_leads to service_role;
+grant select, insert, update, delete on table public.book_sessions to service_role;
+grant select, insert, update, delete on table public.contact_messages to service_role;
+grant select, insert, update, delete on table public.questionnaire_submissions to service_role;
+grant select, insert, update, delete on table public.website_ndas to service_role;
+grant select, insert, update, delete on table public.admin_login_attempts to service_role;
+grant select, insert, update, delete on table public.admin_login_logs to service_role;
+
+grant insert on table public.popup_leads to anon;
+grant insert on table public.book_sessions to anon;
+grant insert on table public.contact_messages to anon;
+grant insert on table public.questionnaire_submissions to anon;
+
+grant usage, select on all sequences in schema public to anon, service_role;

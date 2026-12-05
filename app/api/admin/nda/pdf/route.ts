@@ -116,12 +116,12 @@ export async function POST(request: Request) {
       },
     });
   } catch (error) {
+    // Log the detail server-side; the client gets a safe generic message.
     console.error('NDA PDF generation error:', error);
     return NextResponse.json(
       {
         success: false,
-        error:
-          error instanceof Error ? error.message : 'Failed to generate NDA PDF.',
+        error: 'Failed to generate NDA PDF. Please try again.',
       },
       { status: 500 }
     );
