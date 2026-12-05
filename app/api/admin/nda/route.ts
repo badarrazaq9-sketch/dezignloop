@@ -16,10 +16,23 @@ import {
   fetchRowById,
   fetchRowsWhere,
   insertRowReturning,
+  missingTableFromError,
 } from '@/lib/supabase-rest';
 import { ADMIN_COOKIE, verifySessionToken } from '@/lib/admin-auth';
 
 export const runtime = 'nodejs';
+
+/** Admin-only guidance: the schema SQL creates this table. */
+function tableSetupError(table: string): string {
+  return `The ${table} table is not set up yet — run dezignloop-supabase-schema.sql in the Supabase SQL Editor.`;
+}
+
+/** Re-throw anything that is not a missing-table failure. */
+function throwUnlessTableMissing(error: unknown): string {
+  const missing = missingTableFromError(error);
+  if (!missing) throw error;
+  return missing;
+}
 
 const LEAD_TABLES: Record<string, string> = {
   popup: 'popup_leads',
@@ -75,6 +88,8 @@ export async function POST(request: Request) {
 
   try {
     // When a lead row is given, confirm it exists before linking the NDA.
+    // Each database step reports its own missing table, so a failure in
+    // the lead lookup is never blamed on the NDA table (or vice versa).
     if (leadId !== null) {
       const table = LEAD_TABLES[leadType];
       if (!table) {
@@ -83,7 +98,16 @@ export async function POST(request: Request) {
           { status: 400 }
         );
       }
-      const lead = await fetchRowById(table, leadId);
+      let lead: Record<string, unknown> | null;
+      try {
+        lead = await fetchRowById(table, leadId);
+      } catch (err) {
+        const missing = throwUnlessTableMissing(err);
+        return NextResponse.json(
+          { success: false, error: tableSetupError(missing) },
+          { status: 500 }
+        );
+      }
       if (!lead) {
         return NextResponse.json(
           { success: false, error: 'Lead not found.' },
@@ -92,10 +116,19 @@ export async function POST(request: Request) {
       }
 
       // Return the existing pending NDA instead of creating a duplicate.
-      const existing = await fetchRowsWhere('website_ndas', {
-        lead_id: leadId,
-        status: 'pending',
-      });
+      let existing: Record<string, unknown>[];
+      try {
+        existing = await fetchRowsWhere('website_ndas', {
+          lead_id: leadId,
+          status: 'pending',
+        });
+      } catch (err) {
+        const missing = throwUnlessTableMissing(err);
+        return NextResponse.json(
+          { success: false, error: tableSetupError(missing) },
+          { status: 500 }
+        );
+      }
       if (existing.length > 0) {
         const row = existing[0];
         const origin = new URL(request.url).origin;
@@ -117,15 +150,24 @@ export async function POST(request: Request) {
     }
 
     const token = randomBytes(32).toString('hex');
-    const nda = await insertRowReturning('website_ndas', {
-      lead_id: leadId,
-      lead_type: leadType,
-      token,
-      status: 'pending',
-      client_name: clientName,
-      client_email: clientEmail,
-      nda_version: '1.0',
-    });
+    let nda: Record<string, unknown>;
+    try {
+      nda = await insertRowReturning('website_ndas', {
+        lead_id: leadId,
+        lead_type: leadType,
+        token,
+        status: 'pending',
+        client_name: clientName,
+        client_email: clientEmail,
+        nda_version: '1.0',
+      });
+    } catch (err) {
+      const missing = throwUnlessTableMissing(err);
+      return NextResponse.json(
+        { success: false, error: tableSetupError(missing) },
+        { status: 500 }
+      );
+    }
 
     const origin = new URL(request.url).origin;
     return NextResponse.json({
@@ -144,12 +186,13 @@ export async function POST(request: Request) {
       },
     });
   } catch (err) {
+    // Anything else (network, auth, unexpected shape): log the detail
+    // server-side and return a generic message — never leak internals.
     console.error('NDA creation failed:', err);
     return NextResponse.json(
       {
         success: false,
-        error:
-          'Failed to create NDA. The website_ndas table may not exist yet — run dezignloop-supabase-schema.sql in the Supabase SQL Editor.',
+        error: 'Failed to create the NDA signing link. Please try again.',
       },
       { status: 500 }
     );
