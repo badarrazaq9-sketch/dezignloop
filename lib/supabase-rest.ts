@@ -144,6 +144,23 @@ export async function fetchTableRowsSafe(
   }
 }
 
+/**
+ * PostgREST returns 404 when the requested relation does not exist. The
+ * helpers above wrap that as "Could not read/insert into/update <table>
+ * (status 404)". Extract the table name when that is the case, so API
+ * routes can tell the admin exactly which table is missing (for example
+ * a schema that has not been run yet) instead of blaming the wrong one.
+ * Returns null for any other failure (not configured, network, auth).
+ */
+export function missingTableFromError(error: unknown): string | null {
+  if (!(error instanceof Error)) return null;
+  const match =
+    /Could not (?:read|insert into|update) ([A-Za-z0-9_]+) \(status 404\)/.exec(
+      error.message
+    );
+  return match ? match[1] : null;
+}
+
 /** Fetch one row by id. Returns null when no row matches. Throws on failure. */
 export async function fetchRowById(
   table: string,

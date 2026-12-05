@@ -12,6 +12,9 @@
 --   questionnaire_submissions  Questionnaire form, for when the DB save is
 --                            re-enabled (mirrors the file-storage record)
 --   website_ndas             NDA signing links created from the admin panel
+--   admin_login_attempts     Failed admin login attempts for brute-force
+--                            protection (lib/admin-login-rate-limit.ts).
+--                            Service key only — no anonymous policy.
 --
 -- Access model (matches lib/supabase-rest.ts):
 --   * Row Level Security is ON for every table.
@@ -22,6 +25,8 @@
 --     RLS entirely, so no SELECT policy is needed.
 --   * website_ndas has no anonymous policy at all: only the service key
 --     (admin API routes) can read or write it.
+--   * admin_login_attempts has no anonymous policy at all: only the
+--     service key (login route) can read or write it.
 --
 -- After running this, set these Vercel env vars (if not already set) and
 -- redeploy: NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
@@ -105,6 +110,21 @@ create table if not exists public.website_ndas (
 );
 
 -- ---------------------------------------------------------------------------
+-- admin_login_attempts (brute-force protection for the admin login)
+-- ---------------------------------------------------------------------------
+-- One row per key: "ip:<client-ip>" or "email:<admin-email>". The login
+-- route counts failed attempts in a 15-minute window and locks the key
+-- for 15 minutes at 5 failures. Stale rows are harmless (their window
+-- simply expires) and can be deleted any time.
+create table if not exists public.admin_login_attempts (
+  key text primary key,
+  attempts integer not null default 0,
+  first_attempt_at timestamptz not null default now(),
+  last_attempt_at timestamptz not null default now(),
+  locked_until timestamptz
+);
+
+-- ---------------------------------------------------------------------------
 -- Indexes (admin lists read newest first)
 -- ---------------------------------------------------------------------------
 create index if not exists popup_leads_created_at_idx
@@ -126,6 +146,7 @@ alter table public.book_sessions enable row level security;
 alter table public.contact_messages enable row level security;
 alter table public.questionnaire_submissions enable row level security;
 alter table public.website_ndas enable row level security;
+alter table public.admin_login_attempts enable row level security;
 
 -- Anonymous INSERT only (public forms). No SELECT/UPDATE/DELETE for anon.
 do $$
