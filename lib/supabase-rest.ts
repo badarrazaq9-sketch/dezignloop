@@ -123,3 +123,131 @@ export async function insertRow(
     return { ok: false, configured: true };
   }
 }
+
+/**
+ * Read rows without throwing: returns the rows (possibly empty) plus an
+ * error message when the read failed, so the admin dashboard can show the
+ * tables that did load and warn about the ones that did not (for example
+ * a table whose schema has not been run yet).
+ */
+export async function fetchTableRowsSafe(
+  table: string,
+  limit = 200
+): Promise<{ rows: Record<string, unknown>[]; error: string | null }> {
+  try {
+    const rows = await fetchTableRows(table, limit);
+    return { rows, error: null };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Unknown error';
+    console.error(`Supabase read of ${table} failed:`, message);
+    return { rows: [], error: message };
+  }
+}
+
+/** Fetch one row by id. Returns null when no row matches. Throws on failure. */
+export async function fetchRowById(
+  table: string,
+  id: number | string
+): Promise<Record<string, unknown> | null> {
+  const { url, serviceKey } = getSupabaseConfig();
+  if (!url || !serviceKey) throw new Error('Supabase is not configured');
+
+  const endpoint = `${url}/rest/v1/${table}?select=*&id=eq.${encodeURIComponent(
+    String(id)
+  )}&limit=1`;
+  const res = await fetch(endpoint, {
+    headers: restHeaders(serviceKey),
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`Could not read ${table} (status ${res.status})`);
+  const data = await res.json();
+  return Array.isArray(data) && data.length > 0 ? data[0] : null;
+}
+
+/**
+ * Fetch rows matching exact column filters (e.g. { lead_id: 12, status:
+ * 'pending' }). Throws on failure.
+ */
+export async function fetchRowsWhere(
+  table: string,
+  filters: Record<string, string | number>,
+  limit = 50
+): Promise<Record<string, unknown>[]> {
+  const { url, serviceKey } = getSupabaseConfig();
+  if (!url || !serviceKey) throw new Error('Supabase is not configured');
+
+  const query = Object.entries(filters)
+    .map(
+      ([key, value]) =>
+        `${encodeURIComponent(key)}=eq.${encodeURIComponent(String(value))}`
+    )
+    .join('&');
+  const endpoint = `${url}/rest/v1/${table}?select=*&${query}&order=created_at.desc&limit=${limit}`;
+  const res = await fetch(endpoint, {
+    headers: restHeaders(serviceKey),
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`Could not read ${table} (status ${res.status})`);
+  const data = await res.json();
+  return Array.isArray(data) ? data : [];
+}
+
+/**
+ * Insert one row and return the created row. Throws on failure. Uses the
+ * service key when available (required for tables with no anon policy,
+ * such as website_ndas).
+ */
+export async function insertRowReturning(
+  table: string,
+  row: Record<string, unknown>
+): Promise<Record<string, unknown>> {
+  const { url, serviceKey, anonKey } = getSupabaseConfig();
+  const key = serviceKey || anonKey;
+  if (!url || !key) throw new Error('Supabase is not configured');
+
+  const res = await fetch(`${url}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: restHeaders(key, { Prefer: 'return=representation' }),
+    body: JSON.stringify(row),
+    cache: 'no-store',
+  });
+  if (!res.ok) {
+    throw new Error(`Could not insert into ${table} (status ${res.status})`);
+  }
+  const data = await res.json();
+  if (!Array.isArray(data) || data.length === 0) {
+    throw new Error(`Could not insert into ${table} (no row returned)`);
+  }
+  return data[0];
+}
+
+/**
+ * Update rows matching exact column filters. Returns true when at least
+ * one row was updated. Throws on failure.
+ */
+export async function updateRows(
+  table: string,
+  filters: Record<string, string | number>,
+  patch: Record<string, unknown>
+): Promise<boolean> {
+  const { url, serviceKey } = getSupabaseConfig();
+  if (!url || !serviceKey) throw new Error('Supabase is not configured');
+
+  const query = Object.entries(filters)
+    .map(
+      ([key, value]) =>
+        `${encodeURIComponent(key)}=eq.${encodeURIComponent(String(value))}`
+    )
+    .join('&');
+  const res = await fetch(`${url}/rest/v1/${table}?${query}`, {
+    method: 'PATCH',
+    headers: restHeaders(serviceKey, { Prefer: 'return=representation' }),
+    body: JSON.stringify(patch),
+    cache: 'no-store',
+  });
+  if (!res.ok) {
+    throw new Error(`Could not update ${table} (status ${res.status})`);
+  }
+  const data = await res.json();
+  return Array.isArray(data) && data.length > 0;
+}

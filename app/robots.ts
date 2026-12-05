@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/admin/', '/private/', '/login/'],
+      disallow: ['/api/', '/admin/', '/nda/', '/private/', '/login/'],
     },
     sitemap: 'https://www.dezignloop.com/sitemap.xml',
   };

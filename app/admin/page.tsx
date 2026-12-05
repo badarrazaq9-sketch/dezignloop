@@ -1,51 +1,25 @@
 // app/admin/page.tsx
-// Admin dashboard: lead stats + tables for popup_leads and book_sessions.
+// Admin dashboard: one unified leads view for every lead source, like
+// TechCore Studio's /admin/leads — stat cards, search + type filter +
+// sort, a single table, a sectioned lead detail view, and per-lead NDA /
+// Project PDF / Email / Call actions (see components/admin/UnifiedLeads).
+//
 // Data is read on the server with the Supabase service key (PostgREST);
-// the key never reaches the browser. When the database env vars are not
-// set yet, the page still renders and explains exactly what is missing.
+// the key never reaches the browser. Questionnaire submissions saved as
+// files in Vercel Blob are read with lib/submission-store. A table that
+// cannot be read (for example because its schema has not been run yet)
+// does not break the page: the leads that did load are shown and the
+// missing table is named in a warning banner.
 import {
-  fetchTableCount,
-  fetchTableRows,
+  fetchTableRowsSafe,
   getSupabaseConfig,
 } from '@/lib/supabase-rest';
-import LeadsTable, { type TableColumn } from '@/components/admin/LeadsTable';
+import { listSubmissions, isBlobConfigured } from '@/lib/submission-store';
+import UnifiedLeads from '@/components/admin/UnifiedLeads';
 import LogoutButton from '@/components/admin/LogoutButton';
 import SubmissionsDownload from '@/components/admin/SubmissionsDownload';
 
 export const dynamic = 'force-dynamic';
-
-const POPUP_COLUMNS: TableColumn[] = [
-  { key: 'created_at', label: 'Date', type: 'date' },
-  { key: 'name', label: 'Name' },
-  { key: 'email', label: 'Email' },
-  { key: 'phone', label: 'Phone' },
-  { key: 'service', label: 'Service' },
-  { key: 'budget', label: 'Budget' },
-  { key: 'time_preference', label: 'Preferred Time' },
-];
-
-const BOOKING_COLUMNS: TableColumn[] = [
-  { key: 'created_at', label: 'Date', type: 'date' },
-  { key: 'name', label: 'Name' },
-  { key: 'email', label: 'Email' },
-  { key: 'phone', label: 'Phone' },
-  { key: 'service', label: 'Service' },
-  { key: 'time_preference', label: 'Preferred Time' },
-  { key: 'message', label: 'Message' },
-  { key: 'contacted_at', label: 'Contacted', type: 'date' },
-  { key: 'follow_up_count', label: 'Follow-ups' },
-  { key: 'last_follow_up_at', label: 'Last Follow-up', type: 'date' },
-  { key: 'follow_up_notes', label: 'Follow-up Notes' },
-];
-
-function StatCard({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="bg-white rounded-2xl shadow border border-gray-200 p-6">
-      <p className="text-sm font-medium text-gray-500">{label}</p>
-      <p className="mt-2 text-4xl font-black text-gray-900">{value}</p>
-    </div>
-  );
-}
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -57,7 +31,7 @@ function Shell({ children }: { children: React.ReactNode }) {
               Dezign<span className="text-primary">Loop</span> Admin
             </h1>
             <p className="text-sm text-gray-500">
-              Questionnaire leads &amp; booking sessions
+              Questionnaire leads, bookings &amp; contact messages
             </p>
           </div>
           <LogoutButton />
@@ -102,35 +76,37 @@ export default async function AdminDashboardPage() {
     );
   }
 
-  const weekAgoIso = new Date(
-    Date.now() - 7 * 24 * 60 * 60 * 1000
-  ).toISOString();
+  // Load every lead source. One missing table must not hide the rest.
+  const [popup, bookings, contact] = await Promise.all([
+    fetchTableRowsSafe('popup_leads'),
+    fetchTableRowsSafe('book_sessions'),
+    fetchTableRowsSafe('contact_messages'),
+  ]);
 
-  let popupLeads: Record<string, unknown>[] = [];
-  let bookSessions: Record<string, unknown>[] = [];
-  let totalLeads = 0;
-  let totalBookings = 0;
-  let newThisWeek = 0;
-  let loadError = false;
-
-  try {
-    [popupLeads, bookSessions, totalLeads, totalBookings] = await Promise.all([
-      fetchTableRows('popup_leads'),
-      fetchTableRows('book_sessions'),
-      fetchTableCount('popup_leads'),
-      fetchTableCount('book_sessions'),
-    ]);
-    const [leadsThisWeek, bookingsThisWeek] = await Promise.all([
-      fetchTableCount('popup_leads', weekAgoIso),
-      fetchTableCount('book_sessions', weekAgoIso),
-    ]);
-    newThisWeek = leadsThisWeek + bookingsThisWeek;
-  } catch (err) {
-    console.error('Admin dashboard data load failed:', err);
-    loadError = true;
+  let fileSubmissions: Record<string, unknown>[] = [];
+  let fileError: string | null = null;
+  if (isBlobConfigured()) {
+    try {
+      const records = await listSubmissions();
+      fileSubmissions = records.map((record) => ({
+        ...record,
+      }));
+    } catch (err) {
+      fileError =
+        err instanceof Error ? err.message : 'Could not read submission files';
+      console.error('Admin dashboard file submissions failed:', err);
+    }
   }
 
-  if (loadError) {
+  const missingTables = [
+    popup.error ? 'popup_leads' : null,
+    bookings.error ? 'book_sessions' : null,
+    contact.error ? 'contact_messages' : null,
+  ].filter((name): name is string => name !== null);
+
+  // Nothing at all could be read: the schema SQL almost certainly has not
+  // been run in Supabase yet.
+  if (missingTables.length === 3) {
     return (
       <Shell>
         <div className="bg-white rounded-2xl shadow border border-red-200 p-8 max-w-2xl">
@@ -140,9 +116,10 @@ export default async function AdminDashboardPage() {
           <p className="text-gray-700 mb-4">
             The database is configured, but the lead tables could not be read.
             The most common cause: the schema SQL has not been run in Supabase
-            yet, so the <code className="font-mono text-sm">popup_leads</code>{' '}
-            and <code className="font-mono text-sm">book_sessions</code>{' '}
-            tables do not exist.
+            yet, so the <code className="font-mono text-sm">popup_leads</code>,{' '}
+            <code className="font-mono text-sm">book_sessions</code> and{' '}
+            <code className="font-mono text-sm">contact_messages</code> tables
+            do not exist.
           </p>
           <p className="text-sm text-gray-500">
             Run the delivered schema file (dezignloop-supabase-schema.sql) in
@@ -155,21 +132,29 @@ export default async function AdminDashboardPage() {
 
   return (
     <Shell>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Questionnaire leads (total)" value={totalLeads} />
-        <StatCard label="Booking sessions (total)" value={totalBookings} />
-        <StatCard label="New this week" value={newThisWeek} />
-      </div>
+      {(missingTables.length > 0 || fileError) && (
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl px-5 py-4 text-sm text-amber-800">
+          <p className="font-semibold">Some lead sources could not be loaded</p>
+          {missingTables.length > 0 && (
+            <p className="mt-1">
+              Missing tables: {missingTables.join(', ')} — run
+              dezignloop-supabase-schema.sql in the Supabase SQL Editor, then
+              refresh this page.
+            </p>
+          )}
+          {fileError && (
+            <p className="mt-1">
+              Questionnaire submission files could not be read ({fileError}).
+            </p>
+          )}
+        </div>
+      )}
 
-      <LeadsTable
-        title="Questionnaire Leads"
-        columns={POPUP_COLUMNS}
-        rows={popupLeads}
-      />
-      <LeadsTable
-        title="Booking Sessions"
-        columns={BOOKING_COLUMNS}
-        rows={bookSessions}
+      <UnifiedLeads
+        popupLeads={popup.rows}
+        bookSessions={bookings.rows}
+        questionnaireFiles={fileSubmissions}
+        contactMessages={contact.rows}
       />
     </Shell>
   );
