@@ -39,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/shopify-vs-wordpress-small-business',
     '/blog/woocommerce-vs-shopify-small-business',
     '/blog/how-much-does-an-ecommerce-website-cost-2026',
+    '/blog/wordpress-vs-wix-small-business',
+    '/blog/local-seo-services-small-business-2026',
   ];
 
   return routes.map((route) => ({

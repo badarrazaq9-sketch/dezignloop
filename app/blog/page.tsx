@@ -358,6 +358,66 @@ export default function BlogIndex() {
                 </Link>
               </div>
             </div>
+            <div
+              key="wordpress-vs-wix-small-business"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  WordPress vs Wix for Small Business
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  WordPress vs Wix compared for small business owners: costs, ease of use, SEO, design flexibility, and e-commerce — plus when to pick each one.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Easiest launch vs most room to grow
+                  </div>
+                </div>
+                <Link
+                  href="/blog/wordpress-vs-wix-small-business"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="local-seo-services-small-business-2026"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Local SEO Services for Small Business: What to Expect in 2026
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  What local SEO services actually include, realistic 2026 pricing, how to pick a provider, the red flags, and what you can do yourself this week.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Reach the map pack — without getting ripped off
+                  </div>
+                </div>
+                <Link
+                  href="/blog/local-seo-services-small-business-2026"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
           </div>
 
         </div>
