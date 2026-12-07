@@ -16,7 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services/social-media-marketing-smm',
     '/services/mobile-app-development',
     '/services/custom-development',
-    '/chicago-custom-software-development',
     '/services/video-editing',
     '/services/ebook-services',
     '/services/mascot-logo',
@@ -37,6 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/wordpress-vs-shopify-vs-squarespace',
     '/blog/signs-website-losing-customers',
     '/blog/local-seo-playbook-2026',
+    '/blog/shopify-vs-wordpress-small-business',
+    '/blog/woocommerce-vs-shopify-small-business',
+    '/blog/how-much-does-an-ecommerce-website-cost-2026',
   ];
 
   return routes.map((route) => ({
