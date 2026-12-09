@@ -1,16 +1,15 @@
-// lib/discord.ts
-// Best-effort Discord notifications for new form submissions.
+// lib/ntfy.ts
+// Best-effort ntfy.sh notifications for new form submissions.
 //
-// FREE — uses a Discord channel webhook, no paid service or account.
-// Discord works in Pakistan (Telegram is blocked there). Configure with
-// one env var (Vercel → Project → Settings → Environment Variables, or
-// .env.local for local dev):
-//   DISCORD_WEBHOOK_URL — webhook URL from a private Discord server
-//     channel (Server Settings → Integrations → Webhooks → New Webhook).
-//     The user creates the server + webhook on their phone and pastes
-//     the URL into Vercel.
+// FREE — uses ntfy.sh, no account, no server, no webhook setup. The user
+// only installs the free ntfy app on their phone and subscribes to one
+// secret topic. Configure with one env var (Vercel → Project →
+// Settings → Environment Variables, or .env.local for local dev):
+//   NTFY_TOPIC — the secret topic name (a long random string, e.g.
+//     agency-leads-<random>). Anyone who knows the topic can read the
+//     messages, so it must stay secret and unguessable.
 //
-// Silently no-ops when the var is unset, and NEVER throws — a Discord
+// Silently no-ops when the var is unset, and NEVER throws — an ntfy
 // problem must never fail (or delay) a form submission.
 // Call it after the existing save/email work, on the success path only.
 export interface LeadNotification {
@@ -26,8 +25,8 @@ export interface LeadNotification {
   message?: string | null;
 }
 
-const DISCORD_TIMEOUT_MS = 8000;
-const MAX_MESSAGE_CHARS = 1800; // Discord message content limit is 2000.
+const NTFY_TIMEOUT_MS = 8000;
+const MAX_BODY_CHARS = 3500;
 
 function firstLines(value: string | null | undefined, maxLines = 5): string {
   if (!value) return '—';
@@ -39,23 +38,18 @@ function firstLines(value: string | null | undefined, maxLines = 5): string {
   return lines.length ? lines.join('\n') : '—';
 }
 
-/** Send one Discord message about a new lead. Returns true on delivery, false otherwise. Never throws. */
+/** Send one ntfy message about a new lead. Returns true on delivery, false otherwise. Never throws. */
 export async function sendLeadNotification(
   notification: LeadNotification
 ): Promise<boolean> {
-  const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
-  if (!webhookUrl) return false;
-  if (
-    !webhookUrl.startsWith('https://discord.com/api/webhooks/') &&
-    !webhookUrl.startsWith('https://discordapp.com/api/webhooks/')
-  ) {
-    return false;
-  }
+  const topic = process.env.NTFY_TOPIC;
+  if (!topic) return false;
+  // Only a plain topic slug is ever used — never a full URL or weird value.
+  if (!/^[A-Za-z0-9_-]+$/.test(topic)) return false;
 
   try {
-    const text = [
-      `New ${notification.type} lead — ${notification.brand}`,
-      '',
+    const title = `New ${notification.type} lead — ${notification.brand}`;
+    const body = [
       `Name: ${notification.name ?? '—'}`,
       `Email: ${notification.email ?? '—'}`,
       `Phone: ${notification.phone ?? '—'}`,
@@ -63,20 +57,24 @@ export async function sendLeadNotification(
       `Message: ${firstLines(notification.message)}`,
     ]
       .join('\n')
-      .slice(0, MAX_MESSAGE_CHARS);
+      .slice(0, MAX_BODY_CHARS);
 
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), DISCORD_TIMEOUT_MS);
+    const timeout = setTimeout(() => controller.abort(), NTFY_TIMEOUT_MS);
     try {
-      const res = await fetch(webhookUrl, {
+      const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: text }),
+        headers: {
+          Title: title,
+          Priority: 'high',
+          Tags: 'briefcase',
+        },
+        body,
         signal: controller.signal,
       });
       if (!res.ok) {
         console.error(
-          'Discord notification failed:',
+          'ntfy notification failed:',
           res.status,
           await res.text().catch(() => '')
         );
@@ -88,7 +86,7 @@ export async function sendLeadNotification(
     }
   } catch (err) {
     // Never let a notification problem break the form flow.
-    console.error('Discord notification error:', err);
+    console.error('ntfy notification error:', err);
     return false;
   }
 }

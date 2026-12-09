@@ -18,7 +18,7 @@
 // import { insertRow } from '@/lib/supabase-rest';
 // import { escapeHtml, notifyAdmin } from '@/lib/notify';
 import { sendAdminEmail } from '@/lib/notify';
-import { sendLeadNotification } from '@/lib/discord';
+import { sendLeadNotification } from '@/lib/ntfy';
 import {
   saveSubmission,
   type SubmissionRecord,
@@ -169,8 +169,8 @@ export async function POST(request: Request) {
     );
   }
 
-  // Best-effort Discord notification (free). Never throws and never
-  // affects the response — see lib/discord.ts.
+  // Best-effort ntfy notification (free). Never throws and never
+  // affects the response — see lib/ntfy.ts.
   await sendLeadNotification({
     brand: 'DezignLoop',
     type: 'Questionnaire',
