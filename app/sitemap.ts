@@ -29,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/questionnaire',
     '/blog',
+    '/blog/website-redesign-cost-small-business-2026',
+    '/blog/how-long-does-it-take-to-build-a-website',
     '/blog/how-much-does-a-logo-cost-small-business',
     '/blog/how-to-choose-a-web-designer',
     '/blog/how-to-start-selling-online-small-business',
