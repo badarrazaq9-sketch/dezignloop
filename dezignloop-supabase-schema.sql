@@ -4,13 +4,12 @@
 -- policy is created only when it does not exist yet.
 --
 -- Tables:
---   popup_leads              Exit-intent audit popup + questionnaire form
---                            (DB save currently commented out by the owner's
---                            order 2026-10-23 — see app/api/questionnaire)
+--   popup_leads              Exit-intent audit popup
 --   book_sessions            Strategy-session booking form
 --   contact_messages         Plain message form on /contact
---   questionnaire_submissions  Questionnaire form, for when the DB save is
---                            re-enabled (mirrors the file-storage record)
+--   questionnaire_submissions  Questionnaire form (POST /api/questionnaire,
+--                            database-first with email + file fallback —
+--                            mirrors the file-storage record)
 --   website_ndas             NDA signing links created from the admin panel
 --   admin_login_attempts     Failed admin login attempts for brute-force
 --                            protection (lib/admin-login-rate-limit.ts).

@@ -1,22 +1,24 @@
 // app/api/questionnaire/route.ts
 // Receives questionnaire submissions from /questionnaire.
 //
-// MODE (2026-10-23, Kelley's order): EMAIL + FILE STORAGE. Submissions
-// are emailed to Kelley (ADMIN_NOTIFY_EMAIL when set, otherwise
-// kelleyjackson004@gmail.com) with every answer listed one per line, AND
-// saved as a JSON file in Vercel Blob storage (lib/submission-store.ts)
-// so the admin can download them all as one CSV. Submissions are NOT
-// saved to the database. The original Supabase save path is preserved
-// below as comments — re-enable it when Supabase is ready (see the
-// commented block in POST).
+// MODE (2026-12-05, TechCore-style): DATABASE FIRST with a graceful
+// fallback. Submissions are saved to the `questionnaire_submissions`
+// table in Supabase (same fields as the file-storage record), AND saved
+// as a JSON file in Vercel Blob storage (lib/submission-store.ts), AND
+// emailed to Kelley (ADMIN_NOTIFY_EMAIL when set, otherwise
+// kelleyjackson004@gmail.com) with every answer listed one per line.
 //
-// The delivered schema's popup_leads columns are: name, email, phone,
-// service, budget, time_preference — the form's free-text answers ride in
-// `message` (business details + anything-else) and are folded into the
-// service value for the DB row so no answer is ever lost.
-// DB save commented out by Kelley's order 2026-10-23 — re-enable when Supabase is ready
-// import { insertRow } from '@/lib/supabase-rest';
-// import { escapeHtml, notifyAdmin } from '@/lib/notify';
+// The database save is best-effort on purpose: if the table does not
+// exist yet (schema SQL not run) or the insert fails for any reason, the
+// submission still goes through via email + file storage and returns
+// success. A real lead is never 503'd and never lost because of the
+// database. Only when ALL THREE captures fail does the submitter hear
+// so (503) — exactly the previous behaviour.
+//
+// Per-service answers arrive in `message` as labeled lines (the form
+// folds each service's questions into one text block); they are stored
+// as-is in the `notes` column and shown in the admin detail view.
+import { insertRow } from '@/lib/supabase-rest';
 import { sendAdminEmail } from '@/lib/notify';
 import { sendLeadNotification } from '@/lib/ntfy';
 import {
@@ -57,99 +59,86 @@ export async function POST(request: Request) {
     );
   }
 
+  const business = clean(body.business ?? body.businessName, 500);
   const service = clean(body.service, 500);
   const notes = clean(body.message ?? body.notes);
-  const serviceValue = notes
-    ? [service, `Notes: ${notes}`].filter(Boolean).join(' — ')
-    : service;
-
-  const row = {
-    name,
-    email,
-    phone: clean(body.phone, 100),
-    service: serviceValue,
-    budget: clean(body.budget, 200),
-    time_preference: clean(body.time_preference ?? body.timePreference, 200),
-  };
-
-  // --- DB save commented out by Kelley's order 2026-10-23 — re-enable when Supabase is ready ---
-  // const result = await insertRow('popup_leads', row);
-  // if (!result.configured) {
-  //   return Response.json(
-  //     {
-  //       success: false,
-  //       message:
-  //         'Submissions are temporarily unavailable. Please email support@dezignloop.com instead.',
-  //     },
-  //     { status: 503 }
-  //   );
-  // }
-  // if (!result.ok) {
-  //   return Response.json(
-  //     {
-  //       success: false,
-  //       message: 'Something went wrong saving your answers. Please try again.',
-  //     },
-  //     { status: 500 }
-  //   );
-  // }
-  //
-  // Legacy post-save HTML notification (was best-effort, after the DB save).
-  // Replaced by the plain-text email below; restore it with the DB save.
-  // await notifyAdmin(
-  //   `New questionnaire lead: ${name}`,
-  //   `<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-  //     <h2 style="color: #1C9FF0;">New Questionnaire Lead</h2>
-  //     <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-  //     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-  //     <p><strong>Phone:</strong> ${escapeHtml(row.phone ?? '—')}</p>
-  //     <p><strong>Service:</strong> ${escapeHtml(serviceValue ?? '—')}</p>
-  //     <p><strong>Budget:</strong> ${escapeHtml(row.budget ?? '—')}</p>
-  //     <p><strong>Timeline:</strong> ${escapeHtml(row.time_preference ?? '—')}</p>
-  //     <p style="color: #666; font-size: 12px;">Submitted via the website questionnaire. Full details are in the admin dashboard.</p>
-  //   </div>`
-  // );
-
-  const business = clean(body.business ?? body.businessName, 500);
 
   const record: SubmissionRecord = {
     received_at: new Date().toISOString(),
     name,
     email,
-    phone: row.phone,
+    phone: clean(body.phone, 100),
     business,
     service,
-    budget: row.budget,
-    time_preference: row.time_preference,
+    budget: clean(body.budget, 200),
+    time_preference: clean(body.time_preference ?? body.timePreference, 200),
     notes,
   };
 
-  // File storage (additional capture, Kelley's order 2026-10-23): save the
-  // submission as a JSON file in Vercel Blob so it can be downloaded from
-  // the admin panel as CSV. Silently skipped when the Blob token is not
-  // set yet — the email below remains the primary capture either way.
+  // 1) Database first (TechCore-style). Best-effort by design: a missing
+  // table or failed insert is logged server-side and the submission
+  // continues to the captures below instead of failing the lead.
+  let dbSaved = false;
+  try {
+    const result = await insertRow('questionnaire_submissions', {
+      name: record.name,
+      email: record.email,
+      phone: record.phone,
+      business: record.business,
+      service: record.service,
+      budget: record.budget,
+      time_preference: record.time_preference,
+      notes: record.notes,
+    });
+    dbSaved = result.ok;
+    if (!result.ok) {
+      console.error(
+        'Questionnaire DB save failed (table may not exist yet — submission continues via email + file storage) for submitter:',
+        email
+      );
+    }
+  } catch (err) {
+    console.error(
+      'Questionnaire DB save threw (submission continues via email + file storage) for submitter:',
+      email,
+      err
+    );
+  }
+
+  // 2) File storage (additional capture): save the submission as a JSON
+  // file in Vercel Blob so it can be downloaded from the admin panel as
+  // CSV. Silently skipped when the Blob token is not set yet — the email
+  // below remains a capture either way.
   const stored = await saveSubmission(record);
 
-  // Email: send every submitted field to Kelley, one per line.
+  // 3) Email: send every submitted field to Kelley, one per line.
   const text = [
     'New questionnaire submission from dezignloop.com',
     '',
     `Name: ${name}`,
     `Email: ${email}`,
-    `Phone: ${row.phone ?? '—'}`,
+    `Phone: ${record.phone ?? '—'}`,
     `Business: ${business ?? '—'}`,
     `Service needed: ${service ?? '—'}`,
-    `Budget: ${row.budget ?? '—'}`,
-    `Timeline: ${row.time_preference ?? '—'}`,
+    `Budget: ${record.budget ?? '—'}`,
+    `Timeline: ${record.time_preference ?? '—'}`,
     `Notes: ${notes ?? '—'}`,
   ].join('\n');
 
   const sent = await sendAdminEmail(`New questionnaire lead: ${name}`, text);
-  if (!sent && !stored) {
-    // Never fake a success: only when BOTH captures failed (the email
-    // could not leave and no file was saved) does the submitter hear so.
+  if (!sent) {
     console.error(
-      'Questionnaire submission could not be captured (email failed, no file saved) for submitter:',
+      'Questionnaire email failed for submitter:',
+      email,
+      dbSaved ? '(lead is safe in the database)' : stored ? '(lead is safe in file storage)' : '(no capture succeeded)'
+    );
+  }
+
+  if (!dbSaved && !stored && !sent) {
+    // Never fake a success: only when ALL captures failed (the database
+    // insert, the email, and the file save) does the submitter hear so.
+    console.error(
+      'Questionnaire submission could not be captured anywhere (DB, email, file all failed) for submitter:',
       email
     );
     return Response.json(
@@ -159,13 +148,6 @@ export async function POST(request: Request) {
           'Submissions are temporarily unavailable. Please email support@dezignloop.com instead.',
       },
       { status: 503 }
-    );
-  }
-  if (!sent) {
-    // The lead is safe in file storage even though the email failed.
-    console.error(
-      'Questionnaire email failed, but the submission was saved to file storage for submitter:',
-      email
     );
   }
 

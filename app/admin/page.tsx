@@ -79,10 +79,11 @@ export default async function AdminDashboardPage() {
   }
 
   // Load every lead source. One missing table must not hide the rest.
-  const [popup, bookings, contact, logins] = await Promise.all([
+  const [popup, bookings, contact, dbQuestionnaire, logins] = await Promise.all([
     fetchTableRowsSafe('popup_leads'),
     fetchTableRowsSafe('book_sessions'),
     fetchTableRowsSafe('contact_messages'),
+    fetchTableRowsSafe('questionnaire_submissions'),
     // Login history is not a lead source: a missing admin_login_logs
     // table is shown as a note in the section, never as a page error.
     fetchRecentLogins(20),
@@ -107,11 +108,12 @@ export default async function AdminDashboardPage() {
     popup.error ? 'popup_leads' : null,
     bookings.error ? 'book_sessions' : null,
     contact.error ? 'contact_messages' : null,
+    dbQuestionnaire.error ? 'questionnaire_submissions' : null,
   ].filter((name): name is string => name !== null);
 
   // Nothing at all could be read: the schema SQL almost certainly has not
   // been run in Supabase yet.
-  if (missingTables.length === 3) {
+  if (missingTables.length === 4) {
     return (
       <Shell>
         <div className="bg-white rounded-2xl shadow border border-red-200 p-8 max-w-2xl">
@@ -122,9 +124,10 @@ export default async function AdminDashboardPage() {
             The database is configured, but the lead tables could not be read.
             The most common cause: the schema SQL has not been run in Supabase
             yet, so the <code className="font-mono text-sm">popup_leads</code>,{' '}
-            <code className="font-mono text-sm">book_sessions</code> and{' '}
-            <code className="font-mono text-sm">contact_messages</code> tables
-            do not exist.
+            <code className="font-mono text-sm">book_sessions</code>,{' '}
+            <code className="font-mono text-sm">contact_messages</code> and{' '}
+            <code className="font-mono text-sm">questionnaire_submissions</code>{' '}
+            tables do not exist.
           </p>
           <p className="text-sm text-gray-500">
             Run the delivered schema file (dezignloop-supabase-schema.sql) in
@@ -159,6 +162,7 @@ export default async function AdminDashboardPage() {
         popupLeads={popup.rows}
         bookSessions={bookings.rows}
         questionnaireFiles={fileSubmissions}
+        questionnaireDb={dbQuestionnaire.rows}
         contactMessages={contact.rows}
       />
 
