@@ -83,7 +83,7 @@ export async function POST(request: Request) {
     // affects the response — see lib/ntfy.ts.
     await sendLeadNotification({
       brand: 'DezignLoop',
-      type: 'Contact',
+      type: 'Popup',
       name: fullName,
       email,
       phone,
@@ -103,7 +103,7 @@ export async function POST(request: Request) {
     // Best-effort ntfy notification (free). Never throws — see lib/ntfy.ts.
     await sendLeadNotification({
       brand: 'DezignLoop',
-      type: 'Contact',
+      type: 'Popup',
       name: fullName,
       email,
       phone,
