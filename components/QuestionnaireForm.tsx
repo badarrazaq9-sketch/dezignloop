@@ -15,13 +15,29 @@ import { useEffect, useState } from 'react';
 
 const SERVICES = [
   'Web Design',
-  'Logo & Branding',
+  'Logo Design',
+  'Branding',
   'E-commerce Store',
-  'SEO',
-  'Mobile App',
+  'App Development',
   'Custom Software',
+  'SEO',
   'Something Else',
 ];
+
+// Services whose questions are the shared website set below (purpose,
+// existing website, colors, competitors, payment, pages). Logo Design,
+// Branding and App Development get their own question blocks instead.
+const WEBSITE_SERVICES = [
+  'Web Design',
+  'E-commerce Store',
+  'Custom Software',
+  'SEO',
+];
+
+const LOGO_STYLES = ['Modern', 'Minimalist', 'Bold', 'Playful', 'Luxury'];
+const LOGO_USAGES = ['Website', 'Print', 'Social media', 'Packaging', 'All of the above'];
+const APP_PLATFORMS = ['iOS', 'Android', 'Both'];
+const APP_DESIGNS = ['I already have designs', 'I need design too'];
 
 const INDUSTRIES = [
   'Technology & Software',
@@ -91,6 +107,15 @@ interface FormState {
   hostingProvider: string;
   hostingUsername: string;
   notes: string;
+  // Per-service answers (only the active service's fields are submitted).
+  logoStyle: string;
+  logoUsage: string;
+  brandStory: string;
+  targetAudience: string;
+  brandAssets: string;
+  appPlatform: string;
+  appFeatures: string;
+  appDesign: string;
 }
 
 const INITIAL: FormState = {
@@ -119,6 +144,14 @@ const INITIAL: FormState = {
   hostingProvider: '',
   hostingUsername: '',
   notes: '',
+  logoStyle: '',
+  logoUsage: '',
+  brandStory: '',
+  targetAudience: '',
+  brandAssets: '',
+  appPlatform: '',
+  appFeatures: '',
+  appDesign: '',
 };
 
 const inputClass =
@@ -230,25 +263,68 @@ export default function QuestionnaireForm() {
     setError(null);
     setIsSubmitting(true);
 
-    const lines: Array<[string, string]> = [
-      ['Industry', form.industry],
-      ['Business name', form.businessName],
-      ['Logo', form.logo],
-      ['Slogan', form.slogan],
-      ['Purpose of the website', form.purpose],
-      [
+    // Only the active service's questions are submitted, so answers
+    // from a previously selected service never leak into the message.
+    const serviceLines = (): Array<[string, string]> => {
+      const existingWebsite: [string, string] = [
         'Existing website',
         form.hasWebsite === 'yes'
           ? form.existingWebsiteUrl.trim() || 'Yes'
           : form.hasWebsite === 'no'
             ? 'No'
             : '',
-      ],
-      ['Color preferences', form.colorPreferences],
-      ['Competitors / sites you like', form.competitors],
-      ['Payment integration', form.paymentIntegration],
-      ['Specific requirements', form.specificRequirements],
-      ['Content pages', form.contentPages],
+      ];
+      switch (form.service) {
+        case 'Logo Design':
+          return [
+            ['Logo style', form.logoStyle],
+            ['Logo usage', form.logoUsage],
+            ['Color preferences', form.colorPreferences],
+            ['Logos you like / competitors', form.competitors],
+            ['Specific requirements', form.specificRequirements],
+          ];
+        case 'Branding':
+          return [
+            ['Brand story', form.brandStory],
+            ['Target audience', form.targetAudience],
+            ['Existing brand assets', form.brandAssets],
+            ['Color preferences', form.colorPreferences],
+            ['Brands admired / competitors', form.competitors],
+            ['Specific requirements', form.specificRequirements],
+          ];
+        case 'App Development':
+          return [
+            ['Platform', form.appPlatform],
+            ['Features needed', form.appFeatures],
+            existingWebsite,
+            ['App design', form.appDesign],
+            ['Specific requirements', form.specificRequirements],
+          ];
+        case 'Something Else':
+          return [
+            ['What they need', form.purpose],
+            ['Specific requirements', form.specificRequirements],
+          ];
+        default:
+          // Website services: the shared website question set.
+          return [
+            ['Logo', form.logo],
+            ['Slogan', form.slogan],
+            ['Purpose of the website', form.purpose],
+            existingWebsite,
+            ['Color preferences', form.colorPreferences],
+            ['Competitors / sites you like', form.competitors],
+            ['Payment integration', form.paymentIntegration],
+            ['Specific requirements', form.specificRequirements],
+            ['Content pages', form.contentPages],
+          ];
+      }
+    };
+
+    const lines: Array<[string, string]> = [
+      ['Industry', form.industry],
+      ['Business name', form.businessName],
+      ...serviceLines(),
       [
         'Domain',
         form.hasDomain === 'yes'
@@ -443,6 +519,11 @@ export default function QuestionnaireForm() {
                 ))}
               </select>
             </div>
+            {/* Per-service questions: the website services share the
+                block below; logo, branding and app work get their own
+                questions; "Something Else" gets a short generic set. */}
+            {WEBSITE_SERVICES.includes(form.service) && (
+              <>
             <div>
               <label className={labelClass}>Do you have a logo?</label>
               <ChoiceRow
@@ -554,6 +635,236 @@ export default function QuestionnaireForm() {
                 placeholder="e.g. Home, About Us, Services, Portfolio, Contact, FAQs..."
               />
             </div>
+              </>
+            )}
+
+            {form.service === 'Logo Design' && (
+              <>
+                <div>
+                  <label className={labelClass}>What style should the logo be?</label>
+                  <ChoiceRow
+                    value={form.logoStyle}
+                    onChange={setValue('logoStyle')}
+                    options={LOGO_STYLES}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Where will the logo be used?</label>
+                  <ChoiceRow
+                    value={form.logoUsage}
+                    onChange={setValue('logoUsage')}
+                    options={LOGO_USAGES}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Any color preferences?</label>
+                  <input
+                    type="text"
+                    value={form.colorPreferences}
+                    onChange={set('colorPreferences')}
+                    className={inputClass}
+                    placeholder="e.g. Blue & white, dark theme, warm earth tones..."
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Logos you like, or competitors&apos; logos
+                  </label>
+                  <textarea
+                    value={form.competitors}
+                    onChange={set('competitors')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="Paste links or names of logos you like..."
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Specific requirements or preferences
+                  </label>
+                  <textarea
+                    value={form.specificRequirements}
+                    onChange={set('specificRequirements')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="Anything the logo must include or avoid..."
+                  />
+                </div>
+              </>
+            )}
+
+            {form.service === 'Branding' && (
+              <>
+                <div>
+                  <label className={labelClass}>
+                    What is your brand story?
+                  </label>
+                  <textarea
+                    value={form.brandStory}
+                    onChange={set('brandStory')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="What does your brand stand for? What makes it different..."
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Who is your target audience?
+                  </label>
+                  <textarea
+                    value={form.targetAudience}
+                    onChange={set('targetAudience')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="Who are your customers — age, interests, where they are..."
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Do you already have brand assets?
+                  </label>
+                  <input
+                    type="text"
+                    value={form.brandAssets}
+                    onChange={set('brandAssets')}
+                    className={inputClass}
+                    placeholder="e.g. A logo, brand colors, fonts — or nothing yet"
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>Any color preferences?</label>
+                  <input
+                    type="text"
+                    value={form.colorPreferences}
+                    onChange={set('colorPreferences')}
+                    className={inputClass}
+                    placeholder="e.g. Blue & white, dark theme, warm earth tones..."
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Brands you admire, or competitors
+                  </label>
+                  <textarea
+                    value={form.competitors}
+                    onChange={set('competitors')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="Brands whose look and feel you like..."
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Specific requirements or preferences
+                  </label>
+                  <textarea
+                    value={form.specificRequirements}
+                    onChange={set('specificRequirements')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="What the branding must cover — logo, colors, guidelines..."
+                  />
+                </div>
+              </>
+            )}
+
+            {form.service === 'App Development' && (
+              <>
+                <div>
+                  <label className={labelClass}>Which platform?</label>
+                  <ChoiceRow
+                    value={form.appPlatform}
+                    onChange={setValue('appPlatform')}
+                    options={APP_PLATFORMS}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    What should the app do? (must-have features)
+                  </label>
+                  <textarea
+                    value={form.appFeatures}
+                    onChange={set('appFeatures')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="e.g. User accounts, bookings, payments, push notifications..."
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Do you already have an app or website?
+                  </label>
+                  <ChoiceRow
+                    value={form.hasWebsite}
+                    onChange={setValue('hasWebsite')}
+                    options={['yes', 'no']}
+                  />
+                  {form.hasWebsite === 'yes' && (
+                    <input
+                      type="text"
+                      value={form.existingWebsiteUrl}
+                      onChange={set('existingWebsiteUrl')}
+                      className={`${inputClass} mt-3`}
+                      placeholder="Your current app or website URL"
+                    />
+                  )}
+                </div>
+                <div>
+                  <label className={labelClass}>Do you have app designs?</label>
+                  <ChoiceRow
+                    value={form.appDesign}
+                    onChange={setValue('appDesign')}
+                    options={APP_DESIGNS}
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Specific requirements or preferences
+                  </label>
+                  <textarea
+                    value={form.specificRequirements}
+                    onChange={set('specificRequirements')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="Any special features, integrations, or requirements..."
+                  />
+                </div>
+              </>
+            )}
+
+            {form.service === 'Something Else' && (
+              <>
+                <div>
+                  <label className={labelClass}>What do you need?</label>
+                  <textarea
+                    value={form.purpose}
+                    onChange={set('purpose')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="Tell us what you are looking for..."
+                  />
+                </div>
+                <div>
+                  <label className={labelClass}>
+                    Specific requirements or preferences
+                  </label>
+                  <textarea
+                    value={form.specificRequirements}
+                    onChange={set('specificRequirements')}
+                    className={inputClass}
+                    rows={3}
+                    placeholder="Any special features, integrations, or requirements..."
+                  />
+                </div>
+              </>
+            )}
+
+            {form.service === '' && (
+              <p className="text-sm text-gray-500">
+                Select a service above and the questions for that service
+                will appear here.
+              </p>
+            )}
           </>
         )}
 
