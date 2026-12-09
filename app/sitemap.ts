@@ -29,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/questionnaire',
     '/blog',
+    '/blog/website-redesign-cost-small-business-2026',
+    '/blog/how-long-does-it-take-to-build-a-website',
     '/blog/how-much-does-a-logo-cost-small-business',
     '/blog/how-to-choose-a-web-designer',
     '/blog/how-to-start-selling-online-small-business',
@@ -41,8 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/how-much-does-an-ecommerce-website-cost-2026',
     '/blog/wordpress-vs-wix-small-business',
     '/blog/local-seo-services-small-business-2026',
-    '/blog/website-redesign-cost-small-business-2026',
-    '/blog/how-long-does-it-take-to-build-a-website',
     '/blog/web-design-trends-2026',
   ];
 
