@@ -4,7 +4,8 @@
 // best-effort afterwards, so a mail problem can never lose a booking
 // (the previous version returned an error before saving when the email
 // credentials were missing).
-import { insertRow } from '@/lib/supabase-rest';
+import { insertRowWithSourceFallback } from '@/lib/supabase-rest';
+import { resolveSourceInfo } from '@/lib/source-tracking';
 import { escapeHtml, notifyAdmin } from '@/lib/notify';
 import { sendLeadNotification } from '@/lib/ntfy';
 
@@ -49,14 +50,22 @@ export async function POST(request: Request) {
     );
   }
 
-  const result = await insertRow('book_sessions', {
-    name,
-    email,
-    phone,
-    service,
-    time_preference: timePreference,
-    message,
-  });
+  // Source tracking (UTM + referrer, classified): frontend fields win,
+  // Referer header fills the landing page + UTM when they are absent.
+  const sourceInfo = resolveSourceInfo(body, request);
+
+  const result = await insertRowWithSourceFallback(
+    'book_sessions',
+    {
+      name,
+      email,
+      phone,
+      service,
+      time_preference: timePreference,
+      message,
+    },
+    sourceInfo
+  );
 
   // Best-effort emails (admin notification + client confirmation).
   const emailSent = await notifyAdmin(

@@ -2,6 +2,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { collectSourceInfo } from '@/lib/source-tracking';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, ShieldCheck, Clock } from 'lucide-react';
 
@@ -76,7 +77,9 @@ const handleSubmit = async (e: React.FormEvent) => {
     const response = await fetch("/api/lead-popup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formData),
+      // Source tracking: UTM params + referrer + landing page, read at
+      // submit time (document.referrer is only available in the browser).
+      body: JSON.stringify({ ...formData, ...collectSourceInfo() }),
     });
 
     const data = await response.json();

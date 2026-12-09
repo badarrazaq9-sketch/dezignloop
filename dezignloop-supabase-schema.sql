@@ -48,7 +48,16 @@ create table if not exists public.popup_leads (
   phone text,
   service text,
   budget text,
-  time_preference text
+  time_preference text,
+  -- Source tracking (Dec 9 2026): where the lead came from — classified
+  -- source (paid / organic / social / referral / direct) + raw UTM,
+  -- referrer and landing page. See supabase/migrations/001_add_source_tracking.sql.
+  source text,
+  utm_source text,
+  utm_medium text,
+  utm_campaign text,
+  referrer text,
+  landing_page text
 );
 
 -- ---------------------------------------------------------------------------
@@ -66,7 +75,16 @@ create table if not exists public.book_sessions (
   contacted_at timestamptz,
   follow_up_count integer not null default 0,
   last_follow_up_at timestamptz,
-  follow_up_notes text
+  follow_up_notes text,
+  -- Source tracking (Dec 9 2026): where the lead came from — classified
+  -- source (paid / organic / social / referral / direct) + raw UTM,
+  -- referrer and landing page. See supabase/migrations/001_add_source_tracking.sql.
+  source text,
+  utm_source text,
+  utm_medium text,
+  utm_campaign text,
+  referrer text,
+  landing_page text
 );
 
 -- ---------------------------------------------------------------------------
@@ -79,7 +97,16 @@ create table if not exists public.contact_messages (
   email text not null,
   phone text,
   service text not null default 'Web Design',
-  message text
+  message text,
+  -- Source tracking (Dec 9 2026): where the lead came from — classified
+  -- source (paid / organic / social / referral / direct) + raw UTM,
+  -- referrer and landing page. See supabase/migrations/001_add_source_tracking.sql.
+  source text,
+  utm_source text,
+  utm_medium text,
+  utm_campaign text,
+  referrer text,
+  landing_page text
 );
 
 -- ---------------------------------------------------------------------------
@@ -95,7 +122,16 @@ create table if not exists public.questionnaire_submissions (
   service text,
   budget text,
   time_preference text,
-  notes text
+  notes text,
+  -- Source tracking (Dec 9 2026): where the lead came from — classified
+  -- source (paid / organic / social / referral / direct) + raw UTM,
+  -- referrer and landing page. See supabase/migrations/001_add_source_tracking.sql.
+  source text,
+  utm_source text,
+  utm_medium text,
+  utm_campaign text,
+  referrer text,
+  landing_page text
 );
 
 -- ---------------------------------------------------------------------------

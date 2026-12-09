@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { collectSourceInfo } from '@/lib/source-tracking';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   CheckCircle2,
@@ -64,7 +65,9 @@ export default function BookingSection() {
       const response = await fetch('/api/book-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        // Source tracking: UTM params + referrer + landing page, read at
+        // submit time (document.referrer is only available in the browser).
+        body: JSON.stringify({ ...formData, ...collectSourceInfo() }),
       });
 
       const data = await response.json();
