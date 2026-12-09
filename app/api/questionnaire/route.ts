@@ -18,6 +18,7 @@
 // import { insertRow } from '@/lib/supabase-rest';
 // import { escapeHtml, notifyAdmin } from '@/lib/notify';
 import { sendAdminEmail } from '@/lib/notify';
+import { sendLeadNotification } from '@/lib/discord';
 import {
   saveSubmission,
   type SubmissionRecord,
@@ -167,6 +168,18 @@ export async function POST(request: Request) {
       email
     );
   }
+
+  // Best-effort Discord notification (free). Never throws and never
+  // affects the response — see lib/discord.ts.
+  await sendLeadNotification({
+    brand: 'DezignLoop',
+    type: 'Questionnaire',
+    name,
+    email,
+    phone: row.phone,
+    service,
+    message: notes,
+  });
 
   return Response.json({
     success: true,
