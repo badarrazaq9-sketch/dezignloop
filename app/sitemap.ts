@@ -41,6 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/how-much-does-an-ecommerce-website-cost-2026',
     '/blog/wordpress-vs-wix-small-business',
     '/blog/local-seo-services-small-business-2026',
+    '/blog/website-redesign-cost-small-business-2026',
+    '/blog/how-long-does-it-take-to-build-a-website',
   ];
 
   return routes.map((route) => ({
