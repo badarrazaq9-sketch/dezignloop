@@ -6,6 +6,7 @@
 // credentials were missing).
 import { insertRow } from '@/lib/supabase-rest';
 import { escapeHtml, notifyAdmin } from '@/lib/notify';
+import { sendLeadNotification } from '@/lib/discord';
 
 function clean(value: unknown, maxLength = 2000): string | null {
   if (typeof value !== 'string') return null;
@@ -89,6 +90,18 @@ export async function POST(request: Request) {
     }
     console.error('Booking captured by email only — database not configured');
   }
+
+  // Best-effort Discord notification (free). Runs only on the success
+  // path above; never throws and never affects the response — see lib/discord.ts.
+  await sendLeadNotification({
+    brand: 'DezignLoop',
+    type: 'Booking',
+    name,
+    email,
+    phone,
+    service,
+    message,
+  });
 
   return Response.json({
     success: true,
