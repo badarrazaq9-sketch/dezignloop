@@ -125,6 +125,28 @@ export async function insertRow(
 }
 
 /**
+ * Insert one row including the source-tracking fields (source,
+ * utm_source, utm_medium, utm_campaign, referrer, landing_page).
+ * When those columns do not exist yet (the source-tracking migration
+ * has not been run), PostgREST rejects the insert — retry once WITHOUT
+ * the source fields so the lead is still saved. The retry only happens
+ * when the first insert failed, so a row can never be inserted twice.
+ */
+export async function insertRowWithSourceFallback(
+  table: string,
+  row: Record<string, unknown>,
+  source: Record<string, unknown>
+): Promise<{ ok: boolean; configured: boolean }> {
+  const withSource = await insertRow(table, { ...row, ...source });
+  if (withSource.ok) return withSource;
+  console.error(
+    `Supabase insert into ${table} with source fields failed — retrying ` +
+      'without them (source-tracking migration may not be run yet)'
+  );
+  return insertRow(table, row);
+}
+
+/**
  * Read rows without throwing: returns the rows (possibly empty) plus an
  * error message when the read failed, so the admin dashboard can show the
  * tables that did load and warn about the ones that did not (for example

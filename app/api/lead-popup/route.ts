@@ -3,7 +3,8 @@
 // The lead is saved to the database FIRST; notification/confirmation emails
 // are best-effort afterwards (the previous version returned an error before
 // saving when the email credentials were missing, losing the lead).
-import { insertRow } from '@/lib/supabase-rest';
+import { insertRowWithSourceFallback } from '@/lib/supabase-rest';
+import { resolveSourceInfo } from '@/lib/source-tracking';
 import { escapeHtml, notifyAdmin, sendEmail } from '@/lib/notify';
 import { sendLeadNotification } from '@/lib/ntfy';
 
@@ -45,14 +46,22 @@ export async function POST(request: Request) {
     200
   );
 
-  const result = await insertRow('popup_leads', {
-    name: fullName,
-    email,
-    phone,
-    service,
-    budget,
-    time_preference: timePreference,
-  });
+  // Source tracking (UTM + referrer, classified): frontend fields win,
+  // Referer header fills the landing page + UTM when they are absent.
+  const sourceInfo = resolveSourceInfo(body, request);
+
+  const result = await insertRowWithSourceFallback(
+    'popup_leads',
+    {
+      name: fullName,
+      email,
+      phone,
+      service,
+      budget,
+      time_preference: timePreference,
+    },
+    sourceInfo
+  );
 
   const emailSent = await notifyAdmin(
     `NEW LEAD: Free Audit Request from ${fullName}`,

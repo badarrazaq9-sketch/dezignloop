@@ -12,6 +12,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { collectSourceInfo } from '@/lib/source-tracking';
 
 const SERVICES = [
   'Web Design',
@@ -361,6 +362,9 @@ export default function QuestionnaireForm() {
           budget: form.budget,
           timePreference: form.timeline,
           message: message || undefined,
+          // Source tracking: UTM params + referrer + landing page, read
+          // at submit time (document.referrer is only available here).
+          ...collectSourceInfo(),
         }),
       });
       const data = await res.json().catch(() => null);

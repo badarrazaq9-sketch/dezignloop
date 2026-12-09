@@ -18,7 +18,8 @@
 // Per-service answers arrive in `message` as labeled lines (the form
 // folds each service's questions into one text block); they are stored
 // as-is in the `notes` column and shown in the admin detail view.
-import { insertRow } from '@/lib/supabase-rest';
+import { insertRowWithSourceFallback } from '@/lib/supabase-rest';
+import { resolveSourceInfo } from '@/lib/source-tracking';
 import { sendAdminEmail } from '@/lib/notify';
 import { sendLeadNotification } from '@/lib/ntfy';
 import {
@@ -75,21 +76,29 @@ export async function POST(request: Request) {
     notes,
   };
 
+  // Source tracking (UTM + referrer, classified): frontend fields win,
+  // Referer header fills the landing page + UTM when they are absent.
+  const sourceInfo = resolveSourceInfo(body, request);
+
   // 1) Database first (TechCore-style). Best-effort by design: a missing
   // table or failed insert is logged server-side and the submission
   // continues to the captures below instead of failing the lead.
   let dbSaved = false;
   try {
-    const result = await insertRow('questionnaire_submissions', {
-      name: record.name,
-      email: record.email,
-      phone: record.phone,
-      business: record.business,
-      service: record.service,
-      budget: record.budget,
-      time_preference: record.time_preference,
-      notes: record.notes,
-    });
+    const result = await insertRowWithSourceFallback(
+      'questionnaire_submissions',
+      {
+        name: record.name,
+        email: record.email,
+        phone: record.phone,
+        business: record.business,
+        service: record.service,
+        budget: record.budget,
+        time_preference: record.time_preference,
+        notes: record.notes,
+      },
+      sourceInfo
+    );
     dbSaved = result.ok;
     if (!result.ok) {
       console.error(
@@ -158,7 +167,7 @@ export async function POST(request: Request) {
     type: 'Questionnaire',
     name,
     email,
-    phone: row.phone,
+    phone: record.phone,
     service,
     message: notes,
   });
