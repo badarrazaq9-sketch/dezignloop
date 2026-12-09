@@ -20,6 +20,7 @@
 // as-is in the `notes` column and shown in the admin detail view.
 import { insertRow } from '@/lib/supabase-rest';
 import { sendAdminEmail } from '@/lib/notify';
+import { sendLeadNotification } from '@/lib/ntfy';
 import {
   saveSubmission,
   type SubmissionRecord,
@@ -149,6 +150,18 @@ export async function POST(request: Request) {
       { status: 503 }
     );
   }
+
+  // Best-effort ntfy notification (free). Never throws and never
+  // affects the response — see lib/ntfy.ts.
+  await sendLeadNotification({
+    brand: 'DezignLoop',
+    type: 'Questionnaire',
+    name,
+    email,
+    phone: row.phone,
+    service,
+    message: notes,
+  });
 
   return Response.json({
     success: true,

@@ -101,14 +101,12 @@ export async function POST(request: Request) {
       },
     });
   } catch (error) {
+    // Log the detail server-side; the client gets a safe generic message.
     console.error('Project PDF generation failed:', error);
     return NextResponse.json(
       {
         success: false,
-        error:
-          error instanceof Error
-            ? error.message
-            : 'Failed to generate project PDF.',
+        error: 'Failed to generate project PDF. Please try again.',
       },
       { status: 500 }
     );

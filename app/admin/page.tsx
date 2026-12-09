@@ -16,8 +16,10 @@ import {
 } from '@/lib/supabase-rest';
 import { listSubmissions, isBlobConfigured } from '@/lib/submission-store';
 import UnifiedLeads from '@/components/admin/UnifiedLeads';
+import RecentLogins from '@/components/admin/RecentLogins';
 import LogoutButton from '@/components/admin/LogoutButton';
 import SubmissionsDownload from '@/components/admin/SubmissionsDownload';
+import { fetchRecentLogins } from '@/lib/admin-login-log';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,11 +79,14 @@ export default async function AdminDashboardPage() {
   }
 
   // Load every lead source. One missing table must not hide the rest.
-  const [popup, bookings, contact, dbQuestionnaire] = await Promise.all([
+  const [popup, bookings, contact, dbQuestionnaire, logins] = await Promise.all([
     fetchTableRowsSafe('popup_leads'),
     fetchTableRowsSafe('book_sessions'),
     fetchTableRowsSafe('contact_messages'),
     fetchTableRowsSafe('questionnaire_submissions'),
+    // Login history is not a lead source: a missing admin_login_logs
+    // table is shown as a note in the section, never as a page error.
+    fetchRecentLogins(20),
   ]);
 
   let fileSubmissions: Record<string, unknown>[] = [];
@@ -160,6 +165,8 @@ export default async function AdminDashboardPage() {
         questionnaireDb={dbQuestionnaire.rows}
         contactMessages={contact.rows}
       />
+
+      <RecentLogins logins={logins.rows} error={logins.error} />
     </Shell>
   );
 }
