@@ -5,7 +5,7 @@
 // saving when the email credentials were missing, losing the lead).
 import { insertRow } from '@/lib/supabase-rest';
 import { escapeHtml, notifyAdmin, sendEmail } from '@/lib/notify';
-import { sendLeadNotification } from '@/lib/discord';
+import { sendLeadNotification } from '@/lib/ntfy';
 
 function clean(value: unknown, maxLength = 2000): string | null {
   if (typeof value !== 'string') return null;
@@ -79,8 +79,8 @@ export async function POST(request: Request) {
         <p style="color: #666; font-size: 12px;">This is an automated confirmation. Your information is secure and confidential.</p>
       </div>`,
     });
-    // Best-effort Discord notification (free). Never throws and never
-    // affects the response — see lib/discord.ts.
+    // Best-effort ntfy notification (free). Never throws and never
+    // affects the response — see lib/ntfy.ts.
     await sendLeadNotification({
       brand: 'DezignLoop',
       type: 'Contact',
@@ -100,7 +100,7 @@ export async function POST(request: Request) {
   // notification email reached the owner (pre-database behavior).
   if (!result.configured && emailSent) {
     console.error('Popup lead captured by email only — database not configured');
-    // Best-effort Discord notification (free). Never throws — see lib/discord.ts.
+    // Best-effort ntfy notification (free). Never throws — see lib/ntfy.ts.
     await sendLeadNotification({
       brand: 'DezignLoop',
       type: 'Contact',
