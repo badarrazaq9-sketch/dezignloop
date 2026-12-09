@@ -5,9 +5,14 @@
 // only installs the free ntfy app on their phone and subscribes to one
 // secret topic. Configure with one env var (Vercel → Project →
 // Settings → Environment Variables, or .env.local for local dev):
-//   NTFY_TOPIC — the secret topic name (a long random string, e.g.
-//     agency-leads-<random>). Anyone who knows the topic can read the
-//     messages, so it must stay secret and unguessable.
+//   NTFY_TOPIC — the secret topic name. Anyone who knows the topic can
+//     read the messages, so it must stay secret and unguessable.
+//
+// PRIVACY RULE (user, Dec 9): the ntfy message carries ONLY the brand,
+// the lead type, and the time — e.g. "New lead — DezignLoop — Contact
+// form — 21:05". NEVER put a name, email, phone, service, or message
+// text in an ntfy message. The full lead details go by EMAIL to Kelley
+// Jackson and the seller Ryan (see lib/notify.ts and the form routes).
 //
 // Silently no-ops when the var is unset, and NEVER throws — an ntfy
 // problem must never fail (or delay) a form submission.
@@ -15,30 +20,39 @@
 export interface LeadNotification {
   /** Brand the lead came in under, e.g. 'DezignLoop'. */
   brand: string;
-  /** Form the lead came from: 'Contact' | 'Questionnaire' | 'Booking'. */
+  /** Form the lead came from: 'Contact' | 'Questionnaire' | 'Booking' | 'Popup'. */
   type: string;
+  // Accepted for call-site compatibility only. These personal fields are
+  // NEVER sent to ntfy (privacy rule above) — the helper ignores them.
   name?: string | null;
   email?: string | null;
   phone?: string | null;
   service?: string | null;
-  /** Free-text message/notes from the submitter (first lines only). */
   message?: string | null;
 }
 
 const NTFY_TIMEOUT_MS = 8000;
-const MAX_BODY_CHARS = 3500;
 
-function firstLines(value: string | null | undefined, maxLines = 5): string {
-  if (!value) return '—';
-  const lines = value
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .slice(0, maxLines);
-  return lines.length ? lines.join('\n') : '—';
+// Lead-type label as the user wants it shown in the ping.
+const TYPE_LABELS: Record<string, string> = {
+  Contact: 'Contact form',
+  'Contact form': 'Contact form',
+  Questionnaire: 'Questionnaire',
+  Booking: 'Booking',
+  Popup: 'Popup',
+};
+
+// Time in the user's local clock (Pakistan) — the phone ping reads e.g. 21:05.
+function pkTime(): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Karachi',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(new Date());
 }
 
-/** Send one ntfy message about a new lead. Returns true on delivery, false otherwise. Never throws. */
+/** Send one minimal ntfy ping about a new lead. Returns true on delivery, false otherwise. Never throws. */
 export async function sendLeadNotification(
   notification: LeadNotification
 ): Promise<boolean> {
@@ -48,16 +62,9 @@ export async function sendLeadNotification(
   if (!/^[A-Za-z0-9_-]+$/.test(topic)) return false;
 
   try {
-    const title = `New ${notification.type} lead — ${notification.brand}`;
-    const body = [
-      `Name: ${notification.name ?? '—'}`,
-      `Email: ${notification.email ?? '—'}`,
-      `Phone: ${notification.phone ?? '—'}`,
-      `Service: ${notification.service ?? '—'}`,
-      `Message: ${firstLines(notification.message)}`,
-    ]
-      .join('\n')
-      .slice(0, MAX_BODY_CHARS);
+    const typeLabel = TYPE_LABELS[notification.type] ?? notification.type;
+    const title = `New lead — ${notification.brand}`;
+    const body = `${typeLabel} — ${pkTime()}`;
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), NTFY_TIMEOUT_MS);
