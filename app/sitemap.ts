@@ -50,6 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/seo-trends-2027-small-business',
     '/blog/website-maintenance-cost-small-business',
     '/blog/how-to-choose-a-web-design-agency',
+    '/blog/how-much-does-a-landing-page-cost-2026',
+    '/blog/avengers-doomsday-website-teamwork-lessons',
   ];
 
   return routes.map((route) => ({
