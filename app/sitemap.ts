@@ -44,6 +44,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/wordpress-vs-wix-small-business',
     '/blog/local-seo-services-small-business-2026',
     '/blog/web-design-trends-2026',
+    '/blog/how-much-does-a-website-cost-2027',
+    '/blog/the-odyssey-lessons-for-building-a-website',
+    '/blog/ai-website-builder-vs-hiring-a-web-designer',
+    '/blog/seo-trends-2027-small-business',
+    '/blog/website-maintenance-cost-small-business',
+    '/blog/how-to-choose-a-web-design-agency',
+    '/blog/how-much-does-a-landing-page-cost-2026',
+    '/blog/avengers-doomsday-website-teamwork-lessons',
   ];
 
   return routes.map((route) => ({
