@@ -58,6 +58,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/how-to-write-website-content-small-business',
     '/blog/stranger-things-lessons-for-your-business-website',
     '/blog/how-to-increase-website-conversion-rate-small-business',
+    '/blog/how-to-get-more-google-reviews-small-business',
+    '/blog/how-to-add-online-booking-to-your-website',
   ];
 
   return routes.map((route) => ({
