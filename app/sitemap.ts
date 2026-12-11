@@ -52,6 +52,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/how-to-choose-a-web-design-agency',
     '/blog/how-much-does-a-landing-page-cost-2026',
     '/blog/avengers-doomsday-website-teamwork-lessons',
+    '/blog/how-to-improve-website-speed-small-business',
+    '/blog/avatar-fire-and-ash-immersive-website-experience',
+    '/blog/website-accessibility-checklist-small-business',
+    '/blog/how-to-write-website-content-small-business',
+    '/blog/stranger-things-lessons-for-your-business-website',
+    '/blog/how-to-increase-website-conversion-rate-small-business',
   ];
 
   return routes.map((route) => ({
