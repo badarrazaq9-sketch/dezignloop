@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import './globals.css';
 import LeadPopup from '@/components/LeadPopup';
 import ScrollProgressWheel from '@/components/ScrollProgressWheel';
+import Script from 'next/script';
 
 // === OPTIMIZED FONT LOADING ===
 const inter = Inter({
@@ -308,6 +309,19 @@ export default function RootLayout({
         <LeadPopup />
         <ScrollProgressWheel />
         {children}
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-Z7HB2MNHEP"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-Z7HB2MNHEP');
+          `}
+        </Script>
       </body>
     </html>
   )
