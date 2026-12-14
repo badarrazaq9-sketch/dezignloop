@@ -60,6 +60,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/how-to-increase-website-conversion-rate-small-business',
     '/blog/how-to-get-more-google-reviews-small-business',
     '/blog/how-to-add-online-booking-to-your-website',
+    '/blog/small-business-website-checklist-2027',
+    '/blog/why-is-my-website-not-showing-on-google',
+    '/blog/how-much-does-website-hosting-cost-small-business',
+    '/blog/website-design-for-restaurants',
+    '/blog/harry-potter-lessons-for-your-business-website',
+    '/blog/website-design-for-law-firms',
+    '/blog/website-design-for-dentists',
+    '/blog/how-to-get-more-leads-from-your-website',
   ];
 
   return routes.map((route) => ({
