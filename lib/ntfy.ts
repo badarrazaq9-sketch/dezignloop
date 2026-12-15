@@ -40,6 +40,7 @@ const TYPE_LABELS: Record<string, string> = {
   Questionnaire: 'Questionnaire',
   Booking: 'Booking',
   Popup: 'Popup',
+  Chat: 'Chat',
 };
 
 // Time in the user's local clock (Pakistan) — the phone ping reads e.g. 21:05.
