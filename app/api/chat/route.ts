@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { sendLeadNotification } from '@/lib/ntfy';
 import { matchFaq, MEETING_OFFER } from '@/lib/chat-faq';
 import { geminiReply } from '@/lib/chat-gemini';
+import { answerBankTopic, isSeriousIntent, normalizeQuestion, stripPersonal } from '@/lib/chat-answer-bank';
 
 // Website chat. Visitor messages are saved to Supabase. Replies: Gemini
 // free API when GEMINI_API_KEY is set, otherwise the saved answer bank,
@@ -12,7 +13,7 @@ const ACK =
   'Thanks for your message. Our team will reply here shortly. If you leave the page, we will follow up on your email.' + MEETING_OFFER;
 const EMAIL_ASK = ' By the way, what is your name, and what email should we use if we need to follow up?';
 const MEETING_ACK =
-  'Thank you, your meeting request is saved. Our team will confirm your call by email shortly. You can also reach us at kelleyjackson004@gmail.com or ryan@dezignloop.com.';
+  'Thank you, your details are saved. Our team will contact you shortly to confirm the next step.';
 
 export async function POST(req: NextRequest) {
   try {
@@ -66,7 +67,9 @@ export async function POST(req: NextRequest) {
     // Reply: meeting ack, else Gemini (trained on answer bank), else
     // instant saved answer, else acknowledgement. Never breaks chat.
     let reply = MEETING_ACK;
-    if (!body.startsWith('Meeting request:')) {
+    const isLeadForm = body.startsWith('Meeting request:') || body.startsWith('Lead form:');
+    const serious = isSeriousIntent(body);
+    if (!isLeadForm) {
       const { data: history } = await supabaseAdmin
         .from('chat_messages')
         .select('sender,body')
@@ -74,14 +77,39 @@ export async function POST(req: NextRequest) {
         .order('created_at', { ascending: false })
         .limit(9);
       const hasEmail = Boolean(convo.email || capturedEmail || String(email || '').trim());
-      const ai = await geminiReply(body, (history || []).slice(1).reverse(), hasEmail);
+      const knownNames = [convo.name || '', capturedName, String(name || '')];
+      const normalized = normalizeQuestion(body, knownNames);
+      const topic = normalized ? answerBankTopic(normalized) : '';
+      let banked: string | null = null;
+      if (topic) {
+        const { data: bankRow } = await supabaseAdmin
+          .from('chat_faq').select('answer').eq('topic', topic).maybeSingle();
+        if (bankRow?.answer) {
+          banked = stripPersonal(bankRow.answer, knownNames);
+          await supabaseAdmin.from('chat_faq')
+            .update({ updated_at: new Date().toISOString() }).eq('topic', topic);
+        }
+      }
+      const ai = banked || await geminiReply(body, (history || []).slice(1).reverse(), hasEmail);
       const faq = matchFaq(body);
       const firstMessage = !(history || []).slice(1).some((m) => m.sender === 'visitor');
       reply = ai
-        ? ai + (ai.includes('kelleyjackson004@gmail.com') ? '' : MEETING_OFFER)
+        ? ai + (serious ? MEETING_OFFER : '')
         : faq
           ? faq.answer + (!hasEmail && firstMessage ? EMAIL_ASK : '') + MEETING_OFFER
           : ACK + (!hasEmail && firstMessage ? EMAIL_ASK : '');
+    }
+    if (!isLeadForm) {
+      // Answer bank: save question + reply with personal details stripped.
+      const knownNames = [convo.name || '', capturedName, String(name || '')];
+      const normalized = normalizeQuestion(body, knownNames);
+      const cleanAnswer = stripPersonal(reply.replace(MEETING_OFFER, ''), knownNames);
+      if (normalized && cleanAnswer) {
+        await supabaseAdmin.from('chat_faq').upsert(
+          { topic: answerBankTopic(normalized), keywords: [normalized], answer: cleanAnswer, updated_at: new Date().toISOString() },
+          { onConflict: 'topic' },
+        );
+      }
     }
     await supabaseAdmin
       .from('chat_messages')
@@ -90,7 +118,7 @@ export async function POST(req: NextRequest) {
     // Privacy: ntfy carries brand + type + time only, never message text.
     await sendLeadNotification({ brand: 'DezignLoop', type: 'Chat' });
 
-    return NextResponse.json({ token: visitorToken });
+    return NextResponse.json({ token: visitorToken, showLeadForm: serious && !isLeadForm });
   } catch (err) {
     console.error('chat POST error', err);
     return NextResponse.json({ error: 'Chat unavailable' }, { status: 500 });

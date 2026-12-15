@@ -4,12 +4,12 @@
 export interface FaqEntry { topic: string; keywords: string[]; answer: string }
 
 export const MEETING_OFFER =
-  ' Want to talk it through? Book a free call using the meeting form below, or email kelleyjackson004@gmail.com or ryan@dezignloop.com.';
+  ' Want to talk it through? Fill the small form below and our team will get back to you.';
 
 export const CHAT_FAQ: FaqEntry[] = [
   { topic: 'greeting', keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon'], answer: 'Hi, welcome to DezignLoop. I can help with websites, logos, apps, branding and SEO. What are you looking to build?' },
   { topic: 'discount', keywords: ['discount', 'special offer', 'any offer', 'december offer', 'deal', 'december', 'sale', '% off', 'percent off', 'promotion', 'promo'], answer: 'Good timing. We are running a December offer for new projects. Share what you need and our team will confirm your discounted quote by email.' },
-  { topic: 'meeting', keywords: ['meeting', 'schedule', 'book a call', 'zoom', 'appointment', 'talk to someone', 'speak to'], answer: 'Of course. You can book a free call below: add your name, email, phone and preferred time in the meeting form in this chat, and our team will confirm. You can also email kelleyjackson004@gmail.com or ryan@dezignloop.com.' },
+  { topic: 'meeting', keywords: ['meeting', 'schedule', 'book a call', 'zoom', 'appointment', 'talk to someone', 'speak to'], answer: 'Of course. Fill the small form below with your name, email, phone and a line about your project, and our team will confirm your free call.' },
   { topic: 'website', keywords: ['website', 'web design', 'landing page', 'redesign'], answer: 'We design fast, modern websites that help businesses get more enquiries and sales. Tell us about your business and whether you need a new site or a redesign, and we will suggest the best option.' },
   { topic: 'ecommerce', keywords: ['shopify', 'ecommerce', 'e-commerce', 'online store', 'woocommerce', 'store'], answer: 'For online stores we build Shopify, WooCommerce or custom stores depending on your products and budget, so you can manage products yourself after launch. How many products do you plan to sell?' },
   { topic: 'wordpress', keywords: ['wordpress', 'custom website', 'custom development', 'coding'], answer: 'We can build on WordPress or Shopify if you want to manage it yourself, or fully custom if you need special features. Tell us what your site must do and we will recommend the right platform.' },
@@ -27,7 +27,7 @@ export const CHAT_FAQ: FaqEntry[] = [
   { topic: 'support', keywords: ['support', 'maintenance', 'after launch', 'help after'], answer: 'After launch we stay available for support, updates and improvements, so you are not left alone with the website.' },
   { topic: 'location', keywords: ['where are you', 'location', 'based', 'country', 'usa', 'uk', 'california', 'texas', 'london'], answer: 'We work with clients across the USA and UK, fully online, with calls and email updates at every step.' },
   { topic: 'services', keywords: ['what services do you offer', 'services do you offer', 'what services', 'services', 'service', 'what do you offer', 'what do you do'], answer: 'We design and build websites, web apps, mobile apps, ecommerce stores, branding and SEO for businesses in the USA and UK. Tell us what you need and we will point you to the right service.' },
-  { topic: 'contact', keywords: ['contact', 'email', 'phone', 'call', 'talk to', 'reach'], answer: 'You can keep chatting here, book a call with the meeting form below, or email kelleyjackson004@gmail.com or ryan@dezignloop.com.' },
+  { topic: 'contact', keywords: ['contact', 'email', 'phone', 'call', 'talk to', 'reach'], answer: 'You can keep chatting here, or fill the small form below and our team will contact you.' },
   { topic: 'thanks', keywords: ['thank', 'thanks', 'great', 'perfect', 'okay', 'ok'], answer: 'You are welcome. If you want, book a free call below or leave your email and our team will follow up with next steps.' },
 ];
 

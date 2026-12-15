@@ -14,6 +14,7 @@ export default function ChatWidget() {
   const [showMeeting, setShowMeeting] = useState(false);
   const [phone, setPhone] = useState('');
   const [when, setWhen] = useState('');
+  const [project, setProject] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const token = () => localStorage.getItem('dl_chat_token') || '';
@@ -59,19 +60,20 @@ export default function ChatWidget() {
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'failed');
       localStorage.setItem('dl_chat_token', d.token);
+      if (d.showLeadForm) setShowMeeting(true);
       poll();
     } catch {
-      setError('Message could not be sent. Please try again or email kelleyjackson004@gmail.com or ryan@dezignloop.com.');
+      setError('Message could not be sent. Please try again in a moment.');
     }
   }
 
   async function bookMeeting() {
-    if (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !phone.trim() || !when.trim()) {
-      setError('For a meeting, please add name, email, phone and preferred time.');
+    if (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !phone.trim() || !project.trim()) {
+      setError('Please add name, email, phone and a line about your project.');
       return;
     }
     setShowMeeting(false);
-    send(`Meeting request: ${name}, ${email}, phone ${phone}, preferred time ${when}`);
+    send(`Lead form: ${name}, ${email}, phone ${phone}, project ${project}${when.trim() ? `, preferred time ${when}` : ''}`);
   }
 
   return (
@@ -126,9 +128,9 @@ export default function ChatWidget() {
                 <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="w-full rounded-full bg-white px-4 py-2 text-sm text-slate-800 shadow-inner outline-none ring-1 ring-teal-200 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-400" />
                 <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" type="email" className="w-full rounded-full bg-white px-4 py-2 text-sm text-slate-800 shadow-inner outline-none ring-1 ring-teal-200 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-400" />
                 <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your phone" className="w-full rounded-full bg-white px-4 py-2 text-sm text-slate-800 shadow-inner outline-none ring-1 ring-teal-200 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-400" />
-                <input value={when} onChange={(e) => setWhen(e.target.value)} placeholder="Preferred time, for example tomorrow 10am" className="w-full rounded-full bg-white px-4 py-2 text-sm text-slate-800 shadow-inner outline-none ring-1 ring-teal-200 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-400" />
-                <button onClick={bookMeeting} className="w-full rounded-full bg-gradient-to-r from-[#2f7fd0] to-[#2563eb] px-3 py-2 text-sm font-semibold text-white shadow-md transition hover:brightness-110">Request meeting</button>
-                <p className="text-xs text-slate-500">Or email kelleyjackson004@gmail.com or ryan@dezignloop.com</p>
+                <input value={when} onChange={(e) => setWhen(e.target.value)} placeholder="Preferred time (optional), for example tomorrow 10am" className="w-full rounded-full bg-white px-4 py-2 text-sm text-slate-800 shadow-inner outline-none ring-1 ring-teal-200 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-400" />
+                <input value={project} onChange={(e) => setProject(e.target.value)} placeholder="Your project, for example bakery website with online ordering" className="w-full rounded-full bg-white px-4 py-2 text-sm text-slate-800 shadow-inner outline-none ring-1 ring-teal-200 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-400" />
+                <button onClick={bookMeeting} className="w-full rounded-full bg-gradient-to-r from-[#2f7fd0] to-[#2563eb] px-3 py-2 text-sm font-semibold text-white shadow-md transition hover:brightness-110">Send details</button>
               </div>
             )}
           </div>
