@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { CHAT_AVATAR } from '@/lib/chat-avatar';
 
 type Msg = { id: string; sender: string; body: string };
 
@@ -11,6 +12,9 @@ export default function ChatWidget() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [started, setStarted] = useState(false);
   const [error, setError] = useState('');
+  const [showMeeting, setShowMeeting] = useState(false);
+  const [phone, setPhone] = useState('');
+  const [when, setWhen] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const token = () => localStorage.getItem('dl_chat_token') || '';
@@ -38,8 +42,8 @@ export default function ChatWidget() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [msgs, open]);
 
-  async function send() {
-    const body = text.trim();
+  async function send(override?: string) {
+    const body = (override ?? text).trim();
     if (!body) return;
     if (!started && (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) {
       setError('Please add your name and a valid email so we can reply.');
@@ -66,23 +70,37 @@ export default function ChatWidget() {
       setStarted(true);
       poll();
     } catch {
-      setError('Message could not be sent. Please try again or email support@dezignloop.com.');
+      setError('Message could not be sent. Please try again or email kelleyjackson004@gmail.com or ryan@dezignloop.com.');
     }
+  }
+
+  async function bookMeeting() {
+    if (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !phone.trim() || !when.trim()) {
+      setError('For a meeting, please add name, email, phone and preferred time.');
+      return;
+    }
+    setShowMeeting(false);
+    send(`Meeting request: ${name}, ${email}, phone ${phone}, preferred time ${when}`);
   }
 
   return (
     <div className="fixed bottom-5 right-5 z-50 font-sans">
       {open && (
-        <div className="mb-3 flex h-[480px] w-[340px] max-w-[calc(100vw-40px)] flex-col overflow-hidden rounded-2xl bg-black text-white shadow-2xl ring-1 ring-blue-500/40">
-          <div className="bg-gradient-to-r from-black to-blue-700 px-4 py-3">
-            <p className="font-semibold">Chat with DezignLoop</p>
-            <p className="text-xs text-blue-100">We usually reply within a few hours.</p>
+        <div className="mb-3 flex h-[480px] w-[340px] max-w-[calc(100vw-40px)] flex-col overflow-hidden rounded-2xl bg-[#0b2b33] text-white shadow-2xl ring-1 ring-teal-400/50">
+          <div className="bg-gradient-to-r from-teal-700 to-[#2f5d8a] px-4 py-3">
+            <div className="flex items-center gap-3">
+              <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-12 w-12 rounded-full bg-white object-cover object-top ring-2 ring-white/70" />
+              <div>
+                <p className="font-semibold">Chat with DezignLoop</p>
+                <p className="text-xs text-teal-50">We usually reply within a few hours.</p>
+              </div>
+            </div>
           </div>
           <div className="flex-1 space-y-2 overflow-y-auto px-3 py-3">
             {msgs.length === 0 && (
               <div className="flex flex-wrap gap-2 pb-1">
                 {['What services do you offer?', 'How much does a website cost?', 'How long does it take?', 'How does the process work?'].map((q) => (
-                  <button key={q} onClick={() => setText(q)} className="rounded-full bg-slate-800 px-3 py-1 text-xs ring-1 ring-blue-500/40 hover:bg-slate-700">{q}</button>
+                  <button key={q} onClick={() => setText(q)} className="rounded-full bg-teal-900 px-3 py-1 text-xs ring-1 ring-teal-400/50 hover:bg-teal-800">{q}</button>
                 ))}
               </div>
             )}
@@ -96,8 +114,8 @@ export default function ChatWidget() {
                 key={m.id}
                 className={
                   m.sender === 'visitor'
-                    ? 'ml-auto w-fit max-w-[85%] rounded-2xl bg-blue-600 px-3 py-2 text-sm'
-                    : 'mr-auto w-fit max-w-[85%] rounded-2xl bg-slate-800 px-3 py-2 text-sm'
+                    ? 'ml-auto w-fit max-w-[85%] rounded-2xl bg-[#2f5d8a] px-3 py-2 text-sm'
+                    : 'mr-auto w-fit max-w-[85%] rounded-2xl bg-teal-800 px-3 py-2 text-sm'
                 }
               >
                 {m.body}
@@ -111,17 +129,32 @@ export default function ChatWidget() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="w-full rounded-lg bg-slate-900 px-3 py-2 text-sm outline-none ring-1 ring-slate-700 focus:ring-blue-500"
+                className="w-full rounded-lg bg-[#082026] px-3 py-2 text-sm outline-none ring-1 ring-teal-800 focus:ring-teal-400"
               />
               <input
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email"
                 type="email"
-                className="w-full rounded-lg bg-slate-900 px-3 py-2 text-sm outline-none ring-1 ring-slate-700 focus:ring-blue-500"
+                className="w-full rounded-lg bg-[#082026] px-3 py-2 text-sm outline-none ring-1 ring-teal-800 focus:ring-teal-400"
               />
             </div>
           )}
+          <div className="px-3 pb-2">
+            <button onClick={() => setShowMeeting(!showMeeting)} className="w-full rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold hover:bg-teal-600">
+              Book a free meeting
+            </button>
+            {showMeeting && (
+              <div className="mt-2 space-y-2">
+                <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="w-full rounded-lg bg-[#082026] px-3 py-2 text-sm outline-none ring-1 ring-teal-800 focus:ring-teal-400" />
+                <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" type="email" className="w-full rounded-lg bg-[#082026] px-3 py-2 text-sm outline-none ring-1 ring-teal-800 focus:ring-teal-400" />
+                <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Your phone" className="w-full rounded-lg bg-[#082026] px-3 py-2 text-sm outline-none ring-1 ring-teal-800 focus:ring-teal-400" />
+                <input value={when} onChange={(e) => setWhen(e.target.value)} placeholder="Preferred time, for example tomorrow 10am" className="w-full rounded-lg bg-[#082026] px-3 py-2 text-sm outline-none ring-1 ring-teal-800 focus:ring-teal-400" />
+                <button onClick={bookMeeting} className="w-full rounded-lg bg-[#2f5d8a] px-3 py-2 text-sm font-semibold hover:bg-[#38699c]">Request meeting</button>
+                <p className="text-xs text-teal-100">Or email kelleyjackson004@gmail.com or ryan@dezignloop.com</p>
+              </div>
+            )}
+          </div>
           {error && <p className="px-3 pb-1 text-xs text-red-300">{error}</p>}
           <div className="flex gap-2 px-3 pb-3">
             <input
@@ -129,23 +162,26 @@ export default function ChatWidget() {
               onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && send()}
               placeholder="Type your message"
-              className="flex-1 rounded-lg bg-slate-900 px-3 py-2 text-sm outline-none ring-1 ring-slate-700 focus:ring-blue-500"
+              className="flex-1 rounded-lg bg-[#082026] px-3 py-2 text-sm outline-none ring-1 ring-teal-800 focus:ring-teal-400"
             />
             <button
-              onClick={send}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500"
+              id="dl-chat-send"
+              onClick={() => send()}
+              className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold hover:bg-teal-500"
             >
               Send
             </button>
           </div>
         </div>
       )}
+      <style>{`@keyframes dl-chat-bounce{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(-2deg)}}.dl-chat-avatar{animation:dl-chat-bounce 2.2s ease-in-out infinite}.dl-chat-avatar:hover{animation-duration:.7s}`}</style>
       <button
         onClick={() => setOpen(!open)}
-        aria-label="Open chat"
-        className="ml-auto block rounded-full bg-blue-600 px-5 py-3 font-semibold text-white shadow-xl hover:bg-blue-500"
+        aria-label={open ? 'Close chat' : 'Chat with DezignLoop'}
+        title="Chat with DezignLoop"
+        className="dl-chat-avatar ml-auto block overflow-hidden rounded-full bg-white shadow-2xl ring-4 ring-teal-500/70 transition hover:scale-105"
       >
-        {open ? 'Close chat' : 'Chat with us'}
+        <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-20 w-20 object-cover object-top" />
       </button>
     </div>
   );

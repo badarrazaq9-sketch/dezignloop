@@ -1,48 +1,38 @@
-// Saved answer bank (user idea Dec 15): common questions get an instant
-// saved answer; Muse adds new repeated questions here and to the
-// chat_faq table as they come up, so answers get faster over time.
-// Zero investment: no API, just saved text matched by keywords.
-export interface FaqEntry {
-  topic: string;
-  keywords: string[];
-  answer: string;
-}
+// Saved answer bank (user idea Dec 15): instant on-the-spot replies for
+// common client questions, zero investment, no API. Muse adds new
+// repeated questions over time so answers keep getting faster.
+export interface FaqEntry { topic: string; keywords: string[]; answer: string }
+
+export const MEETING_OFFER =
+  ' Want to talk it through? Book a free call using the meeting form below, or email kelleyjackson004@gmail.com or ryan@dezignloop.com.';
 
 export const CHAT_FAQ: FaqEntry[] = [
-  {
-    topic: 'services',
-    keywords: ['service', 'what do you do', 'offer', 'do you make', 'do you build'],
-    answer:
-      'We design and build websites, web apps, mobile apps, ecommerce stores, branding and SEO for businesses in the USA and UK. Tell us what you need and we will point you to the right service.',
-  },
-  {
-    topic: 'cost',
-    keywords: ['cost', 'price', 'how much', 'charge', 'budget', 'quote'],
-    answer:
-      'Price depends on the size of the project, so we do not quote a fixed number in chat. Share a few details about what you need and our team will send you an exact quote by email.',
-  },
-  {
-    topic: 'timeline',
-    keywords: ['how long', 'timeline', 'time take', 'deadline', 'when can'],
-    answer:
-      'Timeline depends on scope. A small business website is usually a few weeks, larger apps take longer. Tell us your deadline and we will confirm what is realistic.',
-  },
-  {
-    topic: 'process',
-    keywords: ['process', 'how does it work', 'steps', 'start', 'get started'],
-    answer:
-      'Simple process: we discuss your goals, send a proposal with price and timeline, design first, then build, test and launch. You review at every step.',
-  },
-  {
-    topic: 'contact',
-    keywords: ['contact', 'email', 'phone', 'call', 'talk to'],
-    answer:
-      'You can keep chatting here, or email support@dezignloop.com. Leave your email in this chat and our team will follow up.',
-  },
+  { topic: 'greeting', keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon'], answer: 'Hi, welcome to DezignLoop. I can help with websites, logos, apps, branding and SEO. What are you looking to build?' },
+  { topic: 'discount', keywords: ['discount', 'offer', 'deal', 'december', 'sale', '% off', 'percent off'], answer: 'Good timing. We are running a December offer for new projects. Share what you need and our team will confirm your discounted quote by email.' },
+  { topic: 'meeting', keywords: ['meeting', 'schedule', 'book a call', 'zoom', 'appointment', 'talk to someone', 'speak to'], answer: 'Of course. You can book a free call below: add your name, email, phone and preferred time in the meeting form in this chat, and our team will confirm. You can also email kelleyjackson004@gmail.com or ryan@dezignloop.com.' },
+  { topic: 'website', keywords: ['website', 'web design', 'landing page', 'redesign'], answer: 'We design fast, modern websites that help businesses get more enquiries and sales. Tell us about your business and whether you need a new site or a redesign, and we will suggest the best option.' },
+  { topic: 'ecommerce', keywords: ['shopify', 'ecommerce', 'e-commerce', 'online store', 'woocommerce', 'store'], answer: 'For online stores we build Shopify, WooCommerce or custom stores depending on your products and budget, so you can manage products yourself after launch. How many products do you plan to sell?' },
+  { topic: 'wordpress', keywords: ['wordpress', 'custom website', 'custom development', 'coding'], answer: 'We can build on WordPress or Shopify if you want to manage it yourself, or fully custom if you need special features. Tell us what your site must do and we will recommend the right platform.' },
+  { topic: 'logo', keywords: ['logo', 'brand identity'], answer: 'We design clean, professional logos and full brand identity that match your business. Share your business name and style you like, and our team will send logo options and pricing.' },
+  { topic: 'branding', keywords: ['branding', 'brand'], answer: 'Our branding covers logo, colours, fonts and social media look, so your business looks consistent everywhere and stands out from competitors.' },
+  { topic: 'app', keywords: ['app', 'mobile', 'ios', 'android', 'software'], answer: 'We build mobile apps and custom software for small and large businesses. Tell us what the app should do and who will use it, and we will outline features, timeline and cost.' },
+  { topic: 'seo', keywords: ['seo', 'google', 'ranking', 'rank', 'search engine', 'traffic'], answer: 'Our SEO helps your website show up on Google for the searches your customers make, with keyword research, on-page fixes and content. Share your website and city or market, and we will review it.' },
+  { topic: 'social', keywords: ['social media', 'instagram', 'facebook', 'marketing', 'ads'], answer: 'We help with social media branding and marketing so your profiles look professional and bring enquiries. Tell us which platforms you use now.' },
+  { topic: 'portfolio', keywords: ['portfolio', 'example', 'previous work', 'case study', 'samples', 'your work'], answer: 'You can see our recent work on the DezignLoop website portfolio and stories pages. Tell us your industry and our team will share the most relevant examples by email.' },
+  { topic: 'cost', keywords: ['cost', 'price', 'how much', 'charge', 'budget', 'quote', 'estimate'], answer: 'Price depends on the size of the project, so we give an exact quote after a few details. Tell us what you need, pages or features, and your rough budget, and our team will send a quote by email.' },
+  { topic: 'payment', keywords: ['payment', 'pay', 'milestone', 'upfront', 'deposit', 'invoice', 'stripe'], answer: 'We work in simple milestones: a small upfront payment to start, then payments as design and development stages are approved. Our team will confirm the exact plan in your quote.' },
+  { topic: 'timeline', keywords: ['how long', 'timeline', 'time take', 'deadline', 'when can', 'delivery'], answer: 'Timeline depends on scope. A small business website is usually a few weeks, larger apps take longer. Tell us your deadline and we will confirm what is realistic.' },
+  { topic: 'process', keywords: ['process', 'how does it work', 'steps', 'start', 'get started', 'begin'], answer: 'Simple process: we discuss your goals, send a proposal with price and timeline, design first for your approval, then build, test and launch. You review at every step.' },
+  { topic: 'revisions', keywords: ['revision', 'change', 'changes', 'edit after', 'update the site'], answer: 'Yes, revisions are included at the design stage, and after launch we can help with updates and support. Tell us what you want changed and we will guide you.' },
+  { topic: 'support', keywords: ['support', 'maintenance', 'after launch', 'help after'], answer: 'After launch we stay available for support, updates and improvements, so you are not left alone with the website.' },
+  { topic: 'location', keywords: ['where are you', 'location', 'based', 'country', 'usa', 'uk', 'california', 'texas', 'london'], answer: 'We work with clients across the USA and UK, fully online, with calls and email updates at every step.' },
+  { topic: 'services', keywords: ['service', 'what do you do', 'offer', 'do you make', 'do you build', 'help me'], answer: 'We design and build websites, web apps, mobile apps, ecommerce stores, branding and SEO for businesses in the USA and UK. Tell us what you need and we will point you to the right service.' },
+  { topic: 'contact', keywords: ['contact', 'email', 'phone', 'call', 'talk to', 'reach'], answer: 'You can keep chatting here, book a call with the meeting form below, or email kelleyjackson004@gmail.com or ryan@dezignloop.com.' },
+  { topic: 'thanks', keywords: ['thank', 'thanks', 'great', 'perfect', 'okay', 'ok'], answer: 'You are welcome. If you want, book a free call below or leave your email and our team will follow up with next steps.' },
 ];
 
 export function matchFaq(message: string): FaqEntry | null {
-  const text = message.toLowerCase();
+  const text = ' ' + message.toLowerCase() + ' ';
   for (const entry of CHAT_FAQ) {
     if (entry.keywords.some((k) => text.includes(k))) return entry;
   }
