@@ -17,9 +17,9 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
  *   short CSS transition, so movement stays fluid with no layout thrash.
  * - Clicking the wheel smooth-scrolls back to the top.
  * - Hidden on /admin pages.
- * - On the homepage a "Ready to Launch?" popup card is fixed at bottom-right
- *   (bottom-4 right-5, ~185px tall), so there the wheel is lifted above the
- *   card's footprint to avoid any overlap.
+ * - On the homepage a "Ready to Launch?" popup card is fixed at bottom-left
+ *   (bottom-4 left-5, ~185px tall), so there the wheel sits above the card.
+ *   Elsewhere it sits above the chat avatar button at bottom-right.
  *
  * Removal: delete this file and the <ScrollProgressWheel /> line (plus its
  * import) from app/layout.tsx.
@@ -73,8 +73,8 @@ export default function ScrollProgressWheel() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll progress"
       title="Back to top"
-      className={`fixed right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-lg ring-1 ring-slate-900/10 backdrop-blur transition-transform duration-200 hover:scale-105 dark:bg-slate-900/90 dark:ring-white/15 ${
-        isHome ? 'bottom-[212px]' : 'bottom-5'
+      className={`fixed z-40 flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-lg ring-1 ring-slate-900/10 backdrop-blur transition-transform duration-200 hover:scale-105 dark:bg-slate-900/90 dark:ring-white/15 ${
+        isHome ? 'left-5 bottom-[212px]' : 'right-5 bottom-24'
       }`}
     >
       <svg
