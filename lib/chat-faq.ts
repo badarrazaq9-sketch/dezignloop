@@ -8,7 +8,7 @@ export const MEETING_OFFER =
 
 export const CHAT_FAQ: FaqEntry[] = [
   { topic: 'greeting', keywords: ['hi', 'hello', 'hey', 'good morning', 'good afternoon'], answer: 'Hi, welcome to DezignLoop. I can help with websites, logos, apps, branding and SEO. What are you looking to build?' },
-  { topic: 'discount', keywords: ['discount', 'offer', 'deal', 'december', 'sale', '% off', 'percent off'], answer: 'Good timing. We are running a December offer for new projects. Share what you need and our team will confirm your discounted quote by email.' },
+  { topic: 'discount', keywords: ['discount', 'special offer', 'any offer', 'december offer', 'deal', 'december', 'sale', '% off', 'percent off', 'promotion', 'promo'], answer: 'Good timing. We are running a December offer for new projects. Share what you need and our team will confirm your discounted quote by email.' },
   { topic: 'meeting', keywords: ['meeting', 'schedule', 'book a call', 'zoom', 'appointment', 'talk to someone', 'speak to'], answer: 'Of course. You can book a free call below: add your name, email, phone and preferred time in the meeting form in this chat, and our team will confirm. You can also email kelleyjackson004@gmail.com or ryan@dezignloop.com.' },
   { topic: 'website', keywords: ['website', 'web design', 'landing page', 'redesign'], answer: 'We design fast, modern websites that help businesses get more enquiries and sales. Tell us about your business and whether you need a new site or a redesign, and we will suggest the best option.' },
   { topic: 'ecommerce', keywords: ['shopify', 'ecommerce', 'e-commerce', 'online store', 'woocommerce', 'store'], answer: 'For online stores we build Shopify, WooCommerce or custom stores depending on your products and budget, so you can manage products yourself after launch. How many products do you plan to sell?' },
@@ -26,15 +26,33 @@ export const CHAT_FAQ: FaqEntry[] = [
   { topic: 'revisions', keywords: ['revision', 'change', 'changes', 'edit after', 'update the site'], answer: 'Yes, revisions are included at the design stage, and after launch we can help with updates and support. Tell us what you want changed and we will guide you.' },
   { topic: 'support', keywords: ['support', 'maintenance', 'after launch', 'help after'], answer: 'After launch we stay available for support, updates and improvements, so you are not left alone with the website.' },
   { topic: 'location', keywords: ['where are you', 'location', 'based', 'country', 'usa', 'uk', 'california', 'texas', 'london'], answer: 'We work with clients across the USA and UK, fully online, with calls and email updates at every step.' },
-  { topic: 'services', keywords: ['service', 'what do you do', 'offer', 'do you make', 'do you build', 'help me'], answer: 'We design and build websites, web apps, mobile apps, ecommerce stores, branding and SEO for businesses in the USA and UK. Tell us what you need and we will point you to the right service.' },
+  { topic: 'services', keywords: ['what services do you offer', 'services do you offer', 'what services', 'services', 'service', 'what do you offer', 'what do you do'], answer: 'We design and build websites, web apps, mobile apps, ecommerce stores, branding and SEO for businesses in the USA and UK. Tell us what you need and we will point you to the right service.' },
   { topic: 'contact', keywords: ['contact', 'email', 'phone', 'call', 'talk to', 'reach'], answer: 'You can keep chatting here, book a call with the meeting form below, or email kelleyjackson004@gmail.com or ryan@dezignloop.com.' },
   { topic: 'thanks', keywords: ['thank', 'thanks', 'great', 'perfect', 'okay', 'ok'], answer: 'You are welcome. If you want, book a free call below or leave your email and our team will follow up with next steps.' },
 ];
 
+// Priority breaks ties only; specific phrases outscore generic words.
+// Example: "What services do you offer?" scores services phrases, while
+// discount needs an actual discount word (discount, December, sale...).
+const TIE_PRIORITY = ['meeting', 'services', 'portfolio', 'ecommerce', 'wordpress', 'logo', 'seo', 'app', 'website', 'discount', 'cost', 'payment', 'timeline', 'process', 'branding', 'social', 'revisions', 'support', 'location', 'contact', 'greeting', 'thanks'];
+
+function keywordMatches(text: string, keyword: string): boolean {
+  const escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${escaped}s?([^a-z0-9]|$)`).test(text);
+}
+
 export function matchFaq(message: string): FaqEntry | null {
-  const text = ' ' + message.toLowerCase() + ' ';
+  const text = message.toLowerCase();
+  let best: FaqEntry | null = null;
+  let bestScore = 0;
   for (const entry of CHAT_FAQ) {
-    if (entry.keywords.some((k) => text.includes(k))) return entry;
+    const matched = entry.keywords.filter((k) => keywordMatches(text, k));
+    if (!matched.length) continue;
+    // Longest phrase dominates; extra matched keywords add a little.
+    const score = Math.max(...matched.map((k) => k.length)) * 10 + matched.length;
+    const tieWin = best !== null && score === bestScore &&
+      TIE_PRIORITY.indexOf(entry.topic) < TIE_PRIORITY.indexOf(best.topic);
+    if (score > bestScore || tieWin) { best = entry; bestScore = score; }
   }
-  return null;
+  return best;
 }
