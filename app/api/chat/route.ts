@@ -10,6 +10,7 @@ import { geminiReply } from '@/lib/chat-gemini';
 // otherwise an honest acknowledgement. Widget polls GET below.
 const ACK =
   'Thanks for your message. Our team will reply here shortly. If you leave the page, we will follow up on your email.' + MEETING_OFFER;
+const EMAIL_ASK = ' By the way, what is your name, and what email should we use if we need to follow up?';
 const MEETING_ACK =
   'Thank you, your meeting request is saved. Our team will confirm your call by email shortly. You can also reach us at kelleyjackson004@gmail.com or ryan@dezignloop.com.';
 
@@ -19,12 +20,15 @@ export async function POST(req: NextRequest) {
     const body = String(message || '').trim().slice(0, 2000);
     if (!body) return NextResponse.json({ error: 'Message required' }, { status: 400 });
 
+    const capturedEmail = (body.match(/[^@\s]+@[^@\s]+\.[^@\s]+/) || [''])[0].replace(/[.,;]+$/, '');
+    const capturedName = (body.match(/my name is ([A-Za-z][A-Za-z' -]{0,60})/i) || [])[1]?.trim().replace(/[.,;]+$/, '') || '';
+
     const visitorToken =
       typeof token === 'string' && /^[A-Za-z0-9-]{16,64}$/.test(token) ? token : randomUUID();
 
     let { data: convo } = await supabaseAdmin
       .from('chat_conversations')
-      .select('id')
+      .select('id,name,email')
       .eq('visitor_token', visitorToken)
       .maybeSingle();
 
@@ -34,11 +38,11 @@ export async function POST(req: NextRequest) {
         .from('chat_conversations')
         .insert({
           visitor_token: visitorToken,
-          name: String(name || '').trim().slice(0, 120) || null,
-          email: String(email || '').trim().slice(0, 200) || null,
+          name: String(name || '').trim().slice(0, 120) || capturedName || null,
+          email: String(email || '').trim().slice(0, 200) || capturedEmail || null,
           page_url: String(page || '').slice(0, 500) || null,
         })
-        .select('id')
+        .select('id,name,email')
         .single();
       if (error) throw error;
       convo = data;
@@ -52,7 +56,11 @@ export async function POST(req: NextRequest) {
 
     await supabaseAdmin
       .from('chat_conversations')
-      .update({ last_message_at: new Date().toISOString() })
+      .update({
+        last_message_at: new Date().toISOString(),
+        ...(!convo.email && capturedEmail ? { email: capturedEmail } : {}),
+        ...(!convo.name && capturedName ? { name: capturedName } : {}),
+      })
       .eq('id', convo.id);
 
     // Reply: meeting ack, else Gemini (trained on answer bank), else
@@ -67,11 +75,13 @@ export async function POST(req: NextRequest) {
         .limit(9);
       const ai = await geminiReply(body, (history || []).slice(1).reverse());
       const faq = matchFaq(body);
+      const hasEmail = Boolean(convo.email || capturedEmail || String(email || '').trim());
+      const firstMessage = !(history || []).slice(1).some((m) => m.sender === 'visitor');
       reply = ai
         ? ai + (ai.includes('kelleyjackson004@gmail.com') ? '' : MEETING_OFFER)
         : faq
-          ? faq.answer + MEETING_OFFER
-          : ACK;
+          ? faq.answer + (!hasEmail && firstMessage ? EMAIL_ASK : '') + MEETING_OFFER
+          : ACK + (!hasEmail && firstMessage ? EMAIL_ASK : '');
     }
     await supabaseAdmin
       .from('chat_messages')
@@ -93,7 +103,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ messages: [] });
   const { data: convo } = await supabaseAdmin
     .from('chat_conversations')
-    .select('id')
+    .select('id,name,email')
     .eq('visitor_token', token)
     .maybeSingle();
   if (!convo) return NextResponse.json({ messages: [] });

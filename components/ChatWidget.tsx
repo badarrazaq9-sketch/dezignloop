@@ -10,7 +10,6 @@ export default function ChatWidget() {
   const [email, setEmail] = useState('');
   const [text, setText] = useState('');
   const [msgs, setMsgs] = useState<Msg[]>([]);
-  const [started, setStarted] = useState(false);
   const [error, setError] = useState('');
   const [showMeeting, setShowMeeting] = useState(false);
   const [phone, setPhone] = useState('');
@@ -30,9 +29,6 @@ export default function ChatWidget() {
   }
 
   useEffect(() => {
-    if (token()) setStarted(true);
-  }, []);
-  useEffect(() => {
     if (!open) return;
     poll();
     const i = setInterval(poll, 5000);
@@ -45,10 +41,6 @@ export default function ChatWidget() {
   async function send(override?: string) {
     const body = (override ?? text).trim();
     if (!body) return;
-    if (!started && (!name.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))) {
-      setError('Please add your name and a valid email so we can reply.');
-      return;
-    }
     setError('');
     setText('');
     setMsgs((m) => [...m, { id: `tmp-${Date.now()}`, sender: 'visitor', body }]);
@@ -67,7 +59,6 @@ export default function ChatWidget() {
       const d = await r.json();
       if (!r.ok) throw new Error(d.error || 'failed');
       localStorage.setItem('dl_chat_token', d.token);
-      setStarted(true);
       poll();
     } catch {
       setError('Message could not be sent. Please try again or email kelleyjackson004@gmail.com or ryan@dezignloop.com.');
@@ -109,7 +100,7 @@ export default function ChatWidget() {
             )}
             {msgs.length === 0 && (
               <p className="rounded-[22px] rounded-bl-md bg-white px-3 py-2 text-sm text-slate-700 shadow-sm ring-1 ring-teal-100">
-                Hi, tell us about your project and we will get back to you here.
+                Hi! Tell me about your project. What is your name, and what email should we use if we need to follow up?
               </p>
             )}
             {msgs.map((m) => (
@@ -126,23 +117,6 @@ export default function ChatWidget() {
             ))}
             <div ref={bottomRef} />
           </div>
-          {!started && (
-            <div className="space-y-2 px-4 pb-2">
-              <input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
-                className="w-full rounded-full bg-white px-4 py-2 text-sm text-slate-800 shadow-inner outline-none ring-1 ring-teal-200 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-400"
-              />
-              <input
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email"
-                type="email"
-                className="w-full rounded-full bg-white px-4 py-2 text-sm text-slate-800 shadow-inner outline-none ring-1 ring-teal-200 placeholder:text-slate-400 focus:ring-2 focus:ring-teal-400"
-              />
-            </div>
-          )}
           <div className="px-4 pb-2">
             <button onClick={() => setShowMeeting(!showMeeting)} className="w-full rounded-full bg-gradient-to-r from-teal-600 to-teal-500 px-3 py-2 text-sm font-semibold text-white shadow-md shadow-teal-600/25 transition hover:from-teal-500 hover:to-teal-400">
               Book a free meeting
