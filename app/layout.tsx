@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import LeadPopup from '@/components/LeadPopup';
+import ChatWidget from '@/components/ChatWidget';
 import ScrollProgressWheel from '@/components/ScrollProgressWheel';
 import Script from 'next/script';
 
@@ -307,6 +308,7 @@ export default function RootLayout({
         />
         
         <LeadPopup />
+        <ChatWidget />
         <ScrollProgressWheel />
         {children}
         {/* Google Analytics 4 */}
