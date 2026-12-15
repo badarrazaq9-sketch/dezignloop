@@ -36,7 +36,7 @@ export async function geminiReply(message: string, history: ChatHistoryItem[], h
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (hasEmail ? '\nThe visitor has already shared their email. Do NOT ask for their name or email again.' : '') }] },
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (hasEmail ? '\nThe visitor has already shared their email. Do NOT ask for their name or email again.' : '\nThe visitor has not shared an email yet. In this reply, after answering, naturally ask once for their name and email for follow-up.') }] },
           contents,
           generationConfig: { temperature: 0.6, maxOutputTokens: 300 },
         }),
