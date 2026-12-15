@@ -3,11 +3,11 @@ import { randomUUID } from 'crypto';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { sendLeadNotification } from '@/lib/ntfy';
 import { matchFaq, MEETING_OFFER } from '@/lib/chat-faq';
+import { geminiReply } from '@/lib/chat-gemini';
 
-// Website chat. Visitor messages are saved to Supabase; replies come from
-// the team/Muse via the dashboard inbox (sender 'agent') and the widget
-// polls GET below. Instant AI replies need an LLM API key env var, which
-// the project does not have yet (see CHAT-SETUP.md).
+// Website chat. Visitor messages are saved to Supabase. Replies: Gemini
+// free API when GEMINI_API_KEY is set, otherwise the saved answer bank,
+// otherwise an honest acknowledgement. Widget polls GET below.
 const ACK =
   'Thanks for your message. Our team will reply here shortly. If you leave the page, we will follow up on your email.' + MEETING_OFFER;
 const MEETING_ACK =
@@ -55,13 +55,24 @@ export async function POST(req: NextRequest) {
       .update({ last_message_at: new Date().toISOString() })
       .eq('id', convo.id);
 
-    // Instant saved answer for common questions (answer bank).
-    const faq = matchFaq(body);
-    const reply = body.startsWith('Meeting request:')
-      ? MEETING_ACK
-      : faq
-        ? faq.answer + MEETING_OFFER
-        : ACK;
+    // Reply: meeting ack, else Gemini (trained on answer bank), else
+    // instant saved answer, else acknowledgement. Never breaks chat.
+    let reply = MEETING_ACK;
+    if (!body.startsWith('Meeting request:')) {
+      const { data: history } = await supabaseAdmin
+        .from('chat_messages')
+        .select('sender,body')
+        .eq('conversation_id', convo.id)
+        .order('created_at', { ascending: false })
+        .limit(9);
+      const ai = await geminiReply(body, (history || []).slice(1).reverse());
+      const faq = matchFaq(body);
+      reply = ai
+        ? ai + (ai.includes('kelleyjackson004@gmail.com') ? '' : MEETING_OFFER)
+        : faq
+          ? faq.answer + MEETING_OFFER
+          : ACK;
+    }
     await supabaseAdmin
       .from('chat_messages')
       .insert({ conversation_id: convo.id, sender: 'ai', body: reply });
