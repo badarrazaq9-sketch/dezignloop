@@ -68,6 +68,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/website-design-for-law-firms',
     '/blog/website-design-for-dentists',
     '/blog/how-to-get-more-leads-from-your-website',
+    '/blog/website-design-for-real-estate-agents',
+    '/blog/website-redesign-checklist-2027',
   ];
 
   return routes.map((route) => ({
