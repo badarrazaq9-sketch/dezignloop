@@ -2,14 +2,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { sendLeadNotification } from '@/lib/ntfy';
-import { matchFaq } from '@/lib/chat-faq';
+import { matchFaq, MEETING_OFFER } from '@/lib/chat-faq';
 
 // Website chat. Visitor messages are saved to Supabase; replies come from
 // the team/Muse via the dashboard inbox (sender 'agent') and the widget
 // polls GET below. Instant AI replies need an LLM API key env var, which
 // the project does not have yet (see CHAT-SETUP.md).
 const ACK =
-  'Thanks for your message. Our team will reply here shortly. If you leave the page, we will follow up on your email.';
+  'Thanks for your message. Our team will reply here shortly. If you leave the page, we will follow up on your email.' + MEETING_OFFER;
+const MEETING_ACK =
+  'Thank you, your meeting request is saved. Our team will confirm your call by email shortly. You can also reach us at kelleyjackson004@gmail.com or ryan@dezignloop.com.';
 
 export async function POST(req: NextRequest) {
   try {
@@ -55,15 +57,14 @@ export async function POST(req: NextRequest) {
 
     // Instant saved answer for common questions (answer bank).
     const faq = matchFaq(body);
-    if (faq) {
-      await supabaseAdmin
-        .from('chat_messages')
-        .insert({ conversation_id: convo.id, sender: 'ai', body: faq.answer });
-    } else if (isNew) {
-      await supabaseAdmin
-        .from('chat_messages')
-        .insert({ conversation_id: convo.id, sender: 'system', body: ACK });
-    }
+    const reply = body.startsWith('Meeting request:')
+      ? MEETING_ACK
+      : faq
+        ? faq.answer + MEETING_OFFER
+        : ACK;
+    await supabaseAdmin
+      .from('chat_messages')
+      .insert({ conversation_id: convo.id, sender: 'ai', body: reply });
 
     // Privacy: ntfy carries brand + type + time only, never message text.
     await sendLeadNotification({ brand: 'DezignLoop', type: 'Chat' });
