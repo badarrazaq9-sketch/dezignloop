@@ -49,7 +49,7 @@ const LeadPopup = () => {
 
   return (
     <motion.div
-      className="fixed bottom-4 right-5 z-40 max-w-sm w-80 sm:w-100"
+      className="fixed bottom-4 left-5 z-40 max-w-sm w-80 sm:w-100"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 20 }}

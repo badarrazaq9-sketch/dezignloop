@@ -84,9 +84,9 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 font-sans">
+    <div className="fixed bottom-5 right-5 z-[60] font-sans">
       {open && (
-        <div className="mb-3 flex h-[480px] w-[340px] max-w-[calc(100vw-40px)] flex-col overflow-hidden rounded-2xl bg-[#0b2b33] text-white shadow-2xl ring-1 ring-teal-400/50">
+        <div className="mb-3 flex h-[min(480px,calc(100dvh-190px))] w-[340px] max-w-[calc(100vw-40px)] flex-col overflow-hidden rounded-2xl bg-[#0b2b33] text-white shadow-2xl ring-1 ring-teal-400/50">
           <div className="bg-gradient-to-r from-teal-700 to-[#2f5d8a] px-4 py-3">
             <div className="flex items-center gap-3">
               <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-12 w-12 rounded-full bg-white object-cover object-top ring-2 ring-white/70" />
@@ -181,7 +181,7 @@ export default function ChatWidget() {
         title="Chat with DezignLoop"
         className="dl-chat-avatar ml-auto block overflow-hidden rounded-full bg-white shadow-2xl ring-4 ring-teal-500/70 transition hover:scale-105"
       >
-        <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-20 w-20 object-cover object-top" />
+        <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-16 w-16 object-cover object-top" />
       </button>
     </div>
   );
