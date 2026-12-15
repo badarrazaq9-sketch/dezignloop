@@ -84,9 +84,9 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] font-sans">
+    <div className="fixed bottom-5 right-5 z-[60] flex flex-col items-end font-sans sm:flex-row sm:items-end sm:gap-2">
       {open && (
-        <div className="mb-3 flex h-[min(480px,calc(100dvh-280px))] w-[340px] max-w-[calc(100vw-40px)] flex-col overflow-hidden rounded-2xl bg-[#0b2b33] text-white shadow-2xl ring-1 ring-teal-400/50">
+        <div className="mb-3 flex h-[min(480px,calc(100dvh-280px))] w-[340px] max-w-[calc(100vw-40px)] flex-col overflow-hidden rounded-2xl bg-[#0b2b33] text-white shadow-2xl ring-1 ring-teal-400/50 sm:mb-[92px] sm:h-[min(480px,calc(100dvh-210px))]">
           <div className="bg-gradient-to-r from-teal-700 to-[#2f5d8a] px-4 py-3">
             <div className="flex items-center gap-3">
               <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-14 w-auto object-contain drop-shadow" />
@@ -179,7 +179,7 @@ export default function ChatWidget() {
         onClick={() => setOpen(!open)}
         aria-label={open ? 'Close chat' : 'Chat with DezignLoop'}
         title="Chat with DezignLoop"
-        className="group relative ml-auto flex items-end gap-1 transition hover:scale-[1.03]"
+        className="group relative ml-auto flex shrink-0 items-end gap-1 transition hover:scale-[1.03] sm:ml-0"
       >
         {!open && (
           <span className="dl-chat-bubble relative mb-24 max-w-[170px] rounded-2xl rounded-br-sm bg-white px-3 py-2 text-left text-[13px] font-semibold leading-snug text-slate-800 shadow-xl ring-1 ring-teal-200">
