@@ -38,3 +38,10 @@ question topic; when a question repeats, Muse adds it to the bank
 (`chat_faq` table, migration 003, plus `lib/chat-faq.ts`) so next time it
 answers instantly. Over time most questions answer themselves and Muse
 only handles new ones.
+
+## Gemini free API (user decision Dec 15)
+Chat replies use Gemini free tier when `GEMINI_API_KEY` is set in Vercel
+env (Google AI Studio free key, no card/billing; optional `GEMINI_MODEL`,
+default `gemini-3.5-flash-lite`). System prompt in `lib/chat-gemini.ts`
+is trained on DezignLoop services, pricing approach, process and the
+answer bank. No key or quota error: falls back to answer bank / ack.
