@@ -86,10 +86,10 @@ export default function ChatWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-[60] font-sans">
       {open && (
-        <div className="mb-3 flex h-[min(480px,calc(100dvh-190px))] w-[340px] max-w-[calc(100vw-40px)] flex-col overflow-hidden rounded-2xl bg-[#0b2b33] text-white shadow-2xl ring-1 ring-teal-400/50">
+        <div className="mb-3 flex h-[min(480px,calc(100dvh-280px))] w-[340px] max-w-[calc(100vw-40px)] flex-col overflow-hidden rounded-2xl bg-[#0b2b33] text-white shadow-2xl ring-1 ring-teal-400/50">
           <div className="bg-gradient-to-r from-teal-700 to-[#2f5d8a] px-4 py-3">
             <div className="flex items-center gap-3">
-              <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-12 w-12 rounded-full bg-white object-cover object-top ring-2 ring-white/70" />
+              <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-14 w-auto object-contain drop-shadow" />
               <div>
                 <p className="font-semibold">Chat with DezignLoop</p>
                 <p className="text-xs text-teal-50">We usually reply within a few hours.</p>
@@ -174,14 +174,20 @@ export default function ChatWidget() {
           </div>
         </div>
       )}
-      <style>{`@keyframes dl-chat-bounce{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(-2deg)}}.dl-chat-avatar{animation:dl-chat-bounce 2.2s ease-in-out infinite}.dl-chat-avatar:hover{animation-duration:.7s}`}</style>
+      <style>{`@keyframes dl-chat-bounce{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-7px) rotate(-1.5deg)}}@keyframes dl-chat-bubble{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.dl-chat-avatar{animation:dl-chat-bounce 2.2s ease-in-out infinite;transform-origin:bottom center}.dl-chat-avatar:hover{animation-duration:.7s}.dl-chat-bubble{animation:dl-chat-bubble 2.2s ease-in-out infinite}`}</style>
       <button
         onClick={() => setOpen(!open)}
         aria-label={open ? 'Close chat' : 'Chat with DezignLoop'}
         title="Chat with DezignLoop"
-        className="dl-chat-avatar ml-auto block overflow-hidden rounded-full bg-white shadow-2xl ring-4 ring-teal-500/70 transition hover:scale-105"
+        className="group relative ml-auto flex items-end gap-1 transition hover:scale-[1.03]"
       >
-        <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="h-16 w-16 object-cover object-top" />
+        {!open && (
+          <span className="dl-chat-bubble relative mb-24 max-w-[170px] rounded-2xl rounded-br-sm bg-white px-3 py-2 text-left text-[13px] font-semibold leading-snug text-slate-800 shadow-xl ring-1 ring-teal-200">
+            Hi! Need a website? Chat with me
+            <span className="absolute -right-1 bottom-2 h-3 w-3 rotate-45 bg-white ring-1 ring-teal-200" />
+          </span>
+        )}
+        <img src={CHAT_AVATAR} alt="DezignLoop chat avatar" className="dl-chat-avatar h-[150px] w-auto shrink-0 object-contain drop-shadow-2xl" />
       </button>
     </div>
   );
