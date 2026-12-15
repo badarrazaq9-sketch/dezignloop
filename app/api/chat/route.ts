@@ -73,9 +73,9 @@ export async function POST(req: NextRequest) {
         .eq('conversation_id', convo.id)
         .order('created_at', { ascending: false })
         .limit(9);
-      const ai = await geminiReply(body, (history || []).slice(1).reverse());
-      const faq = matchFaq(body);
       const hasEmail = Boolean(convo.email || capturedEmail || String(email || '').trim());
+      const ai = await geminiReply(body, (history || []).slice(1).reverse(), hasEmail);
+      const faq = matchFaq(body);
       const firstMessage = !(history || []).slice(1).some((m) => m.sender === 'visitor');
       reply = ai
         ? ai + (ai.includes('kelleyjackson004@gmail.com') ? '' : MEETING_OFFER)

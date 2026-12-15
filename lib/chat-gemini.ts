@@ -19,7 +19,7 @@ ${CHAT_FAQ.map((f) => `- ${f.topic}: ${f.answer}`).join('\n')}`;
 
 export interface ChatHistoryItem { sender: string; body: string }
 
-export async function geminiReply(message: string, history: ChatHistoryItem[]): Promise<string | null> {
+export async function geminiReply(message: string, history: ChatHistoryItem[], hasEmail = false): Promise<string | null> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
   try {
@@ -36,7 +36,7 @@ export async function geminiReply(message: string, history: ChatHistoryItem[]): 
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          systemInstruction: { parts: [{ text: SYSTEM_PROMPT + (hasEmail ? '\nThe visitor has already shared their email. Do NOT ask for their name or email again.' : '') }] },
           contents,
           generationConfig: { temperature: 0.6, maxOutputTokens: 300 },
         }),
