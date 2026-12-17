@@ -55,6 +55,7 @@ export default function ChatWidget() {
           email,
           message: body,
           page: window.location.href,
+          company_website: '',
         }),
       });
       const d = await r.json();

@@ -38,3 +38,8 @@ out
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example

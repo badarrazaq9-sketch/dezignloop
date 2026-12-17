@@ -8,6 +8,7 @@ import { insertRowWithSourceFallback } from '@/lib/supabase-rest';
 import { resolveSourceInfo } from '@/lib/source-tracking';
 import { escapeHtml, notifyAdmin } from '@/lib/notify';
 import { sendLeadNotification } from '@/lib/ntfy';
+import { guardPublicApi, honeypotResponse } from '@/lib/security';
 
 function clean(value: unknown, maxLength = 2000): string | null {
   if (typeof value !== 'string') return null;
@@ -20,6 +21,8 @@ function isValidEmail(value: string): boolean {
 }
 
 export async function POST(request: Request) {
+  const guard = guardPublicApi(request, 'book-session', 5);
+  if (guard) return guard;
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -29,6 +32,9 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
+
+  const trap = honeypotResponse(body, 'book-session', request);
+  if (trap) return trap;
 
   const name = clean(body.name, 200);
   const email = clean(body.email, 320);

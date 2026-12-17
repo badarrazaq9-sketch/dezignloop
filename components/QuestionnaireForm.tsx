@@ -193,6 +193,7 @@ export default function QuestionnaireForm() {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<FormState>(INITIAL);
   const [error, setError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   // The "Send my answers" button appears in the exact spot the step-3
@@ -362,6 +363,7 @@ export default function QuestionnaireForm() {
           budget: form.budget,
           timePreference: form.timeline,
           message: message || undefined,
+          company_website: honeypot,
           // Source tracking: UTM params + referrer + landing page, read
           // at submit time (document.referrer is only available here).
           ...collectSourceInfo(),
@@ -437,6 +439,7 @@ export default function QuestionnaireForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="p-8 space-y-6">
+        <input type="text" name="company_website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
         {error && (
           <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
             {error}

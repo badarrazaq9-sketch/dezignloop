@@ -5,6 +5,7 @@ import { sendLeadNotification } from '@/lib/ntfy';
 import { matchFaq, MEETING_OFFER } from '@/lib/chat-faq';
 import { geminiReply } from '@/lib/chat-gemini';
 import { answerBankTopic, isSeriousIntent, normalizeQuestion, stripPersonal } from '@/lib/chat-answer-bank';
+import { guardPublicApi, isHoneypotFilled, logBotTrap } from '@/lib/security';
 
 // Website chat. Visitor messages are saved to Supabase. Replies: Gemini
 // free API when GEMINI_API_KEY is set, otherwise the saved answer bank,
@@ -16,8 +17,15 @@ const MEETING_ACK =
   'Thank you, your details are saved. Our team will contact you shortly to confirm the next step.';
 
 export async function POST(req: NextRequest) {
+  const guard = guardPublicApi(req, 'chat', 20);
+  if (guard) return guard;
   try {
-    const { token, name, email, message, page } = await req.json();
+    const payload = await req.json();
+    if (isHoneypotFilled(payload)) {
+      logBotTrap('chat', req, 'honeypot');
+      return NextResponse.json({ reply: 'Thanks for your message.' });
+    }
+    const { token, name, email, message, page } = payload;
     const body = String(message || '').trim().slice(0, 2000);
     if (!body) return NextResponse.json({ error: 'Message required' }, { status: 400 });
 
