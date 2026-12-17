@@ -33,6 +33,7 @@ type FormData = {
 
 export default function LeadPopup() {
   const [isOpen, setIsOpen] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 const [submitMessage, setSubmitMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState<FormData>({
@@ -79,7 +80,7 @@ const handleSubmit = async (e: React.FormEvent) => {
       headers: { "Content-Type": "application/json" },
       // Source tracking: UTM params + referrer + landing page, read at
       // submit time (document.referrer is only available in the browser).
-      body: JSON.stringify({ ...formData, ...collectSourceInfo() }),
+      body: JSON.stringify({ ...formData, company_website: honeypot, ...collectSourceInfo() }),
     });
 
     const data = await response.json();
@@ -153,6 +154,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-5">
+                  <input type="text" name="company_website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <input
                   type="text"

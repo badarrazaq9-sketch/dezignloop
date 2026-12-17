@@ -33,6 +33,7 @@ export default function BookingSection() {
     timePreference: '',
     message: '',
   });
+  const [honeypot, setHoneypot] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<SubmitStatus | null>(null);
 
@@ -67,7 +68,7 @@ export default function BookingSection() {
         headers: { 'Content-Type': 'application/json' },
         // Source tracking: UTM params + referrer + landing page, read at
         // submit time (document.referrer is only available in the browser).
-        body: JSON.stringify({ ...formData, ...collectSourceInfo() }),
+        body: JSON.stringify({ ...formData, company_website: honeypot, ...collectSourceInfo() }),
       });
 
       const data = await response.json();
@@ -209,6 +210,7 @@ export default function BookingSection() {
               </AnimatePresence>
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                <input type="text" name="company_website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
                 <AnimatePresence mode="wait">
                   {step === 1 && (
                     <motion.div
