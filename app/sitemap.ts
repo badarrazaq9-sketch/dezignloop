@@ -72,6 +72,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/website-redesign-checklist-2027',
     '/blog/law-firm-website-cost-2026',
     '/blog/website-design-for-accountants',
+    '/blog/how-much-does-a-shopify-website-cost-2026',
+    '/blog/website-design-for-plumbers',
+    '/blog/how-much-does-a-wordpress-website-cost-2026',
+    '/blog/website-design-for-hvac-companies',
   ];
 
   return routes.map((route) => ({
