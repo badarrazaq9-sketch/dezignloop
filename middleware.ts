@@ -14,7 +14,10 @@ export function middleware(req: NextRequest) {
     console.warn(
       `[bot-trap] scope=probe path=${path.slice(0, 120)} ip=${req.headers.get('x-forwarded-for')?.split(',')[0] || 'unknown'}`
     );
-    return new NextResponse('Not found', { status: 404 });
+    return new NextResponse(
+      'Access denied. This attempt has been logged. This is a protected system and not an easy target. Stop now. Further attempts will be blocked and reported.',
+      { status: 403 }
+    );
   }
   return NextResponse.next();
 }
