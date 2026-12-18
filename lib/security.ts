@@ -43,15 +43,17 @@ export function isHoneypotFilled(body: Record<string, unknown>): boolean {
 }
 
 export function isAllowedOrigin(request: Request): boolean {
-  const origin = request.headers.get('origin');
-  if (!origin) return true;
+  const origin = request.headers.get('origin') || request.headers.get('referer');
+  // Strict: browser POSTs always send Origin (or Referer). No header =
+  // script/bot, not a visitor using the site. GET polling is exempt.
+  if (!origin) return request.method === 'GET';
   try {
     const host = new URL(origin).hostname;
     return (
       host === 'dezignloop.com' ||
       host === 'www.dezignloop.com' ||
       host === 'localhost' ||
-      host.endsWith('.vercel.app')
+      (host.startsWith('dezignloop') && host.endsWith('.vercel.app'))
     );
   } catch {
     return false;
@@ -87,6 +89,12 @@ export function guardPublicApi(
   if (!isAllowedOrigin(request)) {
     logBotTrap(scope, request, 'bad-origin');
     return Response.json({ success: false, message: 'Forbidden' }, { status: 403 });
+  }
+  if (!rateLimit(request, `${scope}-burst`, Math.max(3, Math.ceil(limit / 2)), 60 * 1000)) {
+    return Response.json(
+      { success: false, message: 'Too many requests. Please try again shortly.' },
+      { status: 429, headers: { 'Retry-After': '60' } }
+    );
   }
   if (!rateLimit(request, scope, limit)) {
     return Response.json(

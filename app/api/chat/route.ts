@@ -5,7 +5,7 @@ import { sendLeadNotification } from '@/lib/ntfy';
 import { matchFaq, MEETING_OFFER } from '@/lib/chat-faq';
 import { geminiReply } from '@/lib/chat-gemini';
 import { answerBankTopic, isSeriousIntent, normalizeQuestion, stripPersonal } from '@/lib/chat-answer-bank';
-import { guardPublicApi, isHoneypotFilled, logBotTrap } from '@/lib/security';
+import { guardPublicApi, isHoneypotFilled, logBotTrap, rateLimit } from '@/lib/security';
 
 // Website chat. Visitor messages are saved to Supabase. Replies: Gemini
 // free API when GEMINI_API_KEY is set, otherwise the saved answer bank,
@@ -134,6 +134,11 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  // Widget polls every 5s (720/hr); cap well above that to blunt
+  // token-guessing floods without touching real visitors.
+  if (!rateLimit(req, 'chat-poll', 1200)) {
+    return NextResponse.json({ messages: [] }, { status: 429 });
+  }
   const token = req.nextUrl.searchParams.get('token') || '';
   if (!/^[A-Za-z0-9-]{16,64}$/.test(token))
     return NextResponse.json({ messages: [] });
