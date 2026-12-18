@@ -13,6 +13,7 @@ import {
 } from '@/lib/supabase-rest';
 
 export const runtime = 'nodejs';
+import { guardPublicApi, rateLimit } from '@/lib/security';
 
 /**
  * The NDA table has not been created yet (schema never run): the signing
@@ -48,6 +49,9 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ token: string }> }
 ) {
+  if (!rateLimit(_request, 'nda-view', 120)) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  }
   try {
     const { token } = await context.params;
     if (!token) {
@@ -113,6 +117,8 @@ export async function POST(
   request: NextRequest,
   context: { params: Promise<{ token: string }> }
 ) {
+  const guard = guardPublicApi(request, 'nda-sign', 10);
+  if (guard) return guard;
   try {
     const { token } = await context.params;
     if (!token) {
