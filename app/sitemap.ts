@@ -74,6 +74,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/website-design-for-accountants',
     '/blog/how-much-does-a-shopify-website-cost-2026',
     '/blog/website-design-for-plumbers',
+    '/blog/website-design-for-cleaning-companies',
+    '/blog/website-design-for-contractors',
+    '/blog/website-design-for-roofing-companies',
+    '/blog/website-design-for-electricians',
     '/blog/how-much-does-a-wordpress-website-cost-2026',
     '/blog/website-design-for-hvac-companies',
   ];

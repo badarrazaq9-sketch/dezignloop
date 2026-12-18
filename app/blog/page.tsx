@@ -119,6 +119,126 @@ export default function BlogIndex() {
               </div>
             </div>
             <div
+              key="website-design-for-electricians"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Electricians: Built to Win Emergency and Panel Upgrade Calls
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for electricians explained, with 2026 market costs, the service pages that win calls, and what to ask before you hire.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Emergency calls, panel upgrades and real 2026 costs
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-electricians"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-roofing-companies"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Roofing Companies: Built for Storm Season Quote Requests
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for roofing companies explained, with 2026 market costs, the pages that win quote requests, and what to ask before you hire.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Storm season quote requests and real 2026 costs
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-roofing-companies"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-contractors"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Contractors: Built to Win Estimate Requests, Not Just Look Smart
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for contractors explained, with 2026 market costs, the project pages and estimate forms that win work, and what to ask before you hire.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Estimate requests, project proof and real 2026 costs
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-contractors"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-cleaning-companies"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Cleaning Companies: Instant Quotes, Recurring Bookings, More Jobs
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for cleaning companies explained, with 2026 market costs, instant quote and recurring booking features, and the trust signals that win cleans.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Instant quotes, recurring bookings and real 2026 costs
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-cleaning-companies"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
               key="website-design-for-plumbers"
               className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
             >
