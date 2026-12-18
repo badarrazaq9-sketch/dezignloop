@@ -14,7 +14,8 @@
 // text in an ntfy message. The full lead details go by EMAIL to Kelley
 // Jackson and the seller Ryan (see lib/notify.ts and the form routes).
 //
-// Silently no-ops when the var is unset, and NEVER throws — an ntfy
+// No-ops (with a console.warn, never logging the value) when the var is
+// unset or invalid, logs delivery on success, and NEVER throws — an ntfy
 // problem must never fail (or delay) a form submission.
 // Call it after the existing save/email work, on the success path only.
 export interface LeadNotification {
@@ -59,9 +60,20 @@ export async function sendLeadNotification(
   notification: LeadNotification
 ): Promise<boolean> {
   const topic = process.env.NTFY_TOPIC;
-  if (!topic) return false;
+  if (!topic) {
+    console.warn(
+      'ntfy notification skipped: NTFY_TOPIC is not set — lead ping not sent'
+    );
+    return false;
+  }
   // Only a plain topic slug is ever used — never a full URL or weird value.
-  if (!/^[A-Za-z0-9_-]+$/.test(topic)) return false;
+  // Warn without ever logging the value itself (it is a secret).
+  if (!/^[A-Za-z0-9_-]+$/.test(topic)) {
+    console.warn(
+      'ntfy notification skipped: NTFY_TOPIC is set but invalid (expected a plain topic slug) — lead ping not sent'
+    );
+    return false;
+  }
 
   try {
     const typeLabel = TYPE_LABELS[notification.type] ?? notification.type;
@@ -89,6 +101,9 @@ export async function sendLeadNotification(
         );
         return false;
       }
+      console.log(
+        `ntfy notification delivered: ${notification.brand} — ${typeLabel}`
+      );
       return true;
     } finally {
       clearTimeout(timeout);
