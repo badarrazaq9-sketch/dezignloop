@@ -78,6 +78,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/website-design-for-contractors',
     '/blog/website-design-for-roofing-companies',
     '/blog/website-design-for-electricians',
+    '/blog/website-design-for-med-spas',
+    '/blog/website-design-for-salons',
+    '/blog/website-design-for-chiropractors',
+    '/blog/website-design-for-gyms',
     '/blog/how-much-does-a-wordpress-website-cost-2026',
     '/blog/website-design-for-hvac-companies',
   ];
