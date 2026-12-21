@@ -119,6 +119,126 @@ export default function BlogIndex() {
               </div>
             </div>
             <div
+              key="website-design-for-veterinary-clinics"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Veterinary Clinics: Win New Pet Owners Before the First Visit
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for veterinary clinics explained, with 2026 market costs, service and emergency pages, online booking and reviews that bring in new clients.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Service prices, emergency pages and real 2026 costs
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-veterinary-clinics"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-physical-therapists"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Physical Therapists: Turn Pain Searches into Booked Evaluations
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for physical therapists explained, with 2026 market costs, condition pages, online booking and insurance details that win new patients.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Condition pages, insurance clarity and real 2026 costs
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-physical-therapists"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-auto-repair-shops"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Auto Repair Shops: Turn Breakdown Searches into Booked Bays
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for auto repair shops explained, with 2026 market costs, service and estimate pages, online booking and reviews that fill your bays.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Service pages, honest estimates and real 2026 costs
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-auto-repair-shops"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-interior-designers"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Interior Designers: A Portfolio That Wins Full-Service Clients
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for interior designers explained, with 2026 market costs, portfolio pages, enquiry qualification and the details that win bigger projects.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Portfolio pages, fee clarity and real 2026 costs
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-interior-designers"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
               key="website-design-for-gyms"
               className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
             >

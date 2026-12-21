@@ -82,6 +82,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog/website-design-for-salons',
     '/blog/website-design-for-chiropractors',
     '/blog/website-design-for-gyms',
+    '/blog/website-design-for-interior-designers',
+    '/blog/website-design-for-auto-repair-shops',
+    '/blog/website-design-for-veterinary-clinics',
+    '/blog/website-design-for-physical-therapists',
     '/blog/how-much-does-a-wordpress-website-cost-2026',
     '/blog/website-design-for-hvac-companies',
   ];
