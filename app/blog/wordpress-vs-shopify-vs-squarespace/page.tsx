@@ -5,15 +5,15 @@ import Footer from "@/components/Footer";
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'WordPress vs Shopify vs Squarespace for Small Business',
-  description: 'WordPress vs Shopify vs Squarespace: which is best for your small business? Honest 2026 comparison of costs, ease of use, e-commerce power & SEO.',
+  title: 'WordPress vs Shopify vs Squarespace (2026): Which Fits Your Business?',
+  description: 'Compare WordPress, Shopify and Squarespace on cost, ease of use, selling online and SEO, then choose the platform that fits your small business in 2026.',
   keywords: ['wordpress vs shopify vs squarespace'],
   alternates: {
     canonical: 'https://www.dezignloop.com/blog/wordpress-vs-shopify-vs-squarespace',
   },
   openGraph: {
-    title: 'WordPress vs Shopify vs Squarespace for Small Business',
-    description: 'WordPress vs Shopify vs Squarespace: which is best for your small business? Honest 2026 comparison of costs, ease of use, e-commerce power & SEO.',
+    title: 'WordPress vs Shopify vs Squarespace (2026): Which Fits Your Business?',
+    description: 'Compare WordPress, Shopify and Squarespace on cost, ease of use, selling online and SEO, then choose the platform that fits your small business in 2026.',
     url: 'https://www.dezignloop.com/blog/wordpress-vs-shopify-vs-squarespace',
     siteName: 'DezignLoop',
     type: 'article',
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WordPress vs Shopify vs Squarespace for Small Business',
-    description: 'WordPress vs Shopify vs Squarespace: which is best for your small business? Honest 2026 comparison of costs, ease of use, e-commerce power & SEO.',
+    title: 'WordPress vs Shopify vs Squarespace (2026): Which Fits Your Business?',
+    description: 'Compare WordPress, Shopify and Squarespace on cost, ease of use, selling online and SEO, then choose the platform that fits your small business in 2026.',
     images: ['https://www.dezignloop.com/icon-512x512.png'],
   },
 };
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "WordPress vs Shopify vs Squarespace for Small Business",
-  "description": "WordPress vs Shopify vs Squarespace: which is best for your small business? Honest 2026 comparison of costs, ease of use, e-commerce power & SEO.",
+  "headline": "WordPress vs Shopify vs Squarespace (2026): Which Fits Your Business?",
+  "description": "Compare WordPress, Shopify and Squarespace on cost, ease of use, selling online and SEO, then choose the platform that fits your small business in 2026.",
   "url": "https://www.dezignloop.com/blog/wordpress-vs-shopify-vs-squarespace",
   "image": "https://www.dezignloop.com/icon-512x512.png",
   "articleSection": "Guides",
@@ -88,10 +88,10 @@ export default function BlogArticle() {
               Guides
             </span>
             <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              WordPress vs Shopify vs Squarespace for Small Business
+              WordPress vs Shopify vs Squarespace (2026): Which Fits Your Business?
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
-              WordPress vs Shopify vs Squarespace: which is best for your small business? Honest 2026 comparison of costs, ease of use, e-commerce power & SEO.
+              Compare WordPress, Shopify and Squarespace on cost, ease of use, selling online and SEO, then choose the platform that fits your small business in 2026.
             </p>
           </div>
 

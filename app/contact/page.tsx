@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import ContactClient from './ContactClient';
 
 export const metadata: Metadata = {
-  title: 'Get a Free Consultation for Your Business',
+  title: 'Contact DezignLoop | Free Website Strategy Call',
   description:
     'Ready to grow? Get a free consultation on web design, branding, SEO or apps. Email support@dezignloop.com or call +1 (843) 284-3078 — fast response.',
   alternates: {
