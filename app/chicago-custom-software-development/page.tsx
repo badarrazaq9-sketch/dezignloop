@@ -27,14 +27,14 @@ import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
 
 export const metadata: Metadata = {
-  title: 'Custom Software Development in Chicago, IL',
+  title: 'Custom Software Development Chicago | CRM & Dashboards',
   description:
     'Custom software development for Chicago businesses — internal tools, CRMs, dashboards and portals built by DezignLoop, serving clients across the US and UK. Fixed quotes from $2,999, delivered in 6 to 16 weeks, 100% code ownership.',
   alternates: {
     canonical: 'https://www.dezignloop.com/chicago-custom-software-development',
   },
   openGraph: {
-    title: 'Custom Software Development in Chicago, IL – DezignLoop',
+    title: 'Custom Software Development Chicago | CRM & Dashboards – DezignLoop',
     description:
       'Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.',
     url: 'https://www.dezignloop.com/chicago-custom-software-development',
@@ -59,7 +59,7 @@ const chicagoSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/chicago-custom-software-development/#webpage",
       "url": "https://www.dezignloop.com/chicago-custom-software-development",
-      "name": "Custom Software Development in Chicago, IL – DezignLoop",
+      "name": "Custom Software Development Chicago | CRM & Dashboards – DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },
@@ -85,7 +85,7 @@ const chicagoSchema = {
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "Custom Software Development in Chicago, IL",
+            "name": "Custom Software Development Chicago | CRM & Dashboards",
             "item": "https://www.dezignloop.com/chicago-custom-software-development"
           }
         ]
@@ -281,7 +281,7 @@ export default function ChicagoCustomSoftwarePage() {
                   <span className="text-xs font-bold uppercase tracking-widest">Custom Development Service</span>
                 </div>
                 <h1 className="text-5xl md:text-7xl font-black tracking-tighter text-slate-900 dark:text-white mb-8 leading-[0.95]">
-                  Custom Software Development in Chicago, IL
+                  Custom Software Development Chicago | CRM & Dashboards
                 </h1>
                 <p className="text-xl text-slate-500 dark:text-slate-400 leading-relaxed mb-10 font-medium">
                   DezignLoop designs and builds custom software for Chicago companies — internal tools, CRMs, dashboards, portals and automations that fit your exact process. We work with clients across Chicago, the United States and the United Kingdom, with fixed quotes, weekly demos and 100% code ownership.

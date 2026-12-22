@@ -3,16 +3,16 @@ import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 
 export const metadata: Metadata = {
-  title: 'Custom Software Development & Web Design | DezignLoop',
+  title: 'Web Design for Small Businesses in the USA & UK | DezignLoop',
   description:
-    'DezignLoop builds custom software, web apps and websites for clients across the US and UK, including Chicago. Fixed quotes, weekly demos, 100% code ownership.',
+    'Websites that bring enquiries: web design, branding, SEO and apps for small businesses in the USA and UK. Fixed quote before we start. Book a free strategy call.',
   alternates: {
     canonical: 'https://www.dezignloop.com',
   },
   openGraph: {
-    title: 'Custom Software Development & Web Design | DezignLoop',
+    title: 'Web Design for Small Businesses in the USA & UK | DezignLoop',
     description:
-      'DezignLoop builds custom software, web apps and websites for clients across the US and UK, including Chicago. Fixed quotes, weekly demos, 100% code ownership.',
+      'Websites that bring enquiries: web design, branding, SEO and apps for small businesses in the USA and UK. Fixed quote before we start. Book a free strategy call.',
     url: 'https://www.dezignloop.com',
     siteName: 'DezignLoop',
     images: [
@@ -43,14 +43,14 @@ const homePageSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/#webpage",  // ← FIXED: was missing / before #
       "url": "https://www.dezignloop.com",
-      "name": "Custom Software Development & Web Design | DezignLoop",
+      "name": "Web Design for Small Businesses in the USA & UK | DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "DezignLoop builds custom software, web apps and websites for clients across the US and UK, including Chicago. Fixed quotes, weekly demos, 100% code ownership.",
+      "description": "Websites that bring enquiries: web design, branding, SEO and apps for small businesses in the USA and UK. Fixed quote before we start. Book a free strategy call.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
