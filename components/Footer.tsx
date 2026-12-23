@@ -211,6 +211,7 @@ export default function Footer() {
         <div className="pt-12 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-slate-400 dark:text-slate-500 font-bold text-xs uppercase tracking-widest">
             © 2019-2026 DezignLoop. All rights reserved.
+            <span className="block mt-2 normal-case tracking-normal font-medium">DezignLoop is operated by CORETECH SOLUTIONS LTD, company number 17242506. Payments may appear as CORETECH SOLUTIONS LTD on your statement.</span>
           </p>
 
           <div className="flex gap-8 text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
