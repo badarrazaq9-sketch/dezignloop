@@ -120,11 +120,23 @@ const ContactPage = () => {
                           </div>
 
                           <a
-                            href="tel:+442079460958"
+                            href="tel:+447828704078"
                             className="inline-block mt-2 text-lg font-bold text-slate-900 dark:text-white hover:text-primary transition-colors"
                           >
-                            +44 20 7946 0958
+                            +44 7828 704078
                           </a>
+                          <span className="block mt-1 text-sm font-bold text-slate-500 dark:text-slate-400">
+                            (call or{" "}
+                            <a
+                              href="https://wa.me/447828704078"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:text-primary transition-colors"
+                            >
+                              WhatsApp
+                            </a>
+                            )
+                          </span>
                         </div>
                       </div>
                     </div>

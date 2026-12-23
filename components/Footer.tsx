@@ -180,11 +180,21 @@ export default function Footer() {
 
               <li>
                 <a
-                  href="tel:+442079460958"
+                  href="tel:+447828704078"
                   className="hover:text-primary transition-colors"
                 >
-                  Phone: +44 20 7946 0958
+                  Phone: +44 7828 704078
+                </a>{" "}
+                (call or{" "}
+                <a
+                  href="https://wa.me/447828704078"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors"
+                >
+                  WhatsApp
                 </a>
+                )
               </li>
 
               <li>
