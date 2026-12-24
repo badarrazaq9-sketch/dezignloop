@@ -16,7 +16,8 @@ const EMAIL_ASK = ' By the way, what is your name, and what email should we use 
 const MEETING_ACK =
   'Thank you, your details are saved. Our team will contact you shortly to confirm the next step.';
 const QUOTE_EMAIL_ASK =
-  ' To send you a proper quote and follow up, what email should we use?';
+  ' To send you a proper quote and follow up, what email and phone number should we use?';
+const PHONE_ASK = ' And what phone number is best if our team needs to call you about this?';
 
 // Spam/abuse patterns only (never shown to the visitor): script tags,
 // link stuffing. Message flooding is checked against recent history.
@@ -41,6 +42,7 @@ export async function POST(req: NextRequest) {
     if (!body) return NextResponse.json({ error: 'Message required' }, { status: 400 });
 
     const capturedEmail = (body.match(/[^@\s]+@[^@\s]+\.[^@\s]+/) || [''])[0].replace(/[.,;]+$/, '');
+    const capturedPhone = ((body.match(/(?:phone|call|whatsapp|number)[^0-9+]{0,20}(\+?[0-9][0-9\s().-]{6,}[0-9])/) || body.match(/(\+\d[\d\s().-]{7,}\d)/) || [])[1] || '').trim().slice(0,40);
     const capturedName = (body.match(/my name is ([A-Za-z][A-Za-z' -]{0,60})/i) || [])[1]?.trim().replace(/[.,;]+$/, '') || '';
 
     const visitorToken =
@@ -149,6 +151,7 @@ export async function POST(req: NextRequest) {
         const { error: leadError } = await supabaseAdmin.from('contact_messages').insert({
           name: knownName || 'Website chat visitor',
           email: knownEmail,
+          phone: capturedPhone || null,
           service: 'Website chat',
           message: summary,
         });
@@ -207,12 +210,13 @@ export async function POST(req: NextRequest) {
       // Serious visitor, no email yet: ask clearly at the end so we can
       // send the quote and follow up. No upfront form.
       if (serious && !hasEmail && !/email/i.test(reply)) reply += QUOTE_EMAIL_ASK;
+      else if (serious && hasEmail && !capturedPhone && !/phone/i.test(reply)) reply += PHONE_ASK;
     }
     if (!isLeadForm) {
       // Answer bank: save question + reply with personal details stripped.
       const knownNames = [convo.name || '', capturedName, String(name || '')];
       const normalized = normalizeQuestion(body, knownNames);
-      const cleanAnswer = stripPersonal(reply.replace(MEETING_OFFER, '').replace(QUOTE_EMAIL_ASK, ''), knownNames);
+      const cleanAnswer = stripPersonal(reply.replace(MEETING_OFFER, '').replace(QUOTE_EMAIL_ASK, '').replace(PHONE_ASK, ''), knownNames);
       if (normalized && cleanAnswer) {
         await supabaseAdmin.from('chat_faq').upsert(
           { topic: answerBankTopic(normalized), keywords: [normalized], answer: cleanAnswer, updated_at: new Date().toISOString() },
