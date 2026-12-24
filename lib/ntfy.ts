@@ -42,6 +42,8 @@ const TYPE_LABELS: Record<string, string> = {
   Booking: 'Booking',
   Popup: 'Popup',
   Chat: 'Chat',
+  'Chat Lead': 'Chat Lead',
+  'Suspicious chat': 'Suspicious chat activity',
   Security: 'Security alert',
 };
 
@@ -77,7 +79,9 @@ export async function sendLeadNotification(
 
   try {
     const typeLabel = TYPE_LABELS[notification.type] ?? notification.type;
-    const title = `New lead — ${notification.brand}`;
+    const title = notification.type.startsWith('Suspicious')
+      ? `Suspicious activity — ${notification.brand}`
+      : `New lead — ${notification.brand}`;
     const body = `${typeLabel} — ${pkTime()}`;
 
     const controller = new AbortController();
