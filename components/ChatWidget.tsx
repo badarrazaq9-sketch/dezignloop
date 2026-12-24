@@ -96,14 +96,14 @@ export default function ChatWidget() {
           <div className="flex-1 space-y-2 overflow-y-auto px-4 py-3">
             {msgs.length === 0 && (
               <div className="flex flex-wrap gap-2 pb-1">
-                {['What services do you offer?', 'How much does a website cost?', 'How long does it take?', 'How does the process work?'].map((q) => (
-                  <button key={q} onClick={() => setText(q)} className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-teal-800 shadow-sm ring-1 ring-teal-200 transition hover:bg-teal-50">{q}</button>
+                {['I need a website', 'I need an app', 'I need a logo or branding', 'I need SEO or marketing', 'I need custom software', 'Get a free quote'].map((q) => (
+                  <button key={q} onClick={() => send(q)} className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-teal-800 shadow-sm ring-1 ring-teal-200 transition hover:bg-teal-50">{q}</button>
                 ))}
               </div>
             )}
             {msgs.length === 0 && (
               <p className="rounded-[22px] rounded-bl-md bg-white px-3 py-2 text-sm text-slate-700 shadow-sm ring-1 ring-teal-100">
-                Hi! Tell me about your project. What is your name, and what email should we use if we need to follow up?
+                Hi! We are a software house for websites, apps, logos, SEO and custom software. Tap what you need, or tell me about your project.
               </p>
             )}
             {msgs.map((m) => (
@@ -115,6 +115,9 @@ export default function ChatWidget() {
                     : 'mr-auto w-fit max-w-[85%] rounded-[22px] rounded-bl-md bg-white px-3 py-2 text-sm text-slate-700 shadow-sm ring-1 ring-teal-100'
                 }
               >
+                {m.sender === 'human' && (
+                  <span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide text-teal-700">Team</span>
+                )}
                 {m.body}
               </div>
             ))}
@@ -162,8 +165,8 @@ export default function ChatWidget() {
         className="group relative ml-auto flex shrink-0 items-end gap-1 transition hover:scale-[1.03] sm:ml-0"
       >
         {!open && (
-          <span className="dl-chat-bubble dl-thought-mini relative mb-24 max-w-[175px] px-4 py-3 text-left text-[13px] font-semibold leading-snug text-slate-800">
-            Hi! Need a website? Chat with me
+          <span className="dl-chat-bubble dl-thought-mini relative mb-24 max-w-[195px] px-4 py-3 text-left text-[13px] font-semibold leading-snug text-slate-800">
+            Hi! Need a website, app, logo, SEO or software? Chat with me
             <span aria-hidden className="dl-thought-tail dl-thought-mini-1" />
             <span aria-hidden className="dl-thought-tail dl-thought-mini-2" />
           </span>

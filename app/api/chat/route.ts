@@ -15,6 +15,17 @@ const ACK =
 const EMAIL_ASK = ' By the way, what is your name, and what email should we use if we need to follow up?';
 const MEETING_ACK =
   'Thank you, your details are saved. Our team will contact you shortly to confirm the next step.';
+const QUOTE_EMAIL_ASK =
+  ' To send you a proper quote and follow up, what email should we use?';
+
+// Spam/abuse patterns only (never shown to the visitor): script tags,
+// link stuffing. Message flooding is checked against recent history.
+function suspiciousType(body: string): string {
+  if (/<\s*script|javascript:|on\w+\s*=/i.test(body)) return 'chat-script';
+  const links = (body.match(/https?:\/\/|www\./gi) || []).length;
+  if (links >= 3) return 'chat-link-spam';
+  return '';
+}
 
 export async function POST(req: NextRequest) {
   const guard = guardPublicApi(req, 'chat', 20);
@@ -35,9 +46,12 @@ export async function POST(req: NextRequest) {
     const visitorToken =
       typeof token === 'string' && /^[A-Za-z0-9-]{16,64}$/.test(token) ? token : randomUUID();
 
+    const formEmail = String(email || '').trim().slice(0, 200);
+    const validFormEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formEmail) ? formEmail : '';
+
     let { data: convo } = await supabaseAdmin
       .from('chat_conversations')
-      .select('id,name,email')
+      .select('id,name,email,mode,interested,lead_created_at')
       .eq('visitor_token', visitorToken)
       .maybeSingle();
 
@@ -47,11 +61,12 @@ export async function POST(req: NextRequest) {
         .from('chat_conversations')
         .insert({
           visitor_token: visitorToken,
+          brand: 'DezignLoop',
           name: String(name || '').trim().slice(0, 120) || capturedName || null,
-          email: String(email || '').trim().slice(0, 200) || capturedEmail || null,
+          email: validFormEmail || capturedEmail || null,
           page_url: String(page || '').slice(0, 500) || null,
         })
-        .select('id,name,email')
+        .select('id,name,email,mode,interested,lead_created_at')
         .single();
       if (error) throw error;
       convo = data;
@@ -63,20 +78,103 @@ export async function POST(req: NextRequest) {
       .insert({ conversation_id: convo.id, sender: 'visitor', body });
     if (msgError) throw msgError;
 
+    const isLeadForm = body.startsWith('Meeting request:') || body.startsWith('Lead form:');
+    const serious = isSeriousIntent(body);
+    const knownEmail = convo.email || capturedEmail || validFormEmail;
+    const knownName = convo.name || capturedName || String(name || '').trim().slice(0, 120);
+    const interested = Boolean(convo.interested || serious || isLeadForm);
+
     await supabaseAdmin
       .from('chat_conversations')
       .update({
         last_message_at: new Date().toISOString(),
-        ...(!convo.email && capturedEmail ? { email: capturedEmail } : {}),
-        ...(!convo.name && capturedName ? { name: capturedName } : {}),
+        ...(!convo.email && knownEmail ? { email: knownEmail } : {}),
+        ...(!convo.name && knownName ? { name: knownName } : {}),
+        ...(interested && !convo.interested ? { interested: true } : {}),
       })
       .eq('id', convo.id);
+
+    // Suspicious pattern: log + high-priority ping, no personal data,
+    // no warning to the visitor. Throttled to one event per type/10min.
+    let suspect = suspiciousType(body);
+    if (!suspect) {
+      const since = new Date(Date.now() - 2 * 60 * 1000).toISOString();
+      const { count } = await supabaseAdmin
+        .from('chat_messages')
+        .select('id', { count: 'exact', head: true })
+        .eq('conversation_id', convo.id)
+        .eq('sender', 'visitor')
+        .gte('created_at', since);
+      if ((count || 0) >= 8) suspect = 'chat-flood';
+    }
+    if (suspect) {
+      const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+      const { data: recent } = await supabaseAdmin
+        .from('suspicious_events')
+        .select('id')
+        .eq('brand', 'DezignLoop')
+        .eq('type', suspect)
+        .gte('created_at', since)
+        .limit(1);
+      if (!recent?.length) {
+        await supabaseAdmin.from('suspicious_events').insert({
+          brand: 'DezignLoop',
+          type: suspect,
+          path: '/api/chat',
+          detail: 'Chat spam/abuse pattern detected',
+        });
+        await sendLeadNotification({ brand: 'DezignLoop', type: 'Suspicious chat' });
+      }
+    }
+
+    // Interested + email known + no lead yet: create exactly one lead.
+    // Claim lead_created_at first (only while null) so parallel posts
+    // cannot duplicate it; release the claim if the insert fails.
+    if (interested && knownEmail && !convo.lead_created_at) {
+      const { data: claimed } = await supabaseAdmin
+        .from('chat_conversations')
+        .update({ lead_created_at: new Date().toISOString() })
+        .eq('id', convo.id)
+        .is('lead_created_at', null)
+        .select('id');
+      if (claimed?.length) {
+        const { data: recentMsgs } = await supabaseAdmin
+          .from('chat_messages')
+          .select('body')
+          .eq('conversation_id', convo.id)
+          .eq('sender', 'visitor')
+          .order('created_at', { ascending: false })
+          .limit(5);
+        const summary = (recentMsgs || []).map((m) => m.body).reverse().join('\n').slice(0, 2000) || body;
+        const { error: leadError } = await supabaseAdmin.from('contact_messages').insert({
+          name: knownName || 'Website chat visitor',
+          email: knownEmail,
+          service: 'Website chat',
+          message: summary,
+        });
+        if (leadError) {
+          await supabaseAdmin
+            .from('chat_conversations')
+            .update({ lead_created_at: null })
+            .eq('id', convo.id);
+          console.error('chat lead insert failed', leadError);
+        } else {
+          await sendLeadNotification({ brand: 'DezignLoop', type: 'Chat Lead' });
+        }
+      }
+    }
+
+    // Human takeover: save the visitor message only. The team reply
+    // (sender 'human', written from the dashboard) reaches the widget
+    // through its normal poll. No AI reply, no answer-bank save.
+    if (convo.mode === 'human') {
+      await sendLeadNotification({ brand: 'DezignLoop', type: 'Chat' });
+      return NextResponse.json({ token: visitorToken, showLeadForm: false, mode: 'human' });
+    }
 
     // Reply: meeting ack, else Gemini (trained on answer bank), else
     // instant saved answer, else acknowledgement. Never breaks chat.
     let reply = MEETING_ACK;
-    const isLeadForm = body.startsWith('Meeting request:') || body.startsWith('Lead form:');
-    const serious = isSeriousIntent(body);
     if (!isLeadForm) {
       const { data: history } = await supabaseAdmin
         .from('chat_messages')
@@ -84,7 +182,7 @@ export async function POST(req: NextRequest) {
         .eq('conversation_id', convo.id)
         .order('created_at', { ascending: false })
         .limit(9);
-      const hasEmail = Boolean(convo.email || capturedEmail || String(email || '').trim());
+      const hasEmail = Boolean(knownEmail);
       const knownNames = [convo.name || '', capturedName, String(name || '')];
       const normalized = normalizeQuestion(body, knownNames);
       const topic = normalized ? answerBankTopic(normalized) : '';
@@ -106,12 +204,15 @@ export async function POST(req: NextRequest) {
         : faq
           ? faq.answer + (!hasEmail && firstMessage ? EMAIL_ASK : '') + MEETING_OFFER
           : ACK + (!hasEmail && firstMessage ? EMAIL_ASK : '');
+      // Serious visitor, no email yet: ask clearly at the end so we can
+      // send the quote and follow up. No upfront form.
+      if (serious && !hasEmail && !/email/i.test(reply)) reply += QUOTE_EMAIL_ASK;
     }
     if (!isLeadForm) {
       // Answer bank: save question + reply with personal details stripped.
       const knownNames = [convo.name || '', capturedName, String(name || '')];
       const normalized = normalizeQuestion(body, knownNames);
-      const cleanAnswer = stripPersonal(reply.replace(MEETING_OFFER, ''), knownNames);
+      const cleanAnswer = stripPersonal(reply.replace(MEETING_OFFER, '').replace(QUOTE_EMAIL_ASK, ''), knownNames);
       if (normalized && cleanAnswer) {
         await supabaseAdmin.from('chat_faq').upsert(
           { topic: answerBankTopic(normalized), keywords: [normalized], answer: cleanAnswer, updated_at: new Date().toISOString() },
