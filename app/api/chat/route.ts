@@ -80,6 +80,12 @@ export async function POST(req: NextRequest) {
       .insert({ conversation_id: convo.id, sender: 'visitor', body });
     if (msgError) throw msgError;
 
+    // AI chat started (Muzammil 25 Dec): new conversation pings the
+    // Notify app immediately, brand + time only, no message text.
+    if (isNew) {
+      await sendLeadNotification({ brand: 'DezignLoop', type: 'Chat started' });
+    }
+
     const isLeadForm = body.startsWith('Meeting request:') || body.startsWith('Lead form:');
     const serious = isSeriousIntent(body);
     const knownEmail = convo.email || capturedEmail || validFormEmail;
