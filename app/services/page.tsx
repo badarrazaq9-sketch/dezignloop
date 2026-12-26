@@ -5,7 +5,7 @@ import ServicesClient from './ServicesClient';
 export const metadata: Metadata = {
   title: 'Web Design, Software, Apps & SEO Services | DezignLoop',
   description:
-    'Custom software development, web design, branding, e-commerce, apps, SEO and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results. Start today.',
+    'Custom software development, web design, branding, e-commerce, apps, SEO, AI chatbots, AEO/GEO and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results. Start today.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services',
   },
@@ -41,7 +41,7 @@ const servicesSchema = {
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Custom software development, web design, branding, e-commerce, apps, SEO and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results.",
+      "description": "Custom software development, web design, branding, e-commerce, apps, SEO, AI chatbots, AEO/GEO and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -178,6 +178,28 @@ const servicesSchema = {
             "provider": {
               "@id": "https://www.dezignloop.com/#organization"
             }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Service",
+            "name": "AI Chatbot Development",
+            "description": "AI chat assistants that answer customer questions and capture leads for small businesses.",
+            "url": "https://www.dezignloop.com/services/ai-chatbot-development",
+            "provider": { "@id": "https://www.dezignloop.com/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Service",
+            "name": "AEO / GEO AI Search Visibility",
+            "description": "Answer Engine Optimization and Generative Engine Optimization to help AI search tools understand and cite your business.",
+            "url": "https://www.dezignloop.com/services/answer-engine-optimization-aeo-geo",
+            "provider": { "@id": "https://www.dezignloop.com/#organization" }
           }
         }
       ]

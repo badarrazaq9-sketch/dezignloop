@@ -19,6 +19,8 @@ import {
   Smile,
   Box,
   BookOpen,
+  Bot,
+  Sparkles,
 } from 'lucide-react';
 import BookingSection from '@/components/BookingForm';
 import TestimonialsSection from '@/components/TestimonialsSection';
@@ -179,7 +181,27 @@ const services: Service[] = [
     icon: BookOpen,
     slug: 'ebook-services',
   },
+  {
+    title: 'AI Chatbot Development',
+    tagline: 'Answer customers and capture leads',
+    description:
+      'A trained AI chat assistant for your website that answers common questions and collects serious enquiries for your team.',
+    whoFor: ['Small Businesses', 'Service Providers', 'E-commerce Stores'],
+    icon: Bot,
+    slug: 'ai-chatbot-development',
+  },
+
+  {
+    title: 'AEO / GEO AI Search Visibility',
+    tagline: 'Get found in AI search answers',
+    description:
+      'Answer Engine Optimization and Generative Engine Optimization that help AI search tools understand and cite your business.',
+    whoFor: ['Local Businesses', 'Service Providers', 'Brands'],
+    icon: Sparkles,
+    slug: 'answer-engine-optimization-aeo-geo',
+  },
 ];
+
 
 
 export default function ServicesSection() {
