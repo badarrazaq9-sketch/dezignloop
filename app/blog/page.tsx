@@ -599,6 +599,336 @@ export default function BlogIndex() {
               </div>
             </div>
             <div
+              key="website-design-for-therapists"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Therapists: Turn January Searches into Booked Sessions
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for therapists that builds trust, explains fees and insurance clearly, and makes booking a first session feel calm and simple.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Fees, insurance and calm first-session booking
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-therapists"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-tutoring-companies"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Tutoring Companies: Win January Parents with Clear Trial Booking
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for tutoring companies that helps parents compare subjects, tutors and prices, then book a trial lesson with confidence.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Subjects, tutor profiles and trial lesson booking
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-tutoring-companies"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-towing-companies"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Towing Companies That Turns Winter Breakdowns Into Calls
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for towing companies built for 24/7 click-to-call, fast mobile pages and clear service areas that win emergency jobs.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    24/7 click-to-call and clear service areas
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-towing-companies"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="how-much-does-seo-cost-small-business-2027"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  How Much Does SEO Cost for Small Business in 2027?
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  How much does SEO cost for small business in 2027? Most pay $1,000 to $2,500 a month. See retainers, hourly rates and red flags.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Retainers, hourly rates and red flags for 2027
+                  </div>
+                </div>
+                <Link
+                  href="/blog/how-much-does-seo-cost-small-business-2027"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-car-dealerships"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Car Dealerships: Turn January Shoppers Into Test Drives
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for car dealerships that helps January buyers search stock, check finance honestly and book a test drive with confidence.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Stock search, honest finance and test drives
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-car-dealerships"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-hotels"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Hotels: Win January Bookings Without Paying Commission Twice
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for hotels that turns January travel planning into direct bookings, with clear rooms, offers and a booking engine guests trust.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Direct bookings without OTA commission
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-hotels"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-pool-companies"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Pool Companies: Book Spring Builds Before Slots Fill
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for pool companies that turns winter planning into booked consultations, with real project pages, clear service areas and honest 2026 costs.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Winter planning, project pages and spring slots
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-pool-companies"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-churches"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Churches: Help New Year Visitors Feel at Home
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for churches that answers beliefs, location and service times in seconds, with clear giving and honest costs from 17 dollars a month.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Service times, beliefs and online giving
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-churches"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-nonprofits"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Nonprofits: Turn January Goodwill into Gifts
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for nonprofits that helps donors trust you, volunteers sign up and grantmakers check your work, with honest 2026 costs and giving data.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    Donor trust, giving pages and volunteers
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-nonprofits"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-optometrists"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Optometrists: Costs, January Benefits and More Booked Eye Exams
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for optometrists explained with real 2026 costs, January vision benefit resets, online eye exam booking and insurance pages that turn searches into patients.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    January benefits and eye exam booking
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-optometrists"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-locksmiths"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Locksmiths: Win 24/7 Winter Emergency Calls Without Wasting Money
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for locksmiths that wins winter lockout calls with click to call, honest prices, licence proof and real 2026 website costs from template to agency.
+                </p>
+                <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mb-8">
+                  <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
+                    What you&apos;ll learn
+                  </div>
+                  <div className="text-2xl font-black text-primary">
+                    24/7 click-to-call and honest prices
+                  </div>
+                </div>
+                <Link
+                  href="/blog/website-design-for-locksmiths"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
               key="website-design-for-gyms"
               className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
             >
