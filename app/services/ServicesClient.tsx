@@ -21,6 +21,9 @@ import {
   BookOpen,
   Bot,
   Sparkles,
+  TrendingUp,
+  MousePointerClick,
+  RefreshCw,
 } from 'lucide-react';
 import BookingSection from '@/components/BookingForm';
 import TestimonialsSection from '@/components/TestimonialsSection';
@@ -200,7 +203,35 @@ const services: Service[] = [
     icon: Sparkles,
     slug: 'answer-engine-optimization-aeo-geo',
   },
+  {
+    title: 'Shopify CRO',
+    tagline: 'Turn more store visitors into buyers',
+    description:
+      'Conversion rate optimization for Shopify stores: product page, cart and mobile buying fixes in priority order.',
+    whoFor: ['Shopify Stores', 'E-commerce Brands', 'Retailers'],
+    icon: TrendingUp,
+    slug: 'shopify-conversion-rate-optimization',
+  },
+  {
+    title: 'Landing Page Design',
+    tagline: 'Pages built to convert campaign clicks',
+    description:
+      'Dedicated landing pages for ads, offers and campaigns, with one clear offer and one clear call to action.',
+    whoFor: ['Advertisers', 'Service Providers', 'Small Businesses'],
+    icon: MousePointerClick,
+    slug: 'landing-page-design',
+  },
+  {
+    title: 'Website Redesign',
+    tagline: 'A modern site that wins enquiries',
+    description:
+      'Website redesigns that look current, load fast on mobile and protect the SEO and content you already have.',
+    whoFor: ['Small Businesses', 'Local Businesses', 'Brands'],
+    icon: RefreshCw,
+    slug: 'website-redesign',
+  },
 ];
+
 
 
 
