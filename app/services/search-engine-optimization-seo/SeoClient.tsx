@@ -694,7 +694,7 @@ export default function SEOPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('search-engine-optimization-seo').blogs} />
+      <RelatedLinks blogs={relatedForService('search-engine-optimization-seo').blogs} questionnaire={relatedForService('search-engine-optimization-seo').questionnaire} />
             <Footer />
     </>
   );

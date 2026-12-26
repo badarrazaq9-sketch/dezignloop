@@ -614,7 +614,7 @@ export default function BrandingPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('branding').blogs} />
+      <RelatedLinks blogs={relatedForService('branding').blogs} questionnaire={relatedForService('branding').questionnaire} />
             <Footer />
     </>
   );

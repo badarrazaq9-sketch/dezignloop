@@ -688,7 +688,7 @@ export default function VideoEditingPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('video-editing').blogs} />
+      <RelatedLinks blogs={relatedForService('video-editing').blogs} questionnaire={relatedForService('video-editing').questionnaire} />
             <Footer />
     </>
   );

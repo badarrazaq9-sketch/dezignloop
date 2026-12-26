@@ -698,7 +698,7 @@ export default function LeadGenerationPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('lead-generation').blogs} />
+      <RelatedLinks blogs={relatedForService('lead-generation').blogs} questionnaire={relatedForService('lead-generation').questionnaire} />
             <Footer />
     </>
   );

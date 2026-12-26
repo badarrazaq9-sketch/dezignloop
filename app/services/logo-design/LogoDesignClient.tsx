@@ -774,7 +774,7 @@ export default function LogoDesignPage() {
                     </div>
                 </section>
             </div>
-            <RelatedLinks blogs={relatedForService('logo-design').blogs} />
+            <RelatedLinks blogs={relatedForService('logo-design').blogs} questionnaire={relatedForService('logo-design').questionnaire} />
             <Footer />
         </>
     );

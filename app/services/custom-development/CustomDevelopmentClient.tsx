@@ -704,7 +704,7 @@ export default function CustomDevelopmentPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('custom-development').blogs} />
+      <RelatedLinks blogs={relatedForService('custom-development').blogs} questionnaire={relatedForService('custom-development').questionnaire} />
             <Footer />
     </>
   );

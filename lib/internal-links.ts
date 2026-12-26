@@ -206,6 +206,32 @@ const svc = (slug: string): InternalLink => ({ href: `/services/${slug}`, label:
 const post = (slug: string): InternalLink => ({ href: `/blog/${slug}`, label: BLOG_TITLES[slug] });
 export const PRICING_LINK: InternalLink = { href: '/pricing', label: 'See pricing' };
 export const CONTACT_LINK: InternalLink = { href: '/contact', label: 'Contact DezignLoop' };
+// Questionnaire preselect slugs (see components/QuestionnaireForm.tsx).
+const QUESTIONNAIRE_SLUGS: Record<string, string> = {
+  'web-design': 'web-design',
+  'website-redesign': 'website-redesign',
+  'landing-page-design': 'landing-page-design',
+  'ecommerce-web-development': 'ecommerce-store',
+  'shopify-conversion-rate-optimization': 'shopify-cro',
+  'search-engine-optimization-seo': 'seo',
+  'answer-engine-optimization-aeo-geo': 'aeo-geo',
+  'ai-chatbot-development': 'ai-chatbot',
+  'lead-generation': 'something-else',
+  'branding': 'branding',
+  'logo-design': 'logo-design',
+  'mascot-logo': 'logo-design',
+  'ThreeDlogo': 'logo-design',
+  'social-media-marketing-smm': 'social-media-marketing',
+  'video-editing': 'something-else',
+  'mobile-app-development': 'app-development',
+  'custom-development': 'custom-software',
+  'ebook-services': 'something-else',
+};
+export const questionnaireForService = (slug: string): InternalLink => ({
+  href: `/questionnaire?service=${QUESTIONNAIRE_SLUGS[slug] ?? 'something-else'}`,
+  label: `Start the ${SERVICE_TITLES[slug] ?? 'project'} questionnaire`,
+});
+export const QUESTIONNAIRE_LINK: InternalLink = { href: '/questionnaire', label: 'Start the project questionnaire' };
 
 function clusterOf(slug: string): string {
   for (const [name, pool] of Object.entries(POOLS)) if (pool.includes(slug)) return name;
@@ -247,7 +273,7 @@ const CLUSTER_SERVICES: Record<string, string[]> = {
 const INDUSTRY_SECOND = ['search-engine-optimization-seo', 'lead-generation', 'landing-page-design', 'ai-chatbot-development'];
 const DESIGN_SECOND = ['branding', 'website-redesign', 'video-editing', 'social-media-marketing-smm', 'logo-design', 'ThreeDlogo'];
 
-export function relatedForBlog(slug: string): { services: InternalLink[]; blogs: InternalLink[] } {
+export function relatedForBlog(slug: string): { services: InternalLink[]; blogs: InternalLink[]; questionnaire: InternalLink } {
   const cluster = clusterOf(slug);
   const serviceSlugs = BLOG_SERVICE_OVERRIDES[slug] ?? [...CLUSTER_SERVICES[cluster]];
   if (cluster === 'industry') serviceSlugs.push(rotate(INDUSTRY_SECOND, slug));
@@ -259,7 +285,7 @@ export function relatedForBlog(slug: string): { services: InternalLink[]; blogs:
       slug,
     ));
   }
-  return { services: [...new Set(serviceSlugs)].map(svc), blogs: blogSlugs.map(post) };
+  return { services: [...new Set(serviceSlugs)].map(svc), blogs: blogSlugs.map(post), questionnaire: questionnaireForService(serviceSlugs[0]) };
 }
 
 const SERVICE_BLOGS: Record<string, string[]> = {
@@ -303,18 +329,21 @@ const SERVICE_RELATED: Record<string, string[]> = {
   'ebook-services': ['branding', 'social-media-marketing-smm', 'web-design'],
 };
 
-export function relatedForService(slug: string): { services: InternalLink[]; blogs: InternalLink[] } {
+export function relatedForService(slug: string): { services: InternalLink[]; blogs: InternalLink[]; questionnaire: InternalLink } {
   return {
     services: (SERVICE_RELATED[slug] ?? []).map(svc),
     blogs: (SERVICE_BLOGS[slug] ?? []).map(post),
+    questionnaire: questionnaireForService(slug),
   };
 }
 
 export const PRICING_RELATED = {
+  questionnaire: QUESTIONNAIRE_LINK,
   services: ['web-design', 'website-redesign', 'landing-page-design', 'ecommerce-web-development', 'search-engine-optimization-seo', 'ai-chatbot-development'].map(svc),
   blogs: ['how-much-does-a-website-cost-small-business-2026', 'how-much-does-a-website-cost-2027', 'website-redesign-cost-small-business-2026', 'how-much-does-an-ecommerce-website-cost-2026'].map(post),
 };
 export const CONTACT_RELATED = {
+  questionnaire: QUESTIONNAIRE_LINK,
   services: ['web-design', 'branding', 'search-engine-optimization-seo', 'ecommerce-web-development', 'lead-generation', 'mobile-app-development'].map(svc),
   blogs: ['how-to-choose-a-web-design-agency', 'how-much-does-a-website-cost-small-business-2026', 'how-long-does-it-take-to-build-a-website'].map(post),
 };

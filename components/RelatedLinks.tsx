@@ -9,6 +9,7 @@ import {
 type Props = {
   services?: InternalLink[];
   blogs?: InternalLink[];
+  questionnaire?: InternalLink;
   /** inline = inside an article column; section = full-width page block */
   variant?: 'inline' | 'section';
   showPricing?: boolean;
@@ -41,6 +42,7 @@ function LinkList({ heading, links }: { heading: string; links: InternalLink[] }
 export default function RelatedLinks({
   services = [],
   blogs = [],
+  questionnaire,
   variant = 'section',
   showPricing = true,
   showContact = true,
@@ -51,7 +53,7 @@ export default function RelatedLinks({
         <LinkList heading="Related services" links={services} />
         <LinkList heading="Keep reading" links={blogs} />
       </div>
-      {(showPricing || showContact) && (
+      {(showPricing || showContact || questionnaire) && (
         <p className="mt-6 text-slate-500 dark:text-slate-400 font-medium">
           {showPricing && (
             <Link href={PRICING_LINK.href} className="text-primary font-bold hover:underline">
@@ -62,6 +64,12 @@ export default function RelatedLinks({
           {showContact && (
             <Link href={CONTACT_LINK.href} className="text-primary font-bold hover:underline">
               {CONTACT_LINK.label}
+            </Link>
+          )}
+          {questionnaire && (showPricing || showContact) && ' or '}
+          {questionnaire && (
+            <Link href={questionnaire.href} className="text-primary font-bold hover:underline">
+              {questionnaire.label}
             </Link>
           )}
           .
