@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from "react";
+import Link from "next/link";
 import BookingSection from '@/components/BookingForm';
 import BlurIn from '@/components/BlurIn';
 import { CheckCircle2, Layout, ShoppingCart, Palette, Megaphone, Search, BarChart3, Smartphone, Code, Video, ShoppingBag, Wrench, Box, BookOpen } from "lucide-react";
@@ -2599,6 +2600,21 @@ export default function PricingCategoriesPage() {
           </h1>
           <p className="text-slate-500 dark:text-slate-400 text-lg">
             Choose a package that fits your stage of growth. No hidden fees.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link href="/contact" className="bg-primary text-white font-bold px-8 py-4 rounded-full">
+              Get a quote
+            </Link>
+            <a href="https://wa.me/447828704078" className="border border-slate-300 dark:border-slate-700 font-bold px-8 py-4 rounded-full text-slate-900 dark:text-white">
+              WhatsApp +44 7828 704078
+            </a>
+          </div>
+          <p className="text-slate-500 dark:text-slate-400 mt-6">
+            Not sure which package fits, or need a quote-based service like{" "}
+            <Link href="/services/shopify-conversion-rate-optimization" className="text-primary font-bold hover:underline">Shopify CRO</Link>,{" "}
+            <Link href="/services/landing-page-design" className="text-primary font-bold hover:underline">landing page design</Link> or{" "}
+            <Link href="/services/website-redesign" className="text-primary font-bold hover:underline">website redesign</Link>?
+            Tell us about your project and we will reply with a clear quote and no obligation.
           </p>
         </div>
 

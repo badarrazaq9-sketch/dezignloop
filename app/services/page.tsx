@@ -5,7 +5,7 @@ import ServicesClient from './ServicesClient';
 export const metadata: Metadata = {
   title: 'Web Design, Software, Apps & SEO Services | DezignLoop',
   description:
-    'Custom software development, web design, branding, e-commerce, apps, SEO, AI chatbots, AEO/GEO and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results. Start today.',
+    'Custom software development, web design, branding, e-commerce, apps, SEO, AI chatbots, AEO/GEO, Shopify CRO, landing pages, website redesign and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results. Start today.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services',
   },
@@ -41,7 +41,7 @@ const servicesSchema = {
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Custom software development, web design, branding, e-commerce, apps, SEO, AI chatbots, AEO/GEO and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results.",
+      "description": "Custom software development, web design, branding, e-commerce, apps, SEO, AI chatbots, AEO/GEO, Shopify CRO, landing pages, website redesign and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -199,6 +199,39 @@ const servicesSchema = {
             "name": "AEO / GEO AI Search Visibility",
             "description": "Answer Engine Optimization and Generative Engine Optimization to help AI search tools understand and cite your business.",
             "url": "https://www.dezignloop.com/services/answer-engine-optimization-aeo-geo",
+            "provider": { "@id": "https://www.dezignloop.com/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Service",
+            "name": "Shopify Conversion Rate Optimization",
+            "description": "CRO audits and fixes for Shopify product pages, cart and mobile buying journeys.",
+            "url": "https://www.dezignloop.com/services/shopify-conversion-rate-optimization",
+            "provider": { "@id": "https://www.dezignloop.com/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Service",
+            "name": "Landing Page Design",
+            "description": "Landing pages for ads, offers and campaigns, built around one offer and one call to action.",
+            "url": "https://www.dezignloop.com/services/landing-page-design",
+            "provider": { "@id": "https://www.dezignloop.com/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Service",
+            "name": "Website Redesign",
+            "description": "Modern, mobile-first website redesigns that protect existing SEO and content.",
+            "url": "https://www.dezignloop.com/services/website-redesign",
             "provider": { "@id": "https://www.dezignloop.com/#organization" }
           }
         }
