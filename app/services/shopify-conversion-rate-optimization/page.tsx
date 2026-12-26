@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingSection from '@/components/BookingForm';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
   title: 'Shopify Conversion Rate Optimization (CRO) Services | DezignLoop',
@@ -169,6 +171,7 @@ export default function Page() {
           <BookingSection />
         </section>
       </main>
+      <RelatedLinks {...relatedForService('shopify-conversion-rate-optimization')} />
       <Footer />
     </>
   );

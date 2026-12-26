@@ -29,6 +29,8 @@ import SectionHeader from '@/components/SectionHeader';
 import PortfolioCard from '@/components/PortfolioCard';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
   const el = document.getElementById(id);
@@ -400,9 +402,9 @@ const service = {
   ],
 
   relatedServices: [
-    { slug: 'search-engine-optimization-seo', title: 'SEO Services', tagline: 'Drive Traffic to Your Store' },
-    { slug: 'social-media-marketing-smm', title: 'Social Media Marketing', tagline: 'Build Your Online Community' },
-    { slug: 'branding', title: 'Branding', tagline: 'Create a Memorable Shop Identity' },
+    { slug: 'shopify-conversion-rate-optimization', title: 'Shopify CRO', tagline: 'Turn more store visitors into buyers' },
+    { slug: 'search-engine-optimization-seo', title: 'SEO', tagline: 'Rank higher on Google' },
+    { slug: 'ai-chatbot-development', title: 'AI Chatbot Development', tagline: 'Answer customers and capture leads' },
   ],
 };
 
@@ -827,7 +829,8 @@ export default function EcommerceDevelopmentPage() {
         </section>
 
       </div>
-      <Footer />
+      <RelatedLinks blogs={relatedForService('ecommerce-web-development').blogs} />
+            <Footer />
     </>
   );
 }

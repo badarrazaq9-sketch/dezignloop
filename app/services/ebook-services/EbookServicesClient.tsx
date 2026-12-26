@@ -22,6 +22,8 @@ import BlurIn from '@/components/BlurIn';
 import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
     const el = document.getElementById(id);
@@ -210,22 +212,10 @@ const service = {
     ],
 
     relatedServices: [
-        {
-            slug: 'branding',
-            title: 'Full Branding',
-            tagline: 'An Author Brand to Match Your Book',
-        },
-        {
-            slug: 'web-design',
-            title: 'Web Design',
-            tagline: 'An Author Website That Sells Books',
-        },
-        {
-            slug: 'social-media-marketing-smm',
-            title: 'Social Media',
-            tagline: 'Promote Your Book to New Readers',
-        },
-    ],
+    { slug: 'branding', title: 'Branding', tagline: 'Complete brand identity systems' },
+    { slug: 'social-media-marketing-smm', title: 'Social Media Marketing', tagline: 'Grow your audience & sales' },
+    { slug: 'web-design', title: 'Web Design', tagline: 'Professional websites that convert' },
+  ],
 };
 
 export default function EbookServicesPage() {
@@ -685,6 +675,7 @@ export default function EbookServicesPage() {
                     </div>
                 </section>
             </div>
+            <RelatedLinks blogs={relatedForService('ebook-services').blogs} />
             <Footer />
         </>
     );

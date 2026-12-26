@@ -26,6 +26,8 @@ import BlurIn from '@/components/BlurIn';
 import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
   const el = document.getElementById(id);
@@ -209,9 +211,9 @@ const service = {
   ],
 
   relatedServices: [
-    { slug: 'social-media-marketing-smm', title: 'Social Media Marketing', tagline: 'Content Strategy & Posting' },
-    { slug: 'branding', title: 'Branding', tagline: 'Consistent Style for Videos' },
-    { slug: 'lead-generation', title: 'Lead Generation', tagline: 'Ads That Convert Video Views' },
+    { slug: 'social-media-marketing-smm', title: 'Social Media Marketing', tagline: 'Grow your audience & sales' },
+    { slug: 'branding', title: 'Branding', tagline: 'Complete brand identity systems' },
+    { slug: 'ThreeDlogo', title: '3D Logo Design', tagline: 'Premium logos with depth & style' },
   ],
 };
 
@@ -686,7 +688,8 @@ export default function VideoEditingPage() {
         </section>
 
       </div>
-      <Footer />
+      <RelatedLinks blogs={relatedForService('video-editing').blogs} />
+            <Footer />
     </>
   );
 }

@@ -28,6 +28,8 @@ import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
 import PortfolioSection from '@/components/PortfolioSection';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
     const el = document.getElementById(id);
@@ -490,6 +492,7 @@ export default function MascotLogoPage() {
                     <BookingSection />
                 </section>
             </div>
+            <RelatedLinks {...relatedForService('mascot-logo')} />
             <Footer />
         </>
     );

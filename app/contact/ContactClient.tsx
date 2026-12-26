@@ -11,6 +11,8 @@ import Footer from '@/components/Footer';
 import BookingSection from '@/components/BookingForm';
 import LeadPopup from '@/components/LeadPopup';
 import TestimonialsSection from '@/components/TestimonialsSection';
+import RelatedLinks from '@/components/RelatedLinks';
+import { CONTACT_RELATED } from '@/lib/internal-links';
 
 const ContactPage = () => {
   return (
@@ -172,6 +174,7 @@ const ContactPage = () => {
 
       <LeadPopup />
       <TestimonialsSection />
+      <RelatedLinks {...CONTACT_RELATED} showContact={false} />
       <Footer />
     </>
   );

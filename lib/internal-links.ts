@@ -1,0 +1,321 @@
+// Internal-linking map: every blog/service links to related services,
+// related guides, pricing and contact. Anchors are the real page titles.
+export type InternalLink = { href: string; label: string };
+export const SERVICE_TITLES: Record<string, string> = {
+  "web-design": "Web Design",
+  "website-redesign": "Website Redesign",
+  "landing-page-design": "Landing Page Design",
+  "ecommerce-web-development": "E-commerce Web Development",
+  "shopify-conversion-rate-optimization": "Shopify Conversion Rate Optimization",
+  "search-engine-optimization-seo": "Search Engine Optimization (SEO)",
+  "answer-engine-optimization-aeo-geo": "Answer Engine Optimization (AEO/GEO)",
+  "ai-chatbot-development": "AI Chatbot Development",
+  "lead-generation": "Lead Generation",
+  "branding": "Branding",
+  "logo-design": "Logo Design",
+  "mascot-logo": "Mascot Logo Design",
+  "ThreeDlogo": "3D Logo Design",
+  "social-media-marketing-smm": "Social Media Marketing",
+  "video-editing": "Video Editing",
+  "mobile-app-development": "Mobile App Development",
+  "custom-development": "Custom Development",
+  "ebook-services": "eBook Services"
+};
+export const BLOG_TITLES: Record<string, string> = {
+  "ai-website-builder-vs-hiring-a-web-designer": "AI Website Builder vs Hiring a Web Designer: What Is Right for You?",
+  "avatar-fire-and-ash-immersive-website-experience": "Avatar: Fire and Ash and the Art of Building a Website People Step Inside",
+  "avengers-doomsday-website-teamwork-lessons": "Avengers: Doomsday-Level Teamwork: What It Takes to Build a Website That Works as One",
+  "harry-potter-lessons-for-your-business-website": "What Harry Potter Can Teach You About a Business Website That Wins Customers",
+  "how-long-does-it-take-to-build-a-website": "How Long Does It Take to Build a Website? Real Timelines",
+  "how-much-does-a-landing-page-cost-2026": "How Much Does a Landing Page Cost in 2026?",
+  "how-much-does-a-logo-cost-small-business": "How Much Does a Logo Cost for a Small Business? (2026)",
+  "how-much-does-a-shopify-website-cost-2026": "How Much Does a Shopify Website Cost in 2026? A Real First-Year Budget",
+  "how-much-does-a-website-cost-2027": "How Much Does a Website Cost in 2027?",
+  "how-much-does-a-website-cost-small-business-2026": "How Much Does a Website Cost for Small Business? (2026)",
+  "how-much-does-a-wordpress-website-cost-2026": "How Much Does a WordPress Website Cost in 2026?",
+  "how-much-does-an-ecommerce-website-cost-2026": "How Much Does an E-Commerce Website Cost in 2026?",
+  "how-much-does-seo-cost-small-business-2027": "How Much Does SEO Cost for Small Business in 2027?",
+  "how-much-does-website-hosting-cost-small-business": "How Much Does Website Hosting Cost for a Small Business?",
+  "how-to-add-online-booking-to-your-website": "How to Add Online Booking to Your Website: Three Ways That Work",
+  "how-to-choose-a-web-design-agency": "How to Choose a Web Design Agency: 10 Questions to Ask Before You Hire",
+  "how-to-choose-a-web-designer": "How to Choose a Web Designer: 12 Questions to Ask",
+  "how-to-get-more-google-reviews-small-business": "How to Get More Google Reviews for Small Business: A Simple Routine That Works",
+  "how-to-get-more-leads-from-your-website": "How to Get More Leads From Your Website: A Practical Guide for Small Businesses",
+  "how-to-improve-website-speed-small-business": "How to Improve Website Speed: A Practical Guide for Small Business Websites",
+  "how-to-increase-website-conversion-rate-small-business": "How to Increase Website Conversion Rate: Practical Fixes for Small Business",
+  "how-to-start-selling-online-small-business": "How to Start Selling Online as a Small Business",
+  "how-to-write-website-content-small-business": "How to Write Website Content for a Small Business That Turns Visitors Into Enquiries",
+  "law-firm-website-cost-2026": "Law Firm Website Cost in 2026: What Firms Actually Pay",
+  "local-seo-playbook-2026": "Local SEO for Small Businesses: The 2026 Playbook",
+  "local-seo-services-small-business-2026": "Local SEO Services for Small Business: What to Expect in 2026",
+  "seo-trends-2027-small-business": "SEO Trends 2027: What Small Businesses Need to Know",
+  "shopify-vs-wordpress-small-business": "Shopify vs WordPress for Small Business",
+  "signs-website-losing-customers": "10 Signs Your Small Business Website Is Losing Customers",
+  "small-business-website-checklist-2027": "Small Business Website Checklist 2027: What Your Site Needs",
+  "stranger-things-lessons-for-your-business-website": "Stranger Things and the Upside Down: What It Teaches About Your Business Website",
+  "the-odyssey-lessons-for-building-a-website": "The Odyssey: What an Epic Journey Teaches Us About Building a Website People Remember",
+  "web-design-trends-2026": "Web Design Trends 2026: What Works for Small Business",
+  "website-accessibility-checklist-small-business": "Website Accessibility Checklist for Small Business: What to Fix First",
+  "website-design-for-accountants": "Website Design for Accountants: Be Ready Before Tax Season",
+  "website-design-for-auto-repair-shops": "Website Design for Auto Repair Shops: Turn Breakdown Searches into Booked Bays",
+  "website-design-for-car-dealerships": "Website Design for Car Dealerships: Turn January Shoppers Into Test Drives",
+  "website-design-for-chiropractors": "Website Design for Chiropractors: Built to Turn Pain Searches into Appointments",
+  "website-design-for-churches": "Website Design for Churches: Help New Year Visitors Feel at Home",
+  "website-design-for-cleaning-companies": "Website Design for Cleaning Companies: Instant Quotes, Recurring Bookings, More Jobs",
+  "website-design-for-contractors": "Website Design for Contractors: Built to Win Estimate Requests, Not Just Look Smart",
+  "website-design-for-daycares": "Website Design for Daycares: Turn January Searches into Booked Tours",
+  "website-design-for-dentists": "Website Design for Dentists: What Your Site Needs to Fill Your Appointment Book",
+  "website-design-for-electricians": "Website Design for Electricians: Built to Win Emergency and Panel Upgrade Calls",
+  "website-design-for-financial-advisors": "Website Design for Financial Advisors: Turn January Money Reviews Into First Meetings",
+  "website-design-for-funeral-homes": "Website Design for Funeral Homes: Calm, Clear Help When Families Need It Most",
+  "website-design-for-gyms": "Website Design for Gyms: Built to Turn January Searches into Members",
+  "website-design-for-home-builders": "Website Design for Home Builders: Turn January Planning into Qualified Enquiries",
+  "website-design-for-hotels": "Website Design for Hotels: Win January Bookings Without Paying Commission Twice",
+  "website-design-for-hvac-companies": "Website Design for HVAC Companies: Built for the Coldest and Hottest Days",
+  "website-design-for-insurance-agents": "Website Design for Insurance Agents: Turn January Renewals Into Quote Requests",
+  "website-design-for-interior-designers": "Website Design for Interior Designers: A Portfolio That Wins Full-Service Clients",
+  "website-design-for-landscapers": "Website Design for Landscapers: Win Spring Work While Winter Is Quiet",
+  "website-design-for-law-firms": "Website Design for Law Firms: What Your Site Needs to Win Consultations",
+  "website-design-for-locksmiths": "Website Design for Locksmiths: Win 24/7 Winter Emergency Calls Without Wasting Money",
+  "website-design-for-med-spas": "Website Design for Med Spas: Turn Treatment Searches into Consultations",
+  "website-design-for-mortgage-brokers": "Website Design for Mortgage Brokers: Turn Rate Searches into Applications",
+  "website-design-for-moving-companies": "Website Design for Moving Companies: Turn January Searches into Quote Requests",
+  "website-design-for-nonprofits": "Website Design for Nonprofits: Turn January Goodwill into Gifts",
+  "website-design-for-optometrists": "Website Design for Optometrists: Costs, January Benefits and More Booked Eye Exams",
+  "website-design-for-personal-trainers": "Website Design for Personal Trainers: Turn January Resolutions Into Booked Sessions",
+  "website-design-for-pest-control-companies": "Website Design for Pest Control Companies: Get Ready Before the 2026 Season",
+  "website-design-for-photographers": "Website Design for Photographers: Book More Shoots, Not Just Likes",
+  "website-design-for-physical-therapists": "Website Design for Physical Therapists: Turn Pain Searches into Booked Evaluations",
+  "website-design-for-plumbers": "Website Design for Plumbers: Built to Turn Emergency Searches into Calls",
+  "website-design-for-pool-companies": "Website Design for Pool Companies: Book Spring Builds Before Slots Fill",
+  "website-design-for-real-estate-agents": "Website Design for Real Estate Agents: Costs, IDX and Lead Capture in 2026",
+  "website-design-for-restaurants": "Website Design for Restaurants: What Your Site Needs to Fill Tables",
+  "website-design-for-roofing-companies": "Website Design for Roofing Companies: Built for Storm Season Quote Requests",
+  "website-design-for-salons": "Website Design for Salons: Built to Fill Chairs, Not Just Look Pretty",
+  "website-design-for-therapists": "Website Design for Therapists: Turn January Searches into Booked Sessions",
+  "website-design-for-towing-companies": "Website Design for Towing Companies That Turns Winter Breakdowns Into Calls",
+  "website-design-for-tutoring-companies": "Website Design for Tutoring Companies: Win January Parents with Clear Trial Booking",
+  "website-design-for-veterinary-clinics": "Website Design for Veterinary Clinics: Win New Pet Owners Before the First Visit",
+  "website-design-for-wedding-planners": "Website Design for Wedding Planners: Turn Engagement Season Searches into Enquiries",
+  "website-maintenance-cost-small-business": "How Much Does Website Maintenance Cost Per Month?",
+  "website-redesign-checklist-2027": "Website Redesign Checklist 2027: How to Relaunch Without Losing Traffic",
+  "website-redesign-cost-small-business-2026": "How Much Does a Website Redesign Cost in 2026?",
+  "why-is-my-website-not-showing-on-google": "Why Is My Website Not Showing on Google? Fixes for Small Business",
+  "woocommerce-vs-shopify-small-business": "WooCommerce vs Shopify for Small Business",
+  "wordpress-vs-shopify-vs-squarespace": "WordPress vs Shopify vs Squarespace (2026): Which Fits Your Business?",
+  "wordpress-vs-wix-small-business": "WordPress vs Wix for Small Business"
+};
+const POOLS: Record<string, string[]> = {
+  "design": [
+    "ai-website-builder-vs-hiring-a-web-designer",
+    "avatar-fire-and-ash-immersive-website-experience",
+    "avengers-doomsday-website-teamwork-lessons",
+    "harry-potter-lessons-for-your-business-website",
+    "how-long-does-it-take-to-build-a-website",
+    "how-to-choose-a-web-design-agency",
+    "how-to-choose-a-web-designer",
+    "how-to-improve-website-speed-small-business",
+    "how-to-write-website-content-small-business",
+    "signs-website-losing-customers",
+    "small-business-website-checklist-2027",
+    "stranger-things-lessons-for-your-business-website",
+    "the-odyssey-lessons-for-building-a-website",
+    "web-design-trends-2026",
+    "website-accessibility-checklist-small-business",
+    "website-redesign-checklist-2027",
+    "wordpress-vs-wix-small-business"
+  ],
+  "conversion": [
+    "how-much-does-a-landing-page-cost-2026",
+    "how-to-add-online-booking-to-your-website",
+    "how-to-get-more-leads-from-your-website",
+    "how-to-increase-website-conversion-rate-small-business"
+  ],
+  "cost": [
+    "how-much-does-a-logo-cost-small-business",
+    "how-much-does-a-website-cost-2027",
+    "how-much-does-a-website-cost-small-business-2026",
+    "how-much-does-a-wordpress-website-cost-2026",
+    "how-much-does-website-hosting-cost-small-business",
+    "law-firm-website-cost-2026",
+    "website-maintenance-cost-small-business",
+    "website-redesign-cost-small-business-2026"
+  ],
+  "ecommerce": [
+    "how-much-does-a-shopify-website-cost-2026",
+    "how-much-does-an-ecommerce-website-cost-2026",
+    "how-to-start-selling-online-small-business",
+    "shopify-vs-wordpress-small-business",
+    "woocommerce-vs-shopify-small-business",
+    "wordpress-vs-shopify-vs-squarespace"
+  ],
+  "seo": [
+    "how-much-does-seo-cost-small-business-2027",
+    "how-to-get-more-google-reviews-small-business",
+    "local-seo-playbook-2026",
+    "local-seo-services-small-business-2026",
+    "seo-trends-2027-small-business",
+    "why-is-my-website-not-showing-on-google"
+  ],
+  "industry": [
+    "website-design-for-accountants",
+    "website-design-for-auto-repair-shops",
+    "website-design-for-car-dealerships",
+    "website-design-for-chiropractors",
+    "website-design-for-churches",
+    "website-design-for-cleaning-companies",
+    "website-design-for-contractors",
+    "website-design-for-daycares",
+    "website-design-for-dentists",
+    "website-design-for-electricians",
+    "website-design-for-financial-advisors",
+    "website-design-for-funeral-homes",
+    "website-design-for-gyms",
+    "website-design-for-home-builders",
+    "website-design-for-hotels",
+    "website-design-for-hvac-companies",
+    "website-design-for-insurance-agents",
+    "website-design-for-interior-designers",
+    "website-design-for-landscapers",
+    "website-design-for-law-firms",
+    "website-design-for-locksmiths",
+    "website-design-for-med-spas",
+    "website-design-for-mortgage-brokers",
+    "website-design-for-moving-companies",
+    "website-design-for-nonprofits",
+    "website-design-for-optometrists",
+    "website-design-for-personal-trainers",
+    "website-design-for-pest-control-companies",
+    "website-design-for-photographers",
+    "website-design-for-physical-therapists",
+    "website-design-for-plumbers",
+    "website-design-for-pool-companies",
+    "website-design-for-real-estate-agents",
+    "website-design-for-restaurants",
+    "website-design-for-roofing-companies",
+    "website-design-for-salons",
+    "website-design-for-therapists",
+    "website-design-for-towing-companies",
+    "website-design-for-tutoring-companies",
+    "website-design-for-veterinary-clinics",
+    "website-design-for-wedding-planners"
+  ]
+};
+
+const svc = (slug: string): InternalLink => ({ href: `/services/${slug}`, label: SERVICE_TITLES[slug] });
+const post = (slug: string): InternalLink => ({ href: `/blog/${slug}`, label: BLOG_TITLES[slug] });
+export const PRICING_LINK: InternalLink = { href: '/pricing', label: 'See pricing' };
+export const CONTACT_LINK: InternalLink = { href: '/contact', label: 'Contact DezignLoop' };
+
+function clusterOf(slug: string): string {
+  for (const [name, pool] of Object.entries(POOLS)) if (pool.includes(slug)) return name;
+  return 'design';
+}
+// Next items in a ring, so every page in the pool receives inbound links.
+function ring(pool: string[], slug: string, count: number): string[] {
+  const i = Math.max(pool.indexOf(slug), 0);
+  const picks: string[] = [];
+  for (let step = 1; picks.length < Math.min(count, pool.length - 1); step++) {
+    const candidate = pool[(i + step) % pool.length];
+    if (candidate !== slug && !picks.includes(candidate)) picks.push(candidate);
+  }
+  return picks;
+}
+const rotate = <T,>(items: T[], seed: string): T =>
+  items[[...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % items.length];
+
+const BLOG_SERVICE_OVERRIDES: Record<string, string[]> = {
+  'how-much-does-a-logo-cost-small-business': ['logo-design', 'branding', 'mascot-logo'],
+  'website-redesign-cost-small-business-2026': ['website-redesign', 'web-design'],
+  'website-redesign-checklist-2027': ['website-redesign', 'web-design'],
+  'signs-website-losing-customers': ['website-redesign', 'web-design'],
+  'how-to-write-website-content-small-business': ['ebook-services', 'web-design'],
+  'ai-website-builder-vs-hiring-a-web-designer': ['web-design', 'ai-chatbot-development'],
+  'how-to-add-online-booking-to-your-website': ['custom-development', 'mobile-app-development'],
+  'how-to-get-more-google-reviews-small-business': ['search-engine-optimization-seo', 'social-media-marketing-smm'],
+  'how-much-does-a-landing-page-cost-2026': ['landing-page-design', 'lead-generation'],
+  'how-to-increase-website-conversion-rate-small-business': ['shopify-conversion-rate-optimization', 'landing-page-design'],
+};
+const CLUSTER_SERVICES: Record<string, string[]> = {
+  industry: ['web-design'],
+  cost: ['web-design', 'website-redesign'],
+  seo: ['search-engine-optimization-seo', 'answer-engine-optimization-aeo-geo'],
+  ecommerce: ['ecommerce-web-development', 'shopify-conversion-rate-optimization'],
+  conversion: ['landing-page-design', 'lead-generation'],
+  design: ['web-design', 'branding'],
+};
+const INDUSTRY_SECOND = ['search-engine-optimization-seo', 'lead-generation', 'landing-page-design', 'ai-chatbot-development'];
+const DESIGN_SECOND = ['branding', 'website-redesign', 'video-editing', 'social-media-marketing-smm', 'logo-design', 'ThreeDlogo'];
+
+export function relatedForBlog(slug: string): { services: InternalLink[]; blogs: InternalLink[] } {
+  const cluster = clusterOf(slug);
+  const serviceSlugs = BLOG_SERVICE_OVERRIDES[slug] ?? [...CLUSTER_SERVICES[cluster]];
+  if (cluster === 'industry') serviceSlugs.push(rotate(INDUSTRY_SECOND, slug));
+  if (cluster === 'design' && !BLOG_SERVICE_OVERRIDES[slug]) serviceSlugs.push(rotate(DESIGN_SECOND, slug));
+  const blogSlugs = ring(POOLS[cluster], slug, cluster === 'industry' ? 2 : 3);
+  if (cluster === 'industry') {
+    blogSlugs.push(rotate(
+      ['how-much-does-a-website-cost-small-business-2026', 'how-to-choose-a-web-design-agency', 'how-to-get-more-leads-from-your-website'],
+      slug,
+    ));
+  }
+  return { services: [...new Set(serviceSlugs)].map(svc), blogs: blogSlugs.map(post) };
+}
+
+const SERVICE_BLOGS: Record<string, string[]> = {
+  'web-design': ['how-much-does-a-website-cost-small-business-2026', 'how-to-choose-a-web-designer', 'web-design-trends-2026'],
+  'website-redesign': ['website-redesign-cost-small-business-2026', 'website-redesign-checklist-2027', 'signs-website-losing-customers'],
+  'landing-page-design': ['how-much-does-a-landing-page-cost-2026', 'how-to-increase-website-conversion-rate-small-business', 'how-to-get-more-leads-from-your-website'],
+  'ecommerce-web-development': ['how-much-does-an-ecommerce-website-cost-2026', 'how-to-start-selling-online-small-business', 'woocommerce-vs-shopify-small-business'],
+  'shopify-conversion-rate-optimization': ['how-much-does-a-shopify-website-cost-2026', 'shopify-vs-wordpress-small-business', 'how-to-increase-website-conversion-rate-small-business'],
+  'search-engine-optimization-seo': ['local-seo-services-small-business-2026', 'why-is-my-website-not-showing-on-google', 'how-much-does-seo-cost-small-business-2027'],
+  'answer-engine-optimization-aeo-geo': ['seo-trends-2027-small-business', 'local-seo-playbook-2026', 'why-is-my-website-not-showing-on-google'],
+  'ai-chatbot-development': ['ai-website-builder-vs-hiring-a-web-designer', 'how-to-add-online-booking-to-your-website', 'how-to-get-more-leads-from-your-website'],
+  'lead-generation': ['how-to-get-more-leads-from-your-website', 'how-to-get-more-google-reviews-small-business', 'how-to-increase-website-conversion-rate-small-business'],
+  'branding': ['how-much-does-a-logo-cost-small-business', 'web-design-trends-2026', 'how-to-write-website-content-small-business'],
+  'logo-design': ['how-much-does-a-logo-cost-small-business', 'web-design-trends-2026', 'small-business-website-checklist-2027'],
+  'mascot-logo': ['how-much-does-a-logo-cost-small-business', 'web-design-trends-2026', 'small-business-website-checklist-2027'],
+  'ThreeDlogo': ['how-much-does-a-logo-cost-small-business', 'web-design-trends-2026', 'avatar-fire-and-ash-immersive-website-experience'],
+  'social-media-marketing-smm': ['how-to-get-more-google-reviews-small-business', 'how-to-get-more-leads-from-your-website', 'stranger-things-lessons-for-your-business-website'],
+  'video-editing': ['avatar-fire-and-ash-immersive-website-experience', 'avengers-doomsday-website-teamwork-lessons', 'harry-potter-lessons-for-your-business-website'],
+  'mobile-app-development': ['how-to-add-online-booking-to-your-website', 'how-long-does-it-take-to-build-a-website', 'website-accessibility-checklist-small-business'],
+  'custom-development': ['how-long-does-it-take-to-build-a-website', 'ai-website-builder-vs-hiring-a-web-designer', 'how-to-improve-website-speed-small-business'],
+  'ebook-services': ['how-to-write-website-content-small-business', 'the-odyssey-lessons-for-building-a-website', 'harry-potter-lessons-for-your-business-website'],
+};
+const SERVICE_RELATED: Record<string, string[]> = {
+  'web-design': ['website-redesign', 'landing-page-design', 'search-engine-optimization-seo'],
+  'website-redesign': ['web-design', 'landing-page-design', 'answer-engine-optimization-aeo-geo'],
+  'landing-page-design': ['lead-generation', 'shopify-conversion-rate-optimization', 'web-design'],
+  'ecommerce-web-development': ['shopify-conversion-rate-optimization', 'search-engine-optimization-seo', 'ai-chatbot-development'],
+  'shopify-conversion-rate-optimization': ['ecommerce-web-development', 'landing-page-design', 'ai-chatbot-development'],
+  'search-engine-optimization-seo': ['answer-engine-optimization-aeo-geo', 'lead-generation', 'web-design'],
+  'answer-engine-optimization-aeo-geo': ['search-engine-optimization-seo', 'ai-chatbot-development', 'web-design'],
+  'ai-chatbot-development': ['answer-engine-optimization-aeo-geo', 'lead-generation', 'custom-development'],
+  'lead-generation': ['landing-page-design', 'ai-chatbot-development', 'social-media-marketing-smm'],
+  'branding': ['logo-design', 'mascot-logo', 'web-design'],
+  'logo-design': ['branding', 'mascot-logo', 'ThreeDlogo'],
+  'mascot-logo': ['logo-design', 'ThreeDlogo', 'branding'],
+  'ThreeDlogo': ['logo-design', 'mascot-logo', 'video-editing'],
+  'social-media-marketing-smm': ['video-editing', 'lead-generation', 'branding'],
+  'video-editing': ['social-media-marketing-smm', 'branding', 'ThreeDlogo'],
+  'mobile-app-development': ['custom-development', 'web-design', 'ai-chatbot-development'],
+  'custom-development': ['mobile-app-development', 'ai-chatbot-development', 'ecommerce-web-development'],
+  'ebook-services': ['branding', 'social-media-marketing-smm', 'web-design'],
+};
+
+export function relatedForService(slug: string): { services: InternalLink[]; blogs: InternalLink[] } {
+  return {
+    services: (SERVICE_RELATED[slug] ?? []).map(svc),
+    blogs: (SERVICE_BLOGS[slug] ?? []).map(post),
+  };
+}
+
+export const PRICING_RELATED = {
+  services: ['web-design', 'website-redesign', 'landing-page-design', 'ecommerce-web-development', 'search-engine-optimization-seo', 'ai-chatbot-development'].map(svc),
+  blogs: ['how-much-does-a-website-cost-small-business-2026', 'how-much-does-a-website-cost-2027', 'website-redesign-cost-small-business-2026', 'how-much-does-an-ecommerce-website-cost-2026'].map(post),
+};
+export const CONTACT_RELATED = {
+  services: ['web-design', 'branding', 'search-engine-optimization-seo', 'ecommerce-web-development', 'lead-generation', 'mobile-app-development'].map(svc),
+  blogs: ['how-to-choose-a-web-design-agency', 'how-much-does-a-website-cost-small-business-2026', 'how-long-does-it-take-to-build-a-website'].map(post),
+};
+

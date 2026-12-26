@@ -29,6 +29,8 @@ import SectionHeader from '@/components/SectionHeader';
 import PortfolioCard from '@/components/PortfolioCard';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
   const el = document.getElementById(id);
@@ -317,9 +319,9 @@ const service = {
   ],
 
   relatedServices: [
-    { slug: 'branding', title: 'Branding', tagline: 'Stand Out in a Crowded Market' },
-    { slug: 'search-engine-optimization-seo', title: 'SEO Services', tagline: 'Get Found by Local Customers' },
-    { slug: 'logo-design', title: 'Logo Design', tagline: 'Make a Memorable First Impression' },
+    { slug: 'website-redesign', title: 'Website Redesign', tagline: 'A modern site that wins enquiries' },
+    { slug: 'landing-page-design', title: 'Landing Page Design', tagline: 'Pages built to convert campaign clicks' },
+    { slug: 'search-engine-optimization-seo', title: 'SEO', tagline: 'Rank higher on Google' },
   ],
 };
 
@@ -744,7 +746,8 @@ export default function WebDesignPage() {
         </section>
 
       </div>
-      <Footer />
+      <RelatedLinks blogs={relatedForService('web-design').blogs} />
+            <Footer />
     </>
   );
 }

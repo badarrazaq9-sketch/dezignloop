@@ -26,6 +26,8 @@ import BlurIn from '@/components/BlurIn';
 import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
   const el = document.getElementById(id);
@@ -233,9 +235,9 @@ const service = {
   ],
 
   relatedServices: [
-    { slug: 'web-design', title: 'Web Design', tagline: 'Site That Converts Social Visitors' },
-    { slug: 'branding', title: 'Branding', tagline: 'Professional Look Across All Platforms' },
-    { slug: 'lead-generation', title: 'Lead Generation', tagline: 'More Calls From Paid Social Ads' },
+    { slug: 'video-editing', title: 'Video Editing', tagline: 'Content that grabs attention fast' },
+    { slug: 'lead-generation', title: 'Lead Generation', tagline: 'Get qualified leads consistently' },
+    { slug: 'branding', title: 'Branding', tagline: 'Complete brand identity systems' },
   ],
 };
 
@@ -710,7 +712,8 @@ export default function SocialMediaMarketingPage() {
         </section>
 
       </div>
-      <Footer />
+      <RelatedLinks blogs={relatedForService('social-media-marketing-smm').blogs} />
+            <Footer />
     </>
   );
 }

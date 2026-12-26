@@ -26,6 +26,8 @@ import BlurIn from '@/components/BlurIn';
 import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
   const el = document.getElementById(id);
@@ -219,9 +221,9 @@ const service = {
   ],
 
   relatedServices: [
-    { slug: 'web-design', title: 'Web Design', tagline: 'Professional Site to Convert Leads' },
-    { slug: 'branding', title: 'Branding', tagline: 'Strong Brand That Builds Trust' },
-    { slug: 'search-engine-optimization-seo', title: 'SEO Services', tagline: 'Free Organic Leads Long-Term' },
+    { slug: 'landing-page-design', title: 'Landing Page Design', tagline: 'Pages built to convert campaign clicks' },
+    { slug: 'ai-chatbot-development', title: 'AI Chatbot Development', tagline: 'Answer customers and capture leads' },
+    { slug: 'social-media-marketing-smm', title: 'Social Media Marketing', tagline: 'Grow your audience & sales' },
   ],
 };
 
@@ -696,7 +698,8 @@ export default function LeadGenerationPage() {
         </section>
 
       </div>
-      <Footer />
+      <RelatedLinks blogs={relatedForService('lead-generation').blogs} />
+            <Footer />
     </>
   );
 }

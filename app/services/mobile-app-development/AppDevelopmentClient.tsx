@@ -27,6 +27,8 @@ import BlurIn from '@/components/BlurIn';
 import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
   const el = document.getElementById(id);
@@ -268,9 +270,9 @@ const service = {
   ],
 
   relatedServices: [
-    { slug: 'web-design', title: 'Web Design', tagline: 'Website That Works With Your App' },
-    { slug: 'branding', title: 'Branding', tagline: 'Logo & Identity for Your App' },
-    { slug: 'lead-generation', title: 'Lead Generation', tagline: 'Drive Users to Download Your App' },
+    { slug: 'custom-development', title: 'Custom Development', tagline: 'Tailored digital solutions' },
+    { slug: 'web-design', title: 'Web Design', tagline: 'Professional websites that convert' },
+    { slug: 'ai-chatbot-development', title: 'AI Chatbot Development', tagline: 'Answer customers and capture leads' },
   ],
 };
 
@@ -661,7 +663,8 @@ export default function AppDevelopmentPage() {
         </section>
 
       </div>
-      <Footer />
+      <RelatedLinks blogs={relatedForService('mobile-app-development').blogs} />
+            <Footer />
     </>
   );
 }
