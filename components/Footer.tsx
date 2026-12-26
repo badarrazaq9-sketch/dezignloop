@@ -82,7 +82,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services/ecommerce-web-development"
+                  href="/services/mobile-app-development"
                   className="hover:text-primary transition-colors"
                 >
                   Mobile App
@@ -98,10 +98,66 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services/lead-generation"
+                  href="/services/social-media-marketing-smm"
                   className="hover:text-primary transition-colors"
                 >
                   Social Media Marketing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/search-engine-optimization-seo"
+                  className="hover:text-primary transition-colors"
+                >
+                  SEO
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/answer-engine-optimization-aeo-geo"
+                  className="hover:text-primary transition-colors"
+                >
+                  AEO / GEO
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/ai-chatbot-development"
+                  className="hover:text-primary transition-colors"
+                >
+                  AI Chatbots
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/shopify-conversion-rate-optimization"
+                  className="hover:text-primary transition-colors"
+                >
+                  Shopify CRO
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/landing-page-design"
+                  className="hover:text-primary transition-colors"
+                >
+                  Landing Page Design
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/website-redesign"
+                  className="hover:text-primary transition-colors"
+                >
+                  Website Redesign
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/logo-design"
+                  className="hover:text-primary transition-colors"
+                >
+                  Logo Design
                 </Link>
               </li>
             </ul>

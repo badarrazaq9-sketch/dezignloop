@@ -33,6 +33,8 @@ import PortfolioSection from '@/components/PortfolioSection';
 import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
   const el = document.getElementById(id);
@@ -267,9 +269,9 @@ const service = {
   ],
 
   relatedServices: [
-    { slug: 'web-design', title: 'Web Design', tagline: 'A Public Website That Feeds Your Software' },
-    { slug: 'mobile-app-development', title: 'Mobile App Development', tagline: 'Put Your System in Everyone’s Pocket' },
-    { slug: 'ecommerce-web-development', title: 'E-commerce Development', tagline: 'Online Stores Connected to Your Operations' },
+    { slug: 'mobile-app-development', title: 'Mobile App Development', tagline: 'Apps your customers love to use' },
+    { slug: 'ai-chatbot-development', title: 'AI Chatbot Development', tagline: 'Answer customers and capture leads' },
+    { slug: 'ecommerce-web-development', title: 'E-commerce Development', tagline: 'Online stores built to sell' },
   ],
 };
 
@@ -702,7 +704,8 @@ export default function CustomDevelopmentPage() {
         </section>
 
       </div>
-      <Footer />
+      <RelatedLinks blogs={relatedForService('custom-development').blogs} />
+            <Footer />
     </>
   );
 }

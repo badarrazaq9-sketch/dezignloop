@@ -27,6 +27,8 @@ import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
 import PortfolioSection from '@/components/PortfolioSection';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
     const el = document.getElementById(id);
@@ -292,22 +294,10 @@ const service = {
     ],
 
     relatedServices: [
-        {
-            slug: 'branding',
-            title: 'Full Branding',
-            tagline: 'Complete Visual Identity',
-        },
-        {
-            slug: 'web-design',
-            title: 'Web Design',
-            tagline: 'Website That Matches Your Brand',
-        },
-        {
-            slug: 'social-media-marketing-smm',
-            title: 'Social Media',
-            tagline: 'Showcase Your New Brand',
-        },
-    ],
+    { slug: 'branding', title: 'Branding', tagline: 'Complete brand identity systems' },
+    { slug: 'mascot-logo', title: 'Mascot Logo Design', tagline: 'Bold mascot branding that stands out' },
+    { slug: 'ThreeDlogo', title: '3D Logo Design', tagline: 'Premium logos with depth & style' },
+  ],
 };
 
 export default function LogoDesignPage() {
@@ -784,6 +774,7 @@ export default function LogoDesignPage() {
                     </div>
                 </section>
             </div>
+            <RelatedLinks blogs={relatedForService('logo-design').blogs} />
             <Footer />
         </>
     );

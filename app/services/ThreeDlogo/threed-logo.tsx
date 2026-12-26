@@ -35,6 +35,8 @@ import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
 import PortfolioSection from '@/components/PortfolioSection';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
     const el = document.getElementById(id);
@@ -313,22 +315,10 @@ const service = {
     ],
 
     relatedServices: [
-        {
-            slug: 'logo-design',
-            title: 'Logo Design',
-            tagline: 'Flat Logo & Brand Identity',
-        },
-        {
-            slug: 'branding',
-            title: 'Full Branding',
-            tagline: 'Complete Visual Identity',
-        },
-        {
-            slug: 'motion-graphics',
-            title: 'Motion Graphics',
-            tagline: 'Full Video Package with Your 3D Logo',
-        },
-    ],
+    { slug: 'logo-design', title: 'Logo Design', tagline: 'Build a brand people remember' },
+    { slug: 'mascot-logo', title: 'Mascot Logo Design', tagline: 'Bold mascot branding that stands out' },
+    { slug: 'video-editing', title: 'Video Editing', tagline: 'Content that grabs attention fast' },
+  ],
 };
 
 export default function ThreeDLogoPage() {
@@ -808,6 +798,7 @@ export default function ThreeDLogoPage() {
                     </div>
                 </section> */}
             </div>
+            <RelatedLinks blogs={relatedForService('ThreeDlogo').blogs} />
             <Footer />
         </>
     );

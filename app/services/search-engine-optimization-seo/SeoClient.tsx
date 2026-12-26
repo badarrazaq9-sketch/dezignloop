@@ -26,6 +26,8 @@ import BlurIn from '@/components/BlurIn';
 import SectionHeader from '@/components/SectionHeader';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import AccordionItem from '@/components/AccordionItem';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForService } from '@/lib/internal-links';
 
 const smoothScroll = (id: string) => {
   const el = document.getElementById(id);
@@ -215,9 +217,9 @@ const service = {
   ],
 
   relatedServices: [
-    { slug: 'web-design', title: 'Web Design', tagline: 'Fast Site That Converts Search Visitors' },
-    { slug: 'branding', title: 'Branding', tagline: 'Professional Look That Matches Top Ranking' },
-    { slug: 'lead-generation', title: 'Lead Generation', tagline: 'Paid Ads While SEO Grows' },
+    { slug: 'answer-engine-optimization-aeo-geo', title: 'AEO / GEO AI Search Visibility', tagline: 'Get found in AI search answers' },
+    { slug: 'lead-generation', title: 'Lead Generation', tagline: 'Get qualified leads consistently' },
+    { slug: 'web-design', title: 'Web Design', tagline: 'Professional websites that convert' },
   ],
 };
 
@@ -692,7 +694,8 @@ export default function SEOPage() {
         </section>
 
       </div>
-      <Footer />
+      <RelatedLinks blogs={relatedForService('search-engine-optimization-seo').blogs} />
+            <Footer />
     </>
   );
 }
