@@ -798,7 +798,7 @@ export default function ThreeDLogoPage() {
                     </div>
                 </section> */}
             </div>
-            <RelatedLinks blogs={relatedForService('ThreeDlogo').blogs} questionnaire={relatedForService('ThreeDlogo').questionnaire} />
+            <RelatedLinks blogs={relatedForService('ThreeDlogo').blogs} stories={relatedForService('ThreeDlogo').stories} questionnaire={relatedForService('ThreeDlogo').questionnaire} />
             <Footer />
         </>
     );

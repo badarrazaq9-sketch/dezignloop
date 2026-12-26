@@ -24,6 +24,8 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForStory } from '@/lib/internal-links';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import BookingSection from '@/components/BookingForm';
 import Footer from '@/components/Footer';
@@ -890,6 +892,7 @@ export default function BeckettSimononCaseStudy() {
         </div>
       </section>
 
+      <RelatedLinks {...relatedForStory('kicks-of-chicago')} />
       <Footer />
     </div>
   );

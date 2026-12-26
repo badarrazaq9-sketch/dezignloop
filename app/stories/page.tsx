@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StoriesPage from "@/components/StoriesPage";
+import RelatedLinks from "@/components/RelatedLinks";
+import { STORIES_RELATED } from "@/lib/internal-links";
 
 export const metadata: Metadata = {
   title: 'Success Stories & Case Studies',
@@ -70,6 +72,7 @@ export default function Stories() {
       />
       <Navbar />
       <StoriesPage />
+      <RelatedLinks {...STORIES_RELATED} />
       <Footer />
     </>
   );

@@ -712,7 +712,7 @@ export default function SocialMediaMarketingPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('social-media-marketing-smm').blogs} questionnaire={relatedForService('social-media-marketing-smm').questionnaire} />
+      <RelatedLinks blogs={relatedForService('social-media-marketing-smm').blogs} stories={relatedForService('social-media-marketing-smm').stories} questionnaire={relatedForService('social-media-marketing-smm').questionnaire} />
             <Footer />
     </>
   );

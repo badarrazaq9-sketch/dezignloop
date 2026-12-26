@@ -29,6 +29,8 @@ import {
 import Link from 'next/link';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForStory } from '@/lib/internal-links';
 import BookingSection from '@/components/BookingForm';
 import TestimonialsSection from '@/components/TestimonialsSection';
 
@@ -849,6 +851,7 @@ const [activeService, setActiveService] = useState(0);
         </div>
       </section>
 
+      <RelatedLinks {...relatedForStory('aroma-coffee')} />
       <Footer />
     </div> 
   );

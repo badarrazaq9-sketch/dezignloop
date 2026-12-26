@@ -663,7 +663,7 @@ export default function AppDevelopmentPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('mobile-app-development').blogs} questionnaire={relatedForService('mobile-app-development').questionnaire} />
+      <RelatedLinks blogs={relatedForService('mobile-app-development').blogs} stories={relatedForService('mobile-app-development').stories} questionnaire={relatedForService('mobile-app-development').questionnaire} />
             <Footer />
     </>
   );

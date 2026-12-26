@@ -9,6 +9,7 @@ import {
 type Props = {
   services?: InternalLink[];
   blogs?: InternalLink[];
+  stories?: InternalLink[];
   questionnaire?: InternalLink;
   /** inline = inside an article column; section = full-width page block */
   variant?: 'inline' | 'section';
@@ -42,6 +43,7 @@ function LinkList({ heading, links }: { heading: string; links: InternalLink[] }
 export default function RelatedLinks({
   services = [],
   blogs = [],
+  stories = [],
   questionnaire,
   variant = 'section',
   showPricing = true,
@@ -49,9 +51,10 @@ export default function RelatedLinks({
 }: Props) {
   const card = (
     <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className={`grid grid-cols-1 gap-8 ${stories.length > 0 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
         <LinkList heading="Related services" links={services} />
         <LinkList heading="Keep reading" links={blogs} />
+        <LinkList heading="Client stories" links={stories} />
       </div>
       {(showPricing || showContact || questionnaire) && (
         <p className="mt-6 text-slate-500 dark:text-slate-400 font-medium">

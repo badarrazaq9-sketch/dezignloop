@@ -829,7 +829,7 @@ export default function EcommerceDevelopmentPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('ecommerce-web-development').blogs} questionnaire={relatedForService('ecommerce-web-development').questionnaire} />
+      <RelatedLinks blogs={relatedForService('ecommerce-web-development').blogs} stories={relatedForService('ecommerce-web-development').stories} questionnaire={relatedForService('ecommerce-web-development').questionnaire} />
             <Footer />
     </>
   );

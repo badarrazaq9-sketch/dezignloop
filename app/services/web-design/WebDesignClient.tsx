@@ -746,7 +746,7 @@ export default function WebDesignPage() {
         </section>
 
       </div>
-      <RelatedLinks blogs={relatedForService('web-design').blogs} questionnaire={relatedForService('web-design').questionnaire} />
+      <RelatedLinks blogs={relatedForService('web-design').blogs} stories={relatedForService('web-design').stories} questionnaire={relatedForService('web-design').questionnaire} />
             <Footer />
     </>
   );
