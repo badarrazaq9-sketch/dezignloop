@@ -20,6 +20,7 @@ import TrustedLogos from '@/components/TrustedLogos';
 import WhyChooseUs from '@/components/WhyChooseUs';
 import PortfolioSection from '@/components/PortfolioSection';
 import Comparison from '@/components/Comparision';
+import RelatedLinks from '@/components/RelatedLinks';
 
 // Smooth scroll helper
 const smoothScroll = (id: string) => {
@@ -143,6 +144,22 @@ const HomePageContent = () => {
       <section id="booking-form">
         <BookingSection />
       </section>
+
+      {/* Internal links: services, guides, pricing, contact, questionnaire */}
+      <RelatedLinks
+        services={[
+          { href: '/services/ai-chatbot-development', label: 'AI chatbot development' },
+          { href: '/services/answer-engine-optimization-aeo-geo', label: 'AEO and GEO AI search visibility' },
+          { href: '/services/shopify-conversion-rate-optimization', label: 'Shopify conversion rate optimization' },
+          { href: '/services/website-redesign', label: 'Website redesign' },
+        ]}
+        blogs={[
+          { href: '/blog/how-much-does-a-website-cost-2027', label: 'How much does a website cost in 2027' },
+          { href: '/blog/how-to-get-more-leads-from-your-website', label: 'How to get more leads from your website' },
+          { href: '/blog/how-much-does-seo-cost-small-business-2027', label: 'How much does SEO cost for a small business' },
+        ]}
+        questionnaire={{ href: '/questionnaire', label: 'Start the project questionnaire' }}
+      />
 
       {/* Stories */}
       <section id="stories">
