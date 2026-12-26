@@ -13,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/services/ecommerce-web-development',
     '/services/lead-generation',
     '/services/search-engine-optimization-seo',
+    '/services/ai-chatbot-development',
+    '/services/answer-engine-optimization-aeo-geo',
     '/services/social-media-marketing-smm',
     '/services/mobile-app-development',
     '/services/custom-development',
