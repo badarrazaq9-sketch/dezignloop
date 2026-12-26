@@ -30,6 +30,8 @@ import {
 import Link from 'next/link';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
+import RelatedLinks from '@/components/RelatedLinks';
+import { relatedForStory } from '@/lib/internal-links';
 import BookingSection from '@/components/BookingForm';
 import TestimonialsSection from '@/components/TestimonialsSection';
 
@@ -786,6 +788,7 @@ export default function CoutureGroomingCaseStudy() {
         </div>
       </section>
 
+      <RelatedLinks {...relatedForStory('couture-grooming')} />
       <Footer />
     </div> 
   );

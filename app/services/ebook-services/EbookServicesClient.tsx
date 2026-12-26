@@ -675,7 +675,7 @@ export default function EbookServicesPage() {
                     </div>
                 </section>
             </div>
-            <RelatedLinks blogs={relatedForService('ebook-services').blogs} questionnaire={relatedForService('ebook-services').questionnaire} />
+            <RelatedLinks blogs={relatedForService('ebook-services').blogs} stories={relatedForService('ebook-services').stories} questionnaire={relatedForService('ebook-services').questionnaire} />
             <Footer />
         </>
     );

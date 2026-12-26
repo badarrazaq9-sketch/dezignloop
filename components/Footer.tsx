@@ -160,6 +160,54 @@ export default function Footer() {
                   Logo Design
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/services/ecommerce-web-development"
+                  className="hover:text-primary transition-colors"
+                >
+                  E-commerce Development
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/custom-development"
+                  className="hover:text-primary transition-colors"
+                >
+                  Custom Development
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/mascot-logo"
+                  className="hover:text-primary transition-colors"
+                >
+                  Mascot Logo Design
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/ThreeDlogo"
+                  className="hover:text-primary transition-colors"
+                >
+                  3D Logo Design
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/video-editing"
+                  className="hover:text-primary transition-colors"
+                >
+                  Video Editing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/ebook-services"
+                  className="hover:text-primary transition-colors"
+                >
+                  eBook Services
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -198,6 +246,30 @@ export default function Footer() {
                   className="hover:text-primary transition-colors"
                 >
                   Pricing
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/stories"
+                  className="hover:text-primary transition-colors"
+                >
+                  Client Stories
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="hover:text-primary transition-colors"
+                >
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/questionnaire"
+                  className="hover:text-primary transition-colors"
+                >
+                  Project Questionnaire
                 </Link>
               </li>
             </ul>

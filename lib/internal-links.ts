@@ -251,7 +251,7 @@ const rotate = <T,>(items: T[], seed: string): T =>
   items[[...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % items.length];
 
 const BLOG_SERVICE_OVERRIDES: Record<string, string[]> = {
-  'how-much-does-a-logo-cost-small-business': ['logo-design', 'branding', 'mascot-logo'],
+  'how-much-does-a-logo-cost-small-business': ['logo-design', 'branding', 'mascot-logo', 'ThreeDlogo'],
   'website-redesign-cost-small-business-2026': ['website-redesign', 'web-design'],
   'website-redesign-checklist-2027': ['website-redesign', 'web-design'],
   'signs-website-losing-customers': ['website-redesign', 'web-design'],
@@ -261,6 +261,13 @@ const BLOG_SERVICE_OVERRIDES: Record<string, string[]> = {
   'how-to-get-more-google-reviews-small-business': ['search-engine-optimization-seo', 'social-media-marketing-smm'],
   'how-much-does-a-landing-page-cost-2026': ['landing-page-design', 'lead-generation'],
   'how-to-increase-website-conversion-rate-small-business': ['shopify-conversion-rate-optimization', 'landing-page-design'],
+  'avatar-fire-and-ash-immersive-website-experience': ['video-editing', 'ThreeDlogo', 'web-design'],
+  'avengers-doomsday-website-teamwork-lessons': ['video-editing', 'web-design', 'branding'],
+  'harry-potter-lessons-for-your-business-website': ['ebook-services', 'video-editing', 'web-design'],
+  'the-odyssey-lessons-for-building-a-website': ['ebook-services', 'web-design', 'branding'],
+  'stranger-things-lessons-for-your-business-website': ['video-editing', 'social-media-marketing-smm', 'web-design'],
+  'web-design-trends-2026': ['web-design', 'mascot-logo', 'ThreeDlogo'],
+  'small-business-website-checklist-2027': ['web-design', 'logo-design', 'mascot-logo'],
 };
 const CLUSTER_SERVICES: Record<string, string[]> = {
   industry: ['web-design'],
@@ -271,7 +278,7 @@ const CLUSTER_SERVICES: Record<string, string[]> = {
   design: ['web-design', 'branding'],
 };
 const INDUSTRY_SECOND = ['search-engine-optimization-seo', 'lead-generation', 'landing-page-design', 'ai-chatbot-development'];
-const DESIGN_SECOND = ['branding', 'website-redesign', 'video-editing', 'social-media-marketing-smm', 'logo-design', 'ThreeDlogo'];
+const DESIGN_SECOND = ['branding', 'website-redesign', 'video-editing', 'social-media-marketing-smm', 'logo-design', 'ThreeDlogo', 'mascot-logo', 'ebook-services'];
 
 export function relatedForBlog(slug: string): { services: InternalLink[]; blogs: InternalLink[]; questionnaire: InternalLink } {
   const cluster = clusterOf(slug);
@@ -329,22 +336,70 @@ const SERVICE_RELATED: Record<string, string[]> = {
   'ebook-services': ['branding', 'social-media-marketing-smm', 'web-design'],
 };
 
-export function relatedForService(slug: string): { services: InternalLink[]; blogs: InternalLink[]; questionnaire: InternalLink } {
+export function relatedForService(slug: string): { services: InternalLink[]; blogs: InternalLink[]; stories: InternalLink[]; questionnaire: InternalLink } {
   return {
     services: (SERVICE_RELATED[slug] ?? []).map(svc),
     blogs: (SERVICE_BLOGS[slug] ?? []).map(post),
+    stories: storiesForService(slug),
     questionnaire: questionnaireForService(slug),
   };
 }
 
+
+export const STORY_TITLES: Record<string, string> = {
+  "ace-auto-sales": "Ace Auto Sales Success Story",
+  "aroma-coffee": "Aroma Coffee Success Story",
+  "bunky-boutique": "Bunky Boutique Success Story",
+  "couture-grooming": "Couture Grooming Success Story",
+  "inspire-nail-bar": "Inspire Nail Bar Success Story",
+  "kicks-of-chicago": "Kicks of Chicago Success Story",
+  "northstar-properties": "Northstar Properties Success Story",
+  "push-gym": "Push Gym Success Story",
+  "ram-roofing": "RAM Roofing Success Story"
+};
+const STORY_SLUGS = Object.keys(STORY_TITLES);
+const story = (slug: string): InternalLink => ({ href: `/stories/${slug}`, label: STORY_TITLES[slug] });
+const STORY_SERVICES: Record<string, string[]> = {
+  'ace-auto-sales': ['custom-development', 'ecommerce-web-development', 'search-engine-optimization-seo'],
+  'aroma-coffee': ['branding', 'logo-design', 'social-media-marketing-smm'],
+  'bunky-boutique': ['ecommerce-web-development', 'branding', 'mascot-logo'],
+  'couture-grooming': ['web-design', 'branding', 'video-editing'],
+  'inspire-nail-bar': ['web-design', 'social-media-marketing-smm', 'logo-design'],
+  'kicks-of-chicago': ['ecommerce-web-development', 'video-editing', 'ThreeDlogo'],
+  'northstar-properties': ['web-design', 'lead-generation', 'search-engine-optimization-seo'],
+  'push-gym': ['web-design', 'lead-generation', 'video-editing'],
+  'ram-roofing': ['web-design', 'lead-generation', 'search-engine-optimization-seo'],
+};
+export function relatedForStory(slug: string): { services: InternalLink[]; blogs: InternalLink[]; stories: InternalLink[]; questionnaire: InternalLink } {
+  const serviceSlugs = STORY_SERVICES[slug] ?? ['web-design', 'branding'];
+  return {
+    services: serviceSlugs.map(svc),
+    blogs: ['how-much-does-a-website-cost-small-business-2026', 'how-to-choose-a-web-design-agency', 'how-to-get-more-leads-from-your-website'].map(post),
+    stories: ring(STORY_SLUGS, slug, 3).map(story),
+    questionnaire: questionnaireForService(serviceSlugs[0]),
+  };
+}
+export const STORIES_RELATED = {
+  questionnaire: QUESTIONNAIRE_LINK,
+  services: ['web-design', 'branding', 'logo-design', 'mascot-logo', 'ThreeDlogo', 'video-editing', 'ebook-services', 'ecommerce-web-development'].map(svc),
+  blogs: ['how-much-does-a-website-cost-small-business-2026', 'how-to-choose-a-web-design-agency', 'how-to-get-more-leads-from-your-website'].map(post),
+  stories: STORY_SLUGS.slice(0, 3).map(story),
+};
+function storiesForService(slug: string): InternalLink[] {
+  const start = [...slug].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % STORY_SLUGS.length;
+  return [0, 3, 6].map((step) => story(STORY_SLUGS[(start + step) % STORY_SLUGS.length]));
+}
+
 export const PRICING_RELATED = {
   questionnaire: QUESTIONNAIRE_LINK,
-  services: ['web-design', 'website-redesign', 'landing-page-design', 'ecommerce-web-development', 'search-engine-optimization-seo', 'ai-chatbot-development'].map(svc),
+  services: ['web-design', 'website-redesign', 'landing-page-design', 'ecommerce-web-development', 'search-engine-optimization-seo', 'ai-chatbot-development', 'logo-design', 'mascot-logo', 'ThreeDlogo', 'video-editing', 'ebook-services'].map(svc),
+  stories: ['aroma-coffee', 'bunky-boutique', 'ram-roofing'].map(story),
   blogs: ['how-much-does-a-website-cost-small-business-2026', 'how-much-does-a-website-cost-2027', 'website-redesign-cost-small-business-2026', 'how-much-does-an-ecommerce-website-cost-2026'].map(post),
 };
 export const CONTACT_RELATED = {
   questionnaire: QUESTIONNAIRE_LINK,
-  services: ['web-design', 'branding', 'search-engine-optimization-seo', 'ecommerce-web-development', 'lead-generation', 'mobile-app-development'].map(svc),
+  services: ['web-design', 'branding', 'search-engine-optimization-seo', 'ecommerce-web-development', 'lead-generation', 'mobile-app-development', 'mascot-logo', 'ThreeDlogo', 'video-editing', 'ebook-services'].map(svc),
+  stories: ['push-gym', 'inspire-nail-bar', 'northstar-properties'].map(story),
   blogs: ['how-to-choose-a-web-design-agency', 'how-much-does-a-website-cost-small-business-2026', 'how-long-does-it-take-to-build-a-website'].map(post),
 };
 
