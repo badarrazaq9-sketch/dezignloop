@@ -5,6 +5,7 @@ import './globals.css';
 import LeadPopup from '@/components/LeadPopup';
 import ChatWidget from '@/components/ChatWidget';
 import ScrollProgressWheel from '@/components/ScrollProgressWheel';
+import ClickHook from '@/components/ClickHook';
 import Script from 'next/script';
 
 // === OPTIMIZED FONT LOADING ===
@@ -310,6 +311,7 @@ export default function RootLayout({
         <LeadPopup />
         <ChatWidget />
         <ScrollProgressWheel />
+        <ClickHook />
         {children}
         {/* Google Analytics 4 */}
         <Script
