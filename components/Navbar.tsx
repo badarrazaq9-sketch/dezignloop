@@ -54,7 +54,7 @@ export default function Navbar() {
 
   return (
     <nav className={`fixed top-4 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'py-2' : 'py-4'}`}>
-      <div className={`flex items-center justify-between w-full max-w-6xl px-6 py-2.5 rounded-full border transition-all duration-500 mx-auto ${scrolled ? 'glass-nav border-white/50 dark:border-white/10 dark:bg-slate-900/80 shadow-xl shadow-slate-200/40 dark:shadow-black/40 scale-95' : 'bg-transparent border-transparent'}`}>
+      <div className={`flex items-center justify-between w-full max-w-6xl px-6 py-2.5 rounded-full border transition-all duration-500 mx-auto ${scrolled ? 'glass-nav border-white/50 dark:border-white/10 dark:bg-slate-900/95 shadow-xl shadow-slate-200/40 dark:shadow-black/40 scale-95' : 'bg-transparent border-transparent'}`}>
         
         <Link
           href="/"
