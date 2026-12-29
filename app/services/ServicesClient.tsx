@@ -24,6 +24,8 @@ import {
   TrendingUp,
   MousePointerClick,
   RefreshCw,
+  Building2,
+  Database,
 } from 'lucide-react';
 import BookingSection from '@/components/BookingForm';
 import TestimonialsSection from '@/components/TestimonialsSection';
@@ -220,6 +222,24 @@ const services: Service[] = [
     whoFor: ['Advertisers', 'Service Providers', 'Small Businesses'],
     icon: MousePointerClick,
     slug: 'landing-page-design',
+  },
+  {
+    title: 'Enterprise Software Development',
+    tagline: 'Custom systems for growing teams',
+    description:
+      'Custom software, CRM and ERP systems, SaaS, portals, dashboards and integrations, scoped and quoted for your exact requirements.',
+    whoFor: ['Growing Companies', 'Enterprise Teams', 'Operations Teams'],
+    icon: Building2,
+    slug: 'enterprise-software-development',
+  },
+  {
+    title: 'Custom CRM Development',
+    tagline: 'A CRM around your sales process',
+    description:
+      'Pipelines, contacts, tasks, dashboards, permissions and integrations built around how your team actually sells.',
+    whoFor: ['Growing Companies', 'Enterprise Teams', 'Sales Teams'],
+    icon: Database,
+    slug: 'custom-crm-development',
   },
   {
     title: 'Website Redesign',

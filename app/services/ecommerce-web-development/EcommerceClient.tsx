@@ -86,7 +86,7 @@ const service = {
 
   whoNotFor: [
     'Businesses seeking the lowest-cost generic templates',
-    'Large corporations requiring enterprise-level custom code',
+    'Sellers who want to skip payment, shipping and tax setup entirely',
     'Sellers not prepared to invest in product photos and descriptions',
     'Those expecting massive sales without marketing efforts',
   ],

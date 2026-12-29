@@ -1,10 +1,12 @@
 # DezignLoop
 
-> DezignLoop provides web design, branding, logo design, e-commerce development, lead generation, SEO, AI chatbot development, answer engine optimization, Shopify conversion rate optimization, landing page design, website redesign, social media marketing, mobile app development, custom development, video editing and ebook services.
+> DezignLoop provides web design, branding, logo design, e-commerce development, lead generation, SEO, AI chatbot development, answer engine optimization, Shopify conversion rate optimization, landing page design, website redesign, social media marketing, mobile app development, custom development, enterprise software development, custom CRM development, video editing and ebook services.
 
 ## Key pages
 - [Home](https://www.dezignloop.com/)
 - [Services](https://www.dezignloop.com/services)
+- [Enterprise Software Development](https://www.dezignloop.com/services/enterprise-software-development)
+- [Custom CRM Development](https://www.dezignloop.com/services/custom-crm-development)
 - [Portfolio](https://www.dezignloop.com/portfolio)
 - [Pricing](https://www.dezignloop.com/pricing)
 - [Blog](https://www.dezignloop.com/blog)

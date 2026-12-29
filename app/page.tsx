@@ -3,16 +3,16 @@ import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 
 export const metadata: Metadata = {
-  title: 'Web Design for Small Businesses in the USA & UK | DezignLoop',
+  title: 'Websites, Brands and Digital Systems | DezignLoop',
   description:
-    'Websites that bring enquiries: web design, branding, SEO and apps for small businesses in the USA and UK. Fixed quote before we start. Book a free strategy call.',
+    'Websites, brands and digital systems for small businesses, growing companies and enterprise teams in the USA and UK. Launch fast with a fixed-price website or build a custom platform with a dedicated product team.',
   alternates: {
     canonical: 'https://www.dezignloop.com',
   },
   openGraph: {
-    title: 'Web Design for Small Businesses in the USA & UK | DezignLoop',
+    title: 'Websites, Brands and Digital Systems | DezignLoop',
     description:
-      'Websites that bring enquiries: web design, branding, SEO and apps for small businesses in the USA and UK. Fixed quote before we start. Book a free strategy call.',
+      'Websites, brands and digital systems for small businesses, growing companies and enterprise teams in the USA and UK. Launch fast with a fixed-price website or build a custom platform with a dedicated product team.',
     url: 'https://www.dezignloop.com',
     siteName: 'DezignLoop',
     images: [
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
         url: '/og-home.jpg',
         width: 1200,
         height: 630,
-        alt: 'DezignLoop – Small Business Digital Agency',
+        alt: 'DezignLoop – Websites, Brands and Digital Systems',
       },
     ],
     locale: 'en_US',
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'DezignLoop | Small Business Web & Growth Agency',
+    title: 'DezignLoop | Websites, Brands and Digital Systems',
     description:
-      'Professional digital solutions for small businesses: websites, branding, SEO, apps & marketing. Get online and grow fast.',
+      'Websites, brands and digital systems for small businesses, growing companies and enterprise teams. Fixed packages or a custom platform with a dedicated product team.',
     images: ['/og-home.jpg'],
     creator: '@dezignloop',
   },
@@ -43,14 +43,14 @@ const homePageSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/#webpage",  // ← FIXED: was missing / before #
       "url": "https://www.dezignloop.com",
-      "name": "Web Design for Small Businesses in the USA & UK | DezignLoop",
+      "name": "Websites, Brands and Digital Systems | DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Websites that bring enquiries: web design, branding, SEO and apps for small businesses in the USA and UK. Fixed quote before we start. Book a free strategy call.",
+      "description": "Websites, brands and digital systems for small businesses, growing companies and enterprise teams in the USA and UK. Launch fast with a fixed-price website or build a custom platform with a dedicated product team.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -121,6 +121,30 @@ const homePageSchema = {
             "@type": "Service",
             "name": "E-commerce Development",
             "url": "https://www.dezignloop.com/services/ecommerce-web-development",
+            "provider": {
+              "@id": "https://www.dezignloop.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Service",
+            "name": "Enterprise Software Development",
+            "url": "https://www.dezignloop.com/services/enterprise-software-development",
+            "provider": {
+              "@id": "https://www.dezignloop.com/#organization"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "Service",
+            "name": "Custom CRM Development",
+            "url": "https://www.dezignloop.com/services/custom-crm-development",
             "provider": {
               "@id": "https://www.dezignloop.com/#organization"
             }
