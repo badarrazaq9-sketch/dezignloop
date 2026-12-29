@@ -5,20 +5,20 @@ import ServicesClient from './ServicesClient';
 export const metadata: Metadata = {
   title: 'Web Design, AI Chatbot, SEO & App Services | DezignLoop',
   description:
-    'Web design, ecommerce, AI chatbots, AEO, Shopify CRO, SEO and apps for USA and UK businesses. See fixed packages or request a custom quote today.',
+    'Web design, ecommerce, AI chatbots, SEO, apps, enterprise software and custom CRM for USA and UK businesses. See fixed packages or request a custom quote today.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services',
   },
   openGraph: {
     title: 'Our Services – DezignLoop',
-    description: 'Web design, SEO, apps, branding, and marketing services for small businesses.',
+    description: 'Web design, branding and online stores for small businesses, plus custom software, CRM, SaaS, portals and integrations for growing and enterprise teams.',
     url: 'https://www.dezignloop.com/services',
     images: [
       {
         url: '/og-services.jpg',
         width: 1200,
         height: 630,
-        alt: 'DezignLoop Digital Services for Small Businesses',
+        alt: 'DezignLoop Digital Services',
       },
     ],
   },
@@ -41,7 +41,7 @@ const servicesSchema = {
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Custom software development, web design, branding, e-commerce, apps, SEO, AI chatbots, AEO/GEO, Shopify CRO, landing pages, website redesign and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results.",
+      "description": "Web design, branding and e-commerce for small businesses, plus enterprise software development and custom CRM development for growing companies and enterprise teams in the US and UK.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -232,6 +232,28 @@ const servicesSchema = {
             "name": "Website Redesign",
             "description": "Modern, mobile-first website redesigns that protect existing SEO and content.",
             "url": "https://www.dezignloop.com/services/website-redesign",
+            "provider": { "@id": "https://www.dezignloop.com/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Service",
+            "name": "Enterprise Software Development",
+            "description": "Custom software, CRM and ERP systems, SaaS, portals, dashboards and integrations for growing companies and enterprise teams. Custom quote after discovery.",
+            "url": "https://www.dezignloop.com/services/enterprise-software-development",
+            "provider": { "@id": "https://www.dezignloop.com/#organization" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Service",
+            "name": "Custom CRM Development",
+            "description": "Custom CRM systems with pipelines, contacts, tasks, dashboards, permissions and integrations built around your sales process. Custom quote after discovery.",
+            "url": "https://www.dezignloop.com/services/custom-crm-development",
             "provider": { "@id": "https://www.dezignloop.com/#organization" }
           }
         }

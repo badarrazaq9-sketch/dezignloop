@@ -58,7 +58,7 @@ backgroundPosition: 'center',
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
           </span>
-          <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">Digital Growth Partner for Small Businesses</span>
+          <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">For Small Businesses, Growing Companies and Enterprise Teams</span>
         </motion.div>
 
         {/* Heading */}
@@ -79,8 +79,7 @@ backgroundPosition: 'center',
   transition={{ delay: 0.2, duration: 0.6 }}
   className="text-lg md:text-xl text-slate-500 dark:text-slate-400 max-w-3xl mx-auto mb-12"
 >
-  Dezignloop builds clean brands, high performing websites, and marketing systems
-  for businesses that want real visibility, real leads, and steady growth.
+  Launch fast with a fixed-price website or build a custom platform with a dedicated product team.
 </motion.p>
 
 {/* CTA */}

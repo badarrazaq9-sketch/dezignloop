@@ -21,6 +21,7 @@ import WhyChooseUs from '@/components/WhyChooseUs';
 import PortfolioSection from '@/components/PortfolioSection';
 import Comparison from '@/components/Comparision';
 import RelatedLinks from '@/components/RelatedLinks';
+import TwoLanesSection from '@/components/TwoLanesSection';
 
 // Smooth scroll helper
 const smoothScroll = (id: string) => {
@@ -94,6 +95,9 @@ const HomePageContent = () => {
       {/* Hero Section */}
       <HeroSection />
 
+      {/* Two lanes: small businesses / growing and enterprise teams */}
+      <TwoLanesSection />
+
       {/* Trust Section */}
       <TrustedLogos />
 
@@ -152,6 +156,8 @@ const HomePageContent = () => {
           { href: '/services/answer-engine-optimization-aeo-geo', label: 'AEO and GEO AI search visibility' },
           { href: '/services/shopify-conversion-rate-optimization', label: 'Shopify conversion rate optimization' },
           { href: '/services/website-redesign', label: 'Website redesign' },
+          { href: '/services/enterprise-software-development', label: 'Enterprise software development' },
+          { href: '/services/custom-crm-development', label: 'Custom CRM development' },
         ]}
         blogs={[
           { href: '/blog/how-much-does-a-website-cost-2027', label: 'How much does a website cost in 2027' },

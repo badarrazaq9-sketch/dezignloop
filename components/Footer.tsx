@@ -178,6 +178,22 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/services/enterprise-software-development"
+                  className="hover:text-primary transition-colors"
+                >
+                  Enterprise Software
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/services/custom-crm-development"
+                  className="hover:text-primary transition-colors"
+                >
+                  Custom CRM Development
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/services/mascot-logo"
                   className="hover:text-primary transition-colors"
                 >

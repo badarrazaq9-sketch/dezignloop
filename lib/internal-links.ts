@@ -19,6 +19,8 @@ export const SERVICE_TITLES: Record<string, string> = {
   "video-editing": "Video Editing",
   "mobile-app-development": "Mobile App Development",
   "custom-development": "Custom Development",
+  "enterprise-software-development": "Enterprise Software Development",
+  "custom-crm-development": "Custom CRM Development",
   "ebook-services": "eBook Services"
 };
 export const BLOG_TITLES: Record<string, string> = {
@@ -237,6 +239,8 @@ const QUESTIONNAIRE_SLUGS: Record<string, string> = {
   'video-editing': 'something-else',
   'mobile-app-development': 'app-development',
   'custom-development': 'custom-software',
+  'enterprise-software-development': 'custom-software',
+  'custom-crm-development': 'custom-software',
   'ebook-services': 'something-else',
 };
 export const questionnaireForService = (slug: string): InternalLink => ({
@@ -331,6 +335,8 @@ const SERVICE_BLOGS: Record<string, string[]> = {
   'video-editing': ['avatar-fire-and-ash-immersive-website-experience', 'avengers-doomsday-website-teamwork-lessons', 'harry-potter-lessons-for-your-business-website'],
   'mobile-app-development': ['how-to-add-online-booking-to-your-website', 'how-long-does-it-take-to-build-a-website', 'website-accessibility-checklist-small-business'],
   'custom-development': ['how-long-does-it-take-to-build-a-website', 'ai-website-builder-vs-hiring-a-web-designer', 'how-to-improve-website-speed-small-business'],
+  'enterprise-software-development': ['how-long-does-it-take-to-build-a-website', 'how-to-add-online-booking-to-your-website', 'how-to-choose-a-web-design-agency'],
+  'custom-crm-development': ['how-to-get-more-leads-from-your-website', 'how-to-add-online-booking-to-your-website', 'how-to-choose-a-web-design-agency'],
   'ebook-services': ['how-to-write-website-content-small-business', 'the-odyssey-lessons-for-building-a-website', 'harry-potter-lessons-for-your-business-website'],
 };
 const SERVICE_RELATED: Record<string, string[]> = {
@@ -350,7 +356,9 @@ const SERVICE_RELATED: Record<string, string[]> = {
   'social-media-marketing-smm': ['video-editing', 'lead-generation', 'branding'],
   'video-editing': ['social-media-marketing-smm', 'branding', 'ThreeDlogo'],
   'mobile-app-development': ['custom-development', 'web-design', 'ai-chatbot-development'],
-  'custom-development': ['mobile-app-development', 'ai-chatbot-development', 'ecommerce-web-development'],
+  'custom-development': ['enterprise-software-development', 'custom-crm-development', 'mobile-app-development'],
+  'enterprise-software-development': ['custom-crm-development', 'custom-development', 'mobile-app-development'],
+  'custom-crm-development': ['enterprise-software-development', 'custom-development', 'lead-generation'],
   'ebook-services': ['branding', 'social-media-marketing-smm', 'web-design'],
 };
 
