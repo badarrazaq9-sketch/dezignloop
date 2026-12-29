@@ -5,7 +5,7 @@ import LeadGenerationClient from './LeadGenerationClient';
 export const metadata: Metadata = {
   title: 'Lead Generation Services for Small Businesses',
   description:
-    'Targeted campaigns that deliver qualified leads ready to buy. High-quality traffic, conversion-focused strategies for B2B companies and service providers.',
+    'Lead generation campaigns for B2B and local service companies, built around one clear offer, landing page and follow-up path. Get a quote.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services/lead-generation',
   },
@@ -41,7 +41,7 @@ const leadGenSchema = {
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Targeted campaigns that deliver qualified leads ready to buy. High-quality traffic, conversion-focused strategies for B2B companies and service providers.",
+      "description": "Lead generation campaigns for B2B and local service companies, built around one clear offer, landing page and follow-up path. Get a quote.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -76,7 +76,7 @@ const leadGenSchema = {
         "@type": "Country",
         "name": "United States"
       },
-      "description": "Targeted campaigns that deliver qualified leads ready to buy. High-quality traffic, conversion-focused strategies for B2B companies and service providers.",
+      "description": "Lead generation campaigns for B2B and local service companies, built around one clear offer, landing page and follow-up path. Get a quote.",
       "offers": {
         "@type": "Offer",
         "price": "0",

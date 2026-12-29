@@ -3,9 +3,9 @@ import SeoClient from './SeoClient';
 
 
 export const metadata: Metadata = {
-  title: 'Local SEO Services for Small Businesses',
+  title: 'Local SEO Services for Small Businesses | DezignLoop',
   description:
-    'Rank higher on Google and attract more local customers. Google Business optimization, citations, reviews & keyword strategy. Visible results in weeks.',
+    'Local SEO for small businesses: Google Business Profile, citations, reviews and keyword pages that help nearby customers find and call you.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services/search-engine-optimization-seo',
   },
@@ -34,14 +34,14 @@ const seoSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/services/search-engine-optimization-seo/#webpage",
       "url": "https://www.dezignloop.com/services/search-engine-optimization-seo",
-      "name": "Local SEO Services for Small Businesses – DezignLoop",
+      "name": "Local SEO Services for Small Businesses | DezignLoop – DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Rank higher on Google and attract more local customers. Google Business optimization, citations, reviews & keyword strategy. Visible results in weeks.",
+      "description": "Local SEO for small businesses: Google Business Profile, citations, reviews and keyword pages that help nearby customers find and call you.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -76,7 +76,7 @@ const seoSchema = {
         "@type": "Country",
         "name": "United States"
       },
-      "description": "Rank higher on Google and attract more local customers. Google Business optimization, citations, reviews & keyword strategy. Visible results in weeks.",
+      "description": "Local SEO for small businesses: Google Business Profile, citations, reviews and keyword pages that help nearby customers find and call you.",
       "offers": {
         "@type": "Offer",
         "price": "0",

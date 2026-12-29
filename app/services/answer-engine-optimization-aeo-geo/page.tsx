@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForService } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'AEO and GEO AI Search Visibility Services | DezignLoop',
-  description: 'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) for small businesses in the US and UK. Help AI search tools understand and cite your business. Get a quote.',
+  title: 'AEO Service: Get Cited by ChatGPT & AI Search',
+  description: 'Answer engine optimization for USA and UK businesses: clear service, pricing and proof pages so ChatGPT and AI search can understand and cite you.',
   alternates: { canonical: 'https://www.dezignloop.com/services/answer-engine-optimization-aeo-geo' },
   openGraph: {
-    title: 'AEO and GEO AI Search Visibility Services | DezignLoop',
-    description: 'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) for small businesses in the US and UK. Help AI search tools understand and cite your business. Get a quote.',
+    title: 'AEO Service: Get Cited by ChatGPT & AI Search',
+    description: 'Answer engine optimization for USA and UK businesses: clear service, pricing and proof pages so ChatGPT and AI search can understand and cite you.',
     url: 'https://www.dezignloop.com/services/answer-engine-optimization-aeo-geo',
   },
 };
@@ -24,17 +24,17 @@ const schema = {
       '@type': 'WebPage',
       '@id': 'https://www.dezignloop.com/services/answer-engine-optimization-aeo-geo/#webpage',
       url: 'https://www.dezignloop.com/services/answer-engine-optimization-aeo-geo',
-      name: 'AEO and GEO AI Search Visibility Services | DezignLoop',
+      name: 'AEO Service: Get Cited by ChatGPT & AI Search',
       isPartOf: { '@id': 'https://www.dezignloop.com/#website' },
       about: { '@id': 'https://www.dezignloop.com/#organization' },
-      description: 'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) for small businesses in the US and UK. Help AI search tools understand and cite your business. Get a quote.',
+      description: 'Answer engine optimization for USA and UK businesses: clear service, pricing and proof pages so ChatGPT and AI search can understand and cite you.',
     },
     {
       '@type': 'Service',
       serviceType: 'AEO / GEO AI Search Visibility',
       provider: { '@id': 'https://www.dezignloop.com/#organization' },
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'United Kingdom' }],
-      description: 'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) for small businesses in the US and UK. Help AI search tools understand and cite your business. Get a quote.',
+      description: 'Answer engine optimization for USA and UK businesses: clear service, pricing and proof pages so ChatGPT and AI search can understand and cite you.',
     },
   ],
 };

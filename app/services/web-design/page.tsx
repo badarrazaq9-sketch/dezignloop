@@ -3,15 +3,15 @@ import WebDesignClient from './WebDesignClient';
 
 
 export const metadata: Metadata = {
-  title: 'Web Design for Small Businesses — From $999',
+  title: 'Web Design for Small Businesses | Fixed Packages',
   description:
-    'Fast, mobile-friendly websites designed to turn visitors into customers. SEO-ready builds with packages from $999 — see examples and get a free quote.',
+    'Fast, mobile-friendly small business websites built to bring enquiries. Compare fixed packages, see what is included and get a free quote.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services/web-design',
   },
   openGraph: {
     title: 'Web Design Services – DezignLoop',
-    description: 'Custom, fast-loading, mobile-friendly websites for small businesses starting from $999.',
+    description: 'Custom, fast-loading, mobile-friendly websites for small businesses with fixed packages and a free quote.',
     url: 'https://www.dezignloop.com/services/web-design',
     images: [
       {
@@ -41,7 +41,7 @@ const webDesignSchema = {
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Fast, mobile-friendly websites designed to turn visitors into customers. SEO-ready builds with packages from $999 — see examples and get a free quote.",
+      "description": "Fast, mobile-friendly small business websites built to bring enquiries. Compare fixed packages, see what is included and get a free quote.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [

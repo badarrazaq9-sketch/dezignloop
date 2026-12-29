@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import PricingClient from './PricingClient';
 
 export const metadata: Metadata = {
-  title: 'Website & Software Pricing | DezignLoop',
+  title: 'Website Design Pricing & Packages | DezignLoop',
   description:
-    'Transparent, no-hidden-fee pricing for web design, branding, SEO, mobile apps, social media marketing & more. Packages starting from $349 – built for small business budgets and real growth.',
+    'See fixed website, logo, SEO and app packages for USA and UK small businesses. Compare what is included, then get a straight quote before we start.',
   alternates: {
     canonical: 'https://www.dezignloop.com/pricing',
   },
@@ -37,7 +37,7 @@ const pricingSchema = {
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Transparent pricing for web design, branding, SEO, mobile apps, and social media marketing. Packages starting from $349 for small businesses.",
+      "description": "Transparent pricing for web design, branding, SEO, mobile apps, and social media marketing. Fixed packages for small businesses, with a straight quote before work starts.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [

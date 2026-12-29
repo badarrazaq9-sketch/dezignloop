@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForService } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Shopify Conversion Rate Optimization (CRO) Services | DezignLoop',
-  description: 'Shopify conversion rate optimization for US and UK stores. We audit your product pages, cart and checkout journey, then fix the friction stopping shoppers from buying. Get a quote.',
+  title: 'Shopify CRO Agency: Turn More Visitors Into Buyers',
+  description: 'Shopify CRO for USA and UK stores: audit product pages, cart and checkout, fix what stops shoppers buying, and measure the change. Get a quote.',
   alternates: { canonical: 'https://www.dezignloop.com/services/shopify-conversion-rate-optimization' },
   openGraph: {
-    title: 'Shopify Conversion Rate Optimization (CRO) Services | DezignLoop',
-    description: 'Shopify conversion rate optimization for US and UK stores. We audit your product pages, cart and checkout journey, then fix the friction stopping shoppers from buying. Get a quote.',
+    title: 'Shopify CRO Agency: Turn More Visitors Into Buyers',
+    description: 'Shopify CRO for USA and UK stores: audit product pages, cart and checkout, fix what stops shoppers buying, and measure the change. Get a quote.',
     url: 'https://www.dezignloop.com/services/shopify-conversion-rate-optimization',
   },
 };
@@ -24,17 +24,17 @@ const schema = {
       '@type': 'WebPage',
       '@id': 'https://www.dezignloop.com/services/shopify-conversion-rate-optimization/#webpage',
       url: 'https://www.dezignloop.com/services/shopify-conversion-rate-optimization',
-      name: 'Shopify Conversion Rate Optimization (CRO) Services | DezignLoop',
+      name: 'Shopify CRO Agency: Turn More Visitors Into Buyers',
       isPartOf: { '@id': 'https://www.dezignloop.com/#website' },
       about: { '@id': 'https://www.dezignloop.com/#organization' },
-      description: 'Shopify conversion rate optimization for US and UK stores. We audit your product pages, cart and checkout journey, then fix the friction stopping shoppers from buying. Get a quote.',
+      description: 'Shopify CRO for USA and UK stores: audit product pages, cart and checkout, fix what stops shoppers buying, and measure the change. Get a quote.',
     },
     {
       '@type': 'Service',
       serviceType: 'Shopify CRO Services',
       provider: { '@id': 'https://www.dezignloop.com/#organization' },
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'United Kingdom' }],
-      description: 'Shopify conversion rate optimization for US and UK stores. We audit your product pages, cart and checkout journey, then fix the friction stopping shoppers from buying. Get a quote.',
+      description: 'Shopify CRO for USA and UK stores: audit product pages, cart and checkout, fix what stops shoppers buying, and measure the change. Get a quote.',
     },
     {
       '@type': 'FAQPage',

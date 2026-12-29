@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForBlog } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: "AI Chatbot for Small Business Cost in 2027: $19 to $6,000, Explained",
+  title: "AI Chatbot Cost for Small Business 2027: $19-$6,000",
   description: "AI chatbot for small business cost in 2027 explained for USA and UK owners: SaaS from $19 a month, agency set-up ranges, hidden fees, and how to choose.",
   keywords: ["ai chatbot for small business cost"],
   alternates: { canonical: "https://www.dezignloop.com/blog/ai-chatbot-for-small-business-cost-2027" },
   openGraph: {
-    title: "AI Chatbot for Small Business Cost in 2027: $19 to $6,000, Explained",
+    title: "AI Chatbot Cost for Small Business 2027: $19-$6,000",
     description: "AI chatbot for small business cost in 2027 explained for USA and UK owners: SaaS from $19 a month, agency set-up ranges, hidden fees, and how to choose.",
     url: "https://www.dezignloop.com/blog/ai-chatbot-for-small-business-cost-2027",
     siteName: 'DezignLoop',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "AI Chatbot for Small Business Cost in 2027: $19 to $6,000, Explained",
+    title: "AI Chatbot Cost for Small Business 2027: $19-$6,000",
     description: "AI chatbot for small business cost in 2027 explained for USA and UK owners: SaaS from $19 a month, agency set-up ranges, hidden fees, and how to choose.",
     images: ['https://www.dezignloop.com/icon-512x512.png'],
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "AI Chatbot for Small Business Cost in 2027: $19 to $6,000, Explained",
+  "headline": "AI Chatbot Cost for Small Business 2027: $19-$6,000",
   "description": "AI chatbot for small business cost in 2027 explained for USA and UK owners: SaaS from $19 a month, agency set-up ranges, hidden fees, and how to choose.",
   "url": "https://www.dezignloop.com/blog/ai-chatbot-for-small-business-cost-2027",
   "image": "https://www.dezignloop.com/icon-512x512.png",
@@ -45,7 +45,7 @@ const articleSchema = {
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.dezignloop.com/blog/ai-chatbot-for-small-business-cost-2027" }
 };
 
-const articleHtml: string = `<h1>AI Chatbot for Small Business Cost in 2027: $19 to $6,000, Explained</h1>
+const articleHtml: string = `<h1>AI Chatbot Cost for Small Business 2027: $19-$6,000</h1>
 <p>The AI chatbot for small business cost question has no single answer in 2027, because you are not buying one product. You might be renting software, paying someone to configure it around your services, or paying for every conversation it handles. Those three models can differ by hundreds of dollars a month for the same small website. This guide separates the market ranges, names the traps that make a cheap plan expensive, and helps USA and UK owners decide what level of help they actually need before requesting a quote.</p>
 <h2>What the market charged in December 2026</h2>
 <p>December 2026 vendor-price checks found small-business SaaS chatbot plans commonly listed at $19 to $89 a month, with set-up ranging from $0 to $2,000 depending on onboarding, integrations and training. Those are market ranges from vendor pricing pages checked in December 2026, not DezignLoop prices. At the low end, you usually get a website widget, a basic knowledge base, limited conversations and standard branding. Higher tiers add more seats for your team, stronger AI models, lead capture, booking links, e-commerce answers and reporting.</p>
@@ -88,7 +88,7 @@ export default function BlogArticle() {
               Guides
             </span>
             <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              AI Chatbot for Small Business Cost in 2027: $19 to $6,000, Explained
+              AI Chatbot Cost for Small Business 2027: $19-$6,000
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               AI chatbot for small business cost in 2027 explained for USA and UK owners: SaaS from $19 a month, agency set-up ranges, hidden fees, and how to choose.
