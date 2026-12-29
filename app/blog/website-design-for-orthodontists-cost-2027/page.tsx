@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForBlog } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: "Website Design for Orthodontists: Costs and Must-Haves for 2027",
+  title: "Website Design for Orthodontists: 2027 Costs",
   description: "Website design for orthodontists in 2027: realistic build and monthly costs, consultation booking, financing pages and privacy-safe forms explained.",
   keywords: ["website design for orthodontists"],
   alternates: { canonical: "https://www.dezignloop.com/blog/website-design-for-orthodontists-cost-2027" },
   openGraph: {
-    title: "Website Design for Orthodontists: Costs and Must-Haves for 2027",
+    title: "Website Design for Orthodontists: 2027 Costs",
     description: "Website design for orthodontists in 2027: realistic build and monthly costs, consultation booking, financing pages and privacy-safe forms explained.",
     url: "https://www.dezignloop.com/blog/website-design-for-orthodontists-cost-2027",
     siteName: 'DezignLoop',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Website Design for Orthodontists: Costs and Must-Haves for 2027",
+    title: "Website Design for Orthodontists: 2027 Costs",
     description: "Website design for orthodontists in 2027: realistic build and monthly costs, consultation booking, financing pages and privacy-safe forms explained.",
     images: ['https://www.dezignloop.com/icon-512x512.png'],
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Website Design for Orthodontists: Costs and Must-Haves for 2027",
+  "headline": "Website Design for Orthodontists: 2027 Costs",
   "description": "Website design for orthodontists in 2027: realistic build and monthly costs, consultation booking, financing pages and privacy-safe forms explained.",
   "url": "https://www.dezignloop.com/blog/website-design-for-orthodontists-cost-2027",
   "image": "https://www.dezignloop.com/icon-512x512.png",
@@ -45,7 +45,7 @@ const articleSchema = {
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.dezignloop.com/blog/website-design-for-orthodontists-cost-2027" }
 };
 
-const articleHtml: string = `<h1>Website Design for Orthodontists: Costs and Must-Haves for 2027</h1>
+const articleHtml: string = `<h1>Website Design for Orthodontists: 2027 Costs</h1>
 <p>Good website design for orthodontists does one job above all others: it turns a parent or adult patient who is comparing practices into a booked consultation. That means clear treatment pages, honest guidance on cost and financing, insurance information, convincing before-and-after examples used with consent, and a booking route that works in a few taps on a phone. This guide explains what practices in the USA and UK should expect to pay in 2027, what should be included, and where cheaper quotes can quietly become expensive.</p>
 <h2>What website design for orthodontists actually costs</h2>
 <p>Published prices vary widely, so it helps to look at what agencies themselves print. Khanwork reported on 21 October 2026 that it had read 123 US practice websites and found printed offers of $1,999 to $3,999 for the build, plus $0 to $375 per month, while noting that bundled packages could cost far more.</p>
@@ -87,7 +87,7 @@ export default function BlogArticle() {
               Guides
             </span>
             <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Website Design for Orthodontists: Costs and Must-Haves for 2027
+              Website Design for Orthodontists: 2027 Costs
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Website design for orthodontists in 2027: realistic build and monthly costs, consultation booking, financing pages and privacy-safe forms explained.

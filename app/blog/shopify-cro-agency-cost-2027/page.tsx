@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForBlog } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: "Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget",
+  title: "Shopify CRO Agency Cost 2027: Real Budget Guide",
   description: "What does a Shopify CRO agency cost in 2027? See audit and retainer ranges, payback maths on profit, and how much traffic you need before testing pays.",
   keywords: ["shopify cro agency"],
   alternates: { canonical: "https://www.dezignloop.com/blog/shopify-cro-agency-cost-2027" },
   openGraph: {
-    title: "Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget",
+    title: "Shopify CRO Agency Cost 2027: Real Budget Guide",
     description: "What does a Shopify CRO agency cost in 2027? See audit and retainer ranges, payback maths on profit, and how much traffic you need before testing pays.",
     url: "https://www.dezignloop.com/blog/shopify-cro-agency-cost-2027",
     siteName: 'DezignLoop',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget",
+    title: "Shopify CRO Agency Cost 2027: Real Budget Guide",
     description: "What does a Shopify CRO agency cost in 2027? See audit and retainer ranges, payback maths on profit, and how much traffic you need before testing pays.",
     images: ['https://www.dezignloop.com/icon-512x512.png'],
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget",
+  "headline": "Shopify CRO Agency Cost 2027: Real Budget Guide",
   "description": "What does a Shopify CRO agency cost in 2027? See audit and retainer ranges, payback maths on profit, and how much traffic you need before testing pays.",
   "url": "https://www.dezignloop.com/blog/shopify-cro-agency-cost-2027",
   "image": "https://www.dezignloop.com/icon-512x512.png",
@@ -45,7 +45,7 @@ const articleSchema = {
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.dezignloop.com/blog/shopify-cro-agency-cost-2027" }
 };
 
-const articleHtml: string = `<h1>Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget</h1>
+const articleHtml: string = `<h1>Shopify CRO Agency Cost 2027: Real Budget Guide</h1>
 <p>Hiring a shopify cro agency in 2027 can cost far less than buying more traffic, but only if the maths works for your store. Conversion rate optimisation, or CRO, turns more of the visitors you already have into buyers. For a Shopify store in the USA or UK, that may mean clearer product pages, faster mobile checkout, better offers, stronger trust signals, or fixing small friction points that quietly stop people buying.</p>
 <p>Prices vary widely, and packages are not always comparable. A cheap audit is not the same as an ongoing testing programme. This guide explains ranges published in recent pricing guides, how to work out payback on profit rather than revenue, and how much traffic you need before split testing is worthwhile.</p>
 <h2>What a shopify cro agency usually charges</h2>
@@ -95,7 +95,7 @@ export default function BlogArticle() {
               Guides
             </span>
             <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget
+              Shopify CRO Agency Cost 2027: Real Budget Guide
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               What does a Shopify CRO agency cost in 2027? See audit and retainer ranges, payback maths on profit, and how much traffic you need before testing pays.

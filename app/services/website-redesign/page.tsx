@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForService } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Website Redesign Services for Small Businesses | DezignLoop',
-  description: 'Website redesign services for small businesses in the US and UK. A modern, fast, mobile-friendly site that keeps your SEO, content and rankings protected. Get a quote.',
+  title: 'Website Redesign for Small Businesses | DezignLoop',
+  description: 'Website redesign for USA and UK small businesses: faster, mobile-friendly and built for enquiries, with your SEO and content protected.',
   alternates: { canonical: 'https://www.dezignloop.com/services/website-redesign' },
   openGraph: {
-    title: 'Website Redesign Services for Small Businesses | DezignLoop',
-    description: 'Website redesign services for small businesses in the US and UK. A modern, fast, mobile-friendly site that keeps your SEO, content and rankings protected. Get a quote.',
+    title: 'Website Redesign for Small Businesses | DezignLoop',
+    description: 'Website redesign for USA and UK small businesses: faster, mobile-friendly and built for enquiries, with your SEO and content protected.',
     url: 'https://www.dezignloop.com/services/website-redesign',
   },
 };
@@ -24,17 +24,17 @@ const schema = {
       '@type': 'WebPage',
       '@id': 'https://www.dezignloop.com/services/website-redesign/#webpage',
       url: 'https://www.dezignloop.com/services/website-redesign',
-      name: 'Website Redesign Services for Small Businesses | DezignLoop',
+      name: 'Website Redesign for Small Businesses | DezignLoop',
       isPartOf: { '@id': 'https://www.dezignloop.com/#website' },
       about: { '@id': 'https://www.dezignloop.com/#organization' },
-      description: 'Website redesign services for small businesses in the US and UK. A modern, fast, mobile-friendly site that keeps your SEO, content and rankings protected. Get a quote.',
+      description: 'Website redesign for USA and UK small businesses: faster, mobile-friendly and built for enquiries, with your SEO and content protected.',
     },
     {
       '@type': 'Service',
       serviceType: 'Website Redesign Services',
       provider: { '@id': 'https://www.dezignloop.com/#organization' },
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'United Kingdom' }],
-      description: 'Website redesign services for small businesses in the US and UK. A modern, fast, mobile-friendly site that keeps your SEO, content and rankings protected. Get a quote.',
+      description: 'Website redesign for USA and UK small businesses: faster, mobile-friendly and built for enquiries, with your SEO and content protected.',
     },
     {
       '@type': 'FAQPage',

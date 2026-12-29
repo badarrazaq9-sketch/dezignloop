@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import ServicesClient from './ServicesClient';
 
 export const metadata: Metadata = {
-  title: 'Web Design, Software, Apps & SEO Services | DezignLoop',
+  title: 'Web Design, AI Chatbot, SEO & App Services | DezignLoop',
   description:
-    'Custom software development, web design, branding, e-commerce, apps, SEO, AI chatbots, AEO/GEO, Shopify CRO, landing pages, website redesign and marketing for small businesses in the US and UK — one expert team, transparent pricing, real results. Start today.',
+    'Web design, ecommerce, AI chatbots, AEO, Shopify CRO, SEO and apps for USA and UK businesses. See fixed packages or request a custom quote today.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services',
   },
@@ -34,7 +34,7 @@ const servicesSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/services/#webpage",
       "url": "https://www.dezignloop.com/services",
-      "name": "Web Design, Software, Apps & SEO Services | DezignLoop – DezignLoop",
+      "name": "Web Design, AI Chatbot, SEO & App Services | DezignLoop – DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },

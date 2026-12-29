@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import LogoDesignClient from './LogoDesignClient';
 
 export const metadata: Metadata = {
-  title: 'Logo Design Services for Small Businesses',
+  title: 'Logo Design for Small Businesses | DezignLoop',
   description:
-    'Professional logo design and brand identity packages for small businesses and startups. Fast turnaround, unlimited revisions, full ownership. Packages start from $125. Get your custom logo today.',
+    'Custom logo and brand identity design for small businesses and startups, with full ownership files. Packages from $125. Compare packages and get a straight quote.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services/logo-design',
   },
@@ -34,7 +34,7 @@ const logoDesignSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/services/logo-design/#webpage",
       "url": "https://www.dezignloop.com/services/logo-design",
-      "name": "Logo Design Services for Small Businesses – DezignLoop",
+      "name": "Logo Design for Small Businesses | DezignLoop – DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },

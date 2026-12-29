@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForBlog } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: "AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores",
+  title: "AI Chatbot for Ecommerce Cost 2027: Budget Guide",
   description: "What does an AI chatbot for ecommerce website cost in 2027? See SaaS and setup ranges, cart abandonment context, and what to keep human.",
   keywords: ["ai chatbot for ecommerce website"],
   alternates: { canonical: "https://www.dezignloop.com/blog/ai-chatbot-for-ecommerce-website-cost-2027" },
   openGraph: {
-    title: "AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores",
+    title: "AI Chatbot for Ecommerce Cost 2027: Budget Guide",
     description: "What does an AI chatbot for ecommerce website cost in 2027? See SaaS and setup ranges, cart abandonment context, and what to keep human.",
     url: "https://www.dezignloop.com/blog/ai-chatbot-for-ecommerce-website-cost-2027",
     siteName: 'DezignLoop',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores",
+    title: "AI Chatbot for Ecommerce Cost 2027: Budget Guide",
     description: "What does an AI chatbot for ecommerce website cost in 2027? See SaaS and setup ranges, cart abandonment context, and what to keep human.",
     images: ['https://www.dezignloop.com/icon-512x512.png'],
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores",
+  "headline": "AI Chatbot for Ecommerce Cost 2027: Budget Guide",
   "description": "What does an AI chatbot for ecommerce website cost in 2027? See SaaS and setup ranges, cart abandonment context, and what to keep human.",
   "url": "https://www.dezignloop.com/blog/ai-chatbot-for-ecommerce-website-cost-2027",
   "image": "https://www.dezignloop.com/icon-512x512.png",
@@ -45,7 +45,7 @@ const articleSchema = {
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.dezignloop.com/blog/ai-chatbot-for-ecommerce-website-cost-2027" }
 };
 
-const articleHtml: string = `<h1>AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores</h1>
+const articleHtml: string = `<h1>AI Chatbot for Ecommerce Cost 2027: Budget Guide</h1>
 <p>An ai chatbot for ecommerce website shoppers can answer product questions, check delivery information, suggest sizes, recover carts and hand over to a human when a question is sensitive. For USA and UK online stores in 2027, the question is not whether chatbots are fashionable. It is whether cost, setup effort and customer experience make commercial sense for your traffic and margins.</p>
 <p>Costs vary because “chatbot” can mean very different things. It might be a simple software-as-a-service widget trained on FAQs and product pages, or a custom assistant connected to stock, orders, customer accounts and your helpdesk. Those are not the same product, and should not be priced as if they were.</p>
 <h2>What an ai chatbot for ecommerce website costs</h2>
@@ -96,7 +96,7 @@ export default function BlogArticle() {
               Guides
             </span>
             <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores
+              AI Chatbot for Ecommerce Cost 2027: Budget Guide
             </h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               What does an AI chatbot for ecommerce website cost in 2027? See SaaS and setup ranges, cart abandonment context, and what to keep human.

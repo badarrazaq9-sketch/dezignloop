@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import CustomDevelopmentClient from './CustomDevelopmentClient';
 
 export const metadata: Metadata = {
-  title: 'Custom Software Development in Chicago, IL',
+  title: 'Custom Software, CRM & Dashboard Development',
   description:
-    'Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.',
+    'Custom software, CRM, ERP and dashboards for growing USA and UK companies. Packages from $2,999, fixed quote after a free discovery call.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services/custom-development',
   },
   openGraph: {
-    title: 'Custom Software Development in Chicago, IL – DezignLoop',
-    description: 'Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.',
+    title: 'Custom Software, CRM & Dashboard Development – DezignLoop',
+    description: 'Custom software, CRM, ERP and dashboards for growing USA and UK companies. Packages from $2,999, fixed quote after a free discovery call.',
     url: 'https://www.dezignloop.com/services/custom-development',
     images: [
       {
@@ -33,14 +33,14 @@ const customDevSchema = {
       "@type": "WebPage",
       "@id": "https://www.dezignloop.com/services/custom-development/#webpage",
       "url": "https://www.dezignloop.com/services/custom-development",
-      "name": "Custom Software Development in Chicago, IL – DezignLoop",
+      "name": "Custom Software, CRM & Dashboard Development – DezignLoop",
       "isPartOf": {
         "@id": "https://www.dezignloop.com/#website"
       },
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.",
+      "description": "Custom software, CRM, ERP and dashboards for growing USA and UK companies. Packages from $2,999, fixed quote after a free discovery call.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -89,7 +89,7 @@ const customDevSchema = {
           "name": "United Kingdom"
         }
       ],
-      "description": "Custom software, internal tools, CRMs and dashboards built for Chicago companies, serving clients across the US and UK. Packages from $2,999, delivered in 6 to 16 weeks with a fixed quote.",
+      "description": "Custom software, CRM, ERP and dashboards for growing USA and UK companies. Packages from $2,999, fixed quote after a free discovery call.",
       "offers": {
         "@type": "Offer",
         "price": "0",

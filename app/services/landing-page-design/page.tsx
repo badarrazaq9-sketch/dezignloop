@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForService } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'Landing Page Design Services for Small Businesses | DezignLoop',
-  description: 'Landing page design for ads, offers and campaigns in the US and UK. One clear offer, one clear call to action, built to turn clicks into enquiries and sales. Get a quote.',
+  title: 'Landing Page Design That Turns Clicks Into Enquiries',
+  description: 'Landing page design for ads and offers in the USA and UK. One clear offer, one call to action, built to turn clicks into enquiries and sales.',
   alternates: { canonical: 'https://www.dezignloop.com/services/landing-page-design' },
   openGraph: {
-    title: 'Landing Page Design Services for Small Businesses | DezignLoop',
-    description: 'Landing page design for ads, offers and campaigns in the US and UK. One clear offer, one clear call to action, built to turn clicks into enquiries and sales. Get a quote.',
+    title: 'Landing Page Design That Turns Clicks Into Enquiries',
+    description: 'Landing page design for ads and offers in the USA and UK. One clear offer, one call to action, built to turn clicks into enquiries and sales.',
     url: 'https://www.dezignloop.com/services/landing-page-design',
   },
 };
@@ -24,17 +24,17 @@ const schema = {
       '@type': 'WebPage',
       '@id': 'https://www.dezignloop.com/services/landing-page-design/#webpage',
       url: 'https://www.dezignloop.com/services/landing-page-design',
-      name: 'Landing Page Design Services for Small Businesses | DezignLoop',
+      name: 'Landing Page Design That Turns Clicks Into Enquiries',
       isPartOf: { '@id': 'https://www.dezignloop.com/#website' },
       about: { '@id': 'https://www.dezignloop.com/#organization' },
-      description: 'Landing page design for ads, offers and campaigns in the US and UK. One clear offer, one clear call to action, built to turn clicks into enquiries and sales. Get a quote.',
+      description: 'Landing page design for ads and offers in the USA and UK. One clear offer, one call to action, built to turn clicks into enquiries and sales.',
     },
     {
       '@type': 'Service',
       serviceType: 'Landing Page Design',
       provider: { '@id': 'https://www.dezignloop.com/#organization' },
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'United Kingdom' }],
-      description: 'Landing page design for ads, offers and campaigns in the US and UK. One clear offer, one clear call to action, built to turn clicks into enquiries and sales. Get a quote.',
+      description: 'Landing page design for ads and offers in the USA and UK. One clear offer, one call to action, built to turn clicks into enquiries and sales.',
     },
     {
       '@type': 'FAQPage',

@@ -7,12 +7,12 @@ import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForService } from '@/lib/internal-links';
 
 export const metadata: Metadata = {
-  title: 'AI Chatbot Development for Small Businesses | DezignLoop',
-  description: 'AI chatbot development for small business websites in the US and UK. Answer customer questions, capture leads and hand serious enquiries to your team. Get a quote.',
+  title: 'AI Chatbot for Small Business Websites | DezignLoop',
+  description: 'AI chatbot for your website: answer questions 24/7, capture name, email and phone, and hand serious enquiries to your team. Get a fixed quote.',
   alternates: { canonical: 'https://www.dezignloop.com/services/ai-chatbot-development' },
   openGraph: {
-    title: 'AI Chatbot Development for Small Businesses | DezignLoop',
-    description: 'AI chatbot development for small business websites in the US and UK. Answer customer questions, capture leads and hand serious enquiries to your team. Get a quote.',
+    title: 'AI Chatbot for Small Business Websites | DezignLoop',
+    description: 'AI chatbot for your website: answer questions 24/7, capture name, email and phone, and hand serious enquiries to your team. Get a fixed quote.',
     url: 'https://www.dezignloop.com/services/ai-chatbot-development',
   },
 };
@@ -24,17 +24,17 @@ const schema = {
       '@type': 'WebPage',
       '@id': 'https://www.dezignloop.com/services/ai-chatbot-development/#webpage',
       url: 'https://www.dezignloop.com/services/ai-chatbot-development',
-      name: 'AI Chatbot Development for Small Businesses | DezignLoop',
+      name: 'AI Chatbot for Small Business Websites | DezignLoop',
       isPartOf: { '@id': 'https://www.dezignloop.com/#website' },
       about: { '@id': 'https://www.dezignloop.com/#organization' },
-      description: 'AI chatbot development for small business websites in the US and UK. Answer customer questions, capture leads and hand serious enquiries to your team. Get a quote.',
+      description: 'AI chatbot for your website: answer questions 24/7, capture name, email and phone, and hand serious enquiries to your team. Get a fixed quote.',
     },
     {
       '@type': 'Service',
       serviceType: 'AI Chatbot Development',
       provider: { '@id': 'https://www.dezignloop.com/#organization' },
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'United Kingdom' }],
-      description: 'AI chatbot development for small business websites in the US and UK. Answer customer questions, capture leads and hand serious enquiries to your team. Get a quote.',
+      description: 'AI chatbot for your website: answer questions 24/7, capture name, email and phone, and hand serious enquiries to your team. Get a fixed quote.',
     },
   ],
 };
