@@ -28,7 +28,7 @@ const faqs: FAQItem[] = [
   {
     question: 'What is your pricing structure?',
     answer:
-      'We offer transparent, value-based pricing with no hidden fees:\n• Branding packages: starting from $1,500–$4,500\n• Web design & development: $2,500–$12,000+\n• Full digital growth (website + marketing): custom quote\n• Monthly retainers for SEO/social/ads: $800–$3,000+/mo\nEvery project starts with a free discovery call where we scope your needs and give a fixed-price proposal tailored to your goals.',
+      'We offer transparent, value-based pricing with no hidden fees:\n• Branding packages: starting from $1,500–$4,500\n• Web design & development: packages from $244, custom projects by quote\n• Full digital growth (website + marketing): custom quote\n• Monthly retainers for SEO/social/ads: $800–$3,000+/mo\nEvery project starts with a free discovery call where we scope your needs and give a fixed-price proposal tailored to your goals.',
   },
   {
     question: 'Why are UX and UI important?',
