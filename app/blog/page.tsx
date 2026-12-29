@@ -59,6 +59,138 @@ export default function BlogIndex() {
           {/* Articles */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             <div
+              key="ai-chatbot-for-ecommerce-website-cost-2027"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  What does an AI chatbot for ecommerce website cost in 2027? See SaaS and setup ranges, cart abandonment context, and what to keep human.
+                </p>
+                <Link
+                  href="/blog/ai-chatbot-for-ecommerce-website-cost-2027"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="ai-chatbot-for-small-business-cost-2027"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  AI Chatbot for Small Business Cost in 2027: $19 to $6,000, Explained
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  AI chatbot for small business cost in 2027 explained for USA and UK owners: SaaS from $19 a month, agency set-up ranges, hidden fees, and how to choose.
+                </p>
+                <Link
+                  href="/blog/ai-chatbot-for-small-business-cost-2027"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="answer-engine-optimization-service-cost-2027"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Answer Engine Optimization Service Cost in 2027: $249 to $6,850 a Month
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Answer engine optimization service costs in 2027 for USA and UK brands: published ranges, audit prices, retainer medians, and what to ask before you buy.
+                </p>
+                <Link
+                  href="/blog/answer-engine-optimization-service-cost-2027"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="how-to-get-cited-by-chatgpt-small-business-2027"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  How to Get Cited by ChatGPT: A Small Business Guide for 2027
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Learn how to get cited by ChatGPT in 2027 with direct answers, clear service and pricing pages, fresh content and trusted third-party mentions.
+                </p>
+                <Link
+                  href="/blog/how-to-get-cited-by-chatgpt-small-business-2027"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="shopify-cro-agency-cost-2027"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  What does a Shopify CRO agency cost in 2027? See audit and retainer ranges, payback maths on profit, and how much traffic you need before testing pays.
+                </p>
+                <Link
+                  href="/blog/shopify-cro-agency-cost-2027"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
+              key="website-design-for-orthodontists-cost-2027"
+              className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
+            >
+              <div className="p-10 md:p-12 flex flex-col justify-center">
+                <span className="inline-block mb-4 px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 w-fit">
+                  Guide
+                </span>
+                <h2 className="text-3xl font-black text-slate-900 dark:text-white mb-4">
+                  Website Design for Orthodontists: Costs and Must-Haves for 2027
+                </h2>
+                <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-8">
+                  Website design for orthodontists in 2027: realistic build and monthly costs, consultation booking, financing pages and privacy-safe forms explained.
+                </p>
+                <Link
+                  href="/blog/website-design-for-orthodontists-cost-2027"
+                  className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
+                >
+                  Read Article <ArrowRight size={20} />
+                </Link>
+              </div>
+            </div>
+            <div
               key="website-design-for-hvac-companies"
               className="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-2xl transition-all"
             >
