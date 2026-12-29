@@ -43,7 +43,7 @@ code {
 /* Custom Utility Classes */
 @layer utilities {
   .glass-nav {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
@@ -195,4 +195,148 @@ h2::after {
   height: 3px;
   background: linear-gradient(to right, #d97706, #fbbf24);
   border-radius: 999px; */
+}
+/* === Blog article typography (2026-12-30 design update) ===
+   One readable measure and rhythm for every article body, whatever
+   utility classes an individual post was generated with. */
+.blog-article {
+  max-width: 44rem;
+  margin-inline: auto;
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: #334155;
+}
+.dark .blog-article { color: #cbd5e1; }
+.blog-article > p {
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  color: inherit;
+}
+.blog-article > p:first-of-type {
+  font-size: 1.25rem;
+  line-height: 1.75;
+  color: #1e293b;
+}
+.dark .blog-article > p:first-of-type { color: #f1f5f9; }
+.blog-article > h2 {
+  display: block;
+  margin: 3rem 0 1rem;
+  font-size: clamp(1.6rem, 3.5vw, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #0f172a;
+  scroll-margin-top: 7rem;
+}
+.dark .blog-article > h2 { color: #fff; }
+.blog-article > h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.3;
+  color: #0f172a;
+  scroll-margin-top: 7rem;
+}
+.dark .blog-article > h3 { color: #fff; }
+.blog-article > h4 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+.dark .blog-article > h4 { color: #fff; }
+.blog-article a {
+  color: #0284c7;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(28, 159, 240, 0.45);
+}
+.blog-article a:hover { color: #1c9ff0; text-decoration-color: #1c9ff0; }
+.blog-article strong { color: #0f172a; font-weight: 800; }
+.dark .blog-article strong { color: #fff; }
+.blog-article > ul,
+.blog-article > ol {
+  margin: 0 0 1.75rem;
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.blog-article > ul { list-style: disc; }
+.blog-article > ol { list-style: decimal; }
+.blog-article li { font-weight: 500; padding-left: 0.25rem; }
+.blog-article li::marker { color: #1c9ff0; font-weight: 900; }
+.blog-article > blockquote {
+  margin: 2.25rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid #1c9ff0;
+  border-radius: 0 1rem 1rem 0;
+  background: #f0f9ff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+.dark .blog-article > blockquote { background: #0f172a; color: #e2e8f0; }
+.blog-article > table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 2rem 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.dark .blog-article > table { border-color: #1e293b; }
+.blog-article th {
+  background: #f8fafc;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  white-space: nowrap;
+}
+.dark .blog-article th { background: #0f172a; color: #94a3b8; }
+.blog-article td {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid #f1f5f9;
+  font-weight: 500;
+  vertical-align: top;
+}
+.dark .blog-article td { border-top-color: #1e293b; }
+.blog-article > hr {
+  margin: 2.75rem auto;
+  width: 6rem;
+  border: 0;
+  border-top: 4px solid #1c9ff0;
+  border-radius: 999px;
+}
+.blog-article img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1.5rem;
+  margin: 2rem 0;
+}
+.blog-article code {
+  background: #f1f5f9;
+  border-radius: 0.375rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.9em;
+}
+.dark .blog-article code { background: #1e293b; }
+.blog-article > pre {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border-radius: 1rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  line-height: 1.7;
 }

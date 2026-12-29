@@ -1,30 +1,26 @@
-import Link from 'next/link';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
-const moneyLinks = [
-  { href: '/services/web-design', label: 'Web design for small businesses' },
-  { href: '/services/ai-chatbot-development', label: 'AI chatbot for your website' },
-  { href: '/services/answer-engine-optimization-aeo-geo', label: 'Get cited by ChatGPT and AI search' },
-  { href: '/services/shopify-conversion-rate-optimization', label: 'Shopify CRO agency' },
-  { href: '/pricing', label: 'See fixed packages and pricing' },
-  { href: '/questionnaire', label: 'Get a straight quote in 2 minutes' },
-];
-
+/**
+ * Every blog page gets the DezignLoop navbar (top) and footer (last) from
+ * here, at template level — the same header/footer as the homepage.
+ * Individual blog pages must NOT add their own Navbar or Footer: that is
+ * how pages end up missing them or showing them twice.
+ * New blogs only write the article plus <BlogArticleTop slug="..." /> above
+ * the body and <BlogArticleEnd slug="..." /> below it (hero photo, key
+ * takeaways, related services/guides, CTA and internal links).
+ */
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      {children}
-      <nav aria-label="Related DezignLoop services" className="mx-auto max-w-4xl px-6 pb-16">
-        <h2 className="text-xl font-semibold">Next step: turn readers into enquiries</h2>
-        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-          {moneyLinks.map((link) => (
-            <li key={link.href}>
-              <Link href={link.href} className="underline underline-offset-4">
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </>
+    <div className="min-h-screen bg-gradient-to-b from-sky-100 via-white to-slate-50 text-slate-900 selection:bg-primary/20 selection:text-primary dark:from-slate-950 dark:via-slate-950 dark:to-black dark:text-white">
+      {/* Brand glow behind the header, same blue as the homepage hero */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(60rem_20rem_at_50%_-6rem,rgba(28,159,240,0.28),transparent_70%)]"
+      />
+      <Navbar />
+      <div className="relative">{children}</div>
+      <Footer />
+    </div>
   );
 }

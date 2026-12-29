@@ -1,10 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import { ArrowRight } from 'lucide-react';
-import RelatedLinks from '@/components/RelatedLinks';
-import { relatedForBlog } from '@/lib/internal-links';
+import { BlogArticleTop, BlogArticleEnd } from '@/components/BlogArticle';
 
 export const metadata: Metadata = {
   title: 'How to Improve Website Speed: A Practical Guide for Small Business Websites',
@@ -108,12 +103,11 @@ export default function BlogArticle() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <Navbar />
-      <section className="pt-40 pb-28 bg-white dark:bg-slate-950 min-h-screen">
+      <section className="pt-36 pb-20 bg-transparent min-h-screen">
         <div className="container mx-auto px-4">
 
           {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-24">
+          <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
@@ -125,50 +119,19 @@ export default function BlogArticle() {
             </p>
           </div>
 
+          <BlogArticleTop slug="how-to-improve-website-speed-small-business" />
+
           {/* Article body */}
           <div className="max-w-3xl mx-auto">
             <div
               className="blog-article [&>h2]:text-3xl [&>h2]:font-black [&>h2]:tracking-tighter [&>h2]:text-slate-900 [&>h2]:dark:text-white [&>h2]:mt-12 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-black [&>h3]:text-slate-900 [&>h3]:dark:text-white [&>h3]:mt-8 [&>h3]:mb-3 [&>p]:text-slate-500 [&>p]:dark:text-slate-400 [&>p]:font-medium [&>p]:leading-relaxed [&>p]:mb-6 [&_a]:text-primary [&_a]:font-bold [&_a]:hover:underline [&_strong]:text-slate-900 [&_strong]:dark:text-white [&_em]:text-slate-500 [&_em]:dark:text-slate-400 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol]:space-y-2 [&_li]:text-slate-500 [&_li]:dark:text-slate-400 [&_li]:font-medium [&_li]:leading-relaxed [&>hr]:my-8 [&>hr]:border-slate-200 [&>hr]:dark:border-slate-800 [&_th]:text-xs [&_th]:font-black [&_th]:uppercase [&_th]:tracking-widest [&_th]:text-slate-400 [&_th]:px-4 [&_th]:py-3 [&_th]:text-left [&_td]:px-4 [&_td]:py-3 [&_td]:text-slate-500 [&_td]:dark:text-slate-400 [&_td]:font-medium [&_td]:border-t [&_td]:border-t [&_td]:border-t [&_td]:border-slate-100 [&_td]:dark:border-slate-800"
               dangerouslySetInnerHTML={{ __html: bodyHtml }}
             />
-
-            <RelatedLinks variant="inline" {...relatedForBlog('how-to-improve-website-speed-small-business')} />
-
-            {/* CTA */}
-            <div className="relative bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 mt-12">
-              <div className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">
-                Free Strategy Session
-              </div>
-              <div className="text-2xl font-black text-primary mb-4">
-                Ready for a website that actually brings in customers?
-              </div>
-              <p className="text-slate-500 dark:text-slate-400 font-medium leading-relaxed mb-6">
-                Book a free launch strategy session and we&apos;ll map out exactly
-                what your business needs, what it should cost, and how fast it can
-                pay for itself. No pressure, no jargon.
-              </p>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 font-black text-slate-900 dark:text-white hover:text-primary transition-colors w-fit"
-              >
-                Book Your Free Strategy Session <ArrowRight size={20} />
-              </Link>
-              <p className="mt-4 text-sm text-slate-400">
-                Prefer to talk?{' '}
-                <a href="tel:+18432843078" className="text-primary font-semibold">
-                  +1 (843) 284 3078
-                </a>{' '}
-                &middot;{' '}
-                <a href="mailto:support@dezignloop.com" className="text-primary font-semibold">
-                  support@dezignloop.com
-                </a>
-              </p>
-            </div>
+            <BlogArticleEnd slug="how-to-improve-website-speed-small-business" />
           </div>
 
         </div>
       </section>
-      <Footer />
     </>
   );
 }
