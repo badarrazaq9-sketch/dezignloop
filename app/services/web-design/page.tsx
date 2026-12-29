@@ -3,15 +3,15 @@ import WebDesignClient from './WebDesignClient';
 
 
 export const metadata: Metadata = {
-  title: 'Web Design for Small Businesses | Fixed Packages',
+  title: 'Small Business Web Design From $244 | DezignLoop',
   description:
-    'Fast, mobile-friendly small business websites built to bring enquiries. Compare fixed packages, see what is included and get a free quote.',
+    'Small business web design packages from $244. Fast, mobile-friendly websites built to bring enquiries. Compare packages and get a free quote.',
   alternates: {
     canonical: 'https://www.dezignloop.com/services/web-design',
   },
   openGraph: {
-    title: 'Web Design Services – DezignLoop',
-    description: 'Custom, fast-loading, mobile-friendly websites for small businesses with fixed packages and a free quote.',
+    title: 'Small Business Web Design From $244 – DezignLoop',
+    description: 'Custom, fast-loading, mobile-friendly websites for small businesses. Packages from $244 with a free quote.',
     url: 'https://www.dezignloop.com/services/web-design',
     images: [
       {
@@ -41,7 +41,7 @@ const webDesignSchema = {
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Fast, mobile-friendly small business websites built to bring enquiries. Compare fixed packages, see what is included and get a free quote.",
+      "description": "Small business web design packages from $244. Fast, mobile-friendly websites built to bring enquiries. Compare packages and get a free quote.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -79,7 +79,7 @@ const webDesignSchema = {
       "description": "Custom, fast-loading, mobile-friendly websites built for small businesses. High-conversion designs, SEO-ready, responsive across all devices.",
       "offers": {
         "@type": "Offer",
-        "price": "999.00",
+        "price": "244.00",
         "priceCurrency": "USD",
         "availability": "https://schema.org/InStock"
       }

@@ -2,15 +2,15 @@ import type { Metadata } from 'next';
 import PricingClient from './PricingClient';
 
 export const metadata: Metadata = {
-  title: 'Website Design Pricing & Packages | DezignLoop',
+  title: 'Website Design Pricing From $244 | DezignLoop',
   description:
-    'See fixed website, logo, SEO and app packages for USA and UK small businesses. Compare what is included, then get a straight quote before we start.',
+    'Website design packages from $244, plus fixed logo, SEO and app packages for USA and UK small businesses. Compare inclusions, then get a straight quote.',
   alternates: {
     canonical: 'https://www.dezignloop.com/pricing',
   },
   openGraph: {
-    title: 'Pricing – DezignLoop Packages',
-    description: 'Affordable digital services for small businesses. Clear pricing, no surprises.',
+    title: 'Website Design Pricing From $244 – DezignLoop',
+    description: 'Website design packages from $244 for small businesses. Clear pricing, no surprises.',
     url: 'https://www.dezignloop.com/pricing',
     images: [
       {
@@ -37,7 +37,7 @@ const pricingSchema = {
       "about": {
         "@id": "https://www.dezignloop.com/#organization"
       },
-      "description": "Transparent pricing for web design, branding, SEO, mobile apps, and social media marketing. Fixed packages for small businesses, with a straight quote before work starts.",
+      "description": "Transparent pricing for web design from $244, branding, SEO, mobile apps, and social media marketing. Fixed packages for small businesses, with a straight quote before work starts.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
         "itemListElement": [
@@ -63,8 +63,8 @@ const pricingSchema = {
           "@type": "Offer",
           "position": 1,
           "name": "Web Design & Development",
-          "description": "High-converting websites built for small businesses",
-          "price": "349.00",
+          "description": "High-converting websites built for small businesses, packages from $244",
+          "price": "244.00",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
           "offeredBy": {

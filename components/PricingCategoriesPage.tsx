@@ -52,7 +52,7 @@ const PRICING_CATEGORIES: PricingCategoriesType = {
  "Web Design": [
   {
     name: "Basic",
-    price: "$199",
+    price: "$244",
     description: "Entry-level option for simple online presence with quick turnaround.",
     features: [
       "3 Page Website",
