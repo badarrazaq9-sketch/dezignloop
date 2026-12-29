@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -39,7 +37,6 @@ export const metadata: Metadata = {
 export default function BlogIndex() {
   return (
     <>
-      <Navbar />
       <section className="pt-40 pb-28 bg-white dark:bg-slate-950 min-h-screen">
         <div className="container mx-auto px-4">
 
@@ -2654,7 +2651,6 @@ export default function BlogIndex() {
 
         </div>
       </section>
-      <Footer />
     </>
   );
 }

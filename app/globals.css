@@ -43,7 +43,7 @@ code {
 /* Custom Utility Classes */
 @layer utilities {
   .glass-nav {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }

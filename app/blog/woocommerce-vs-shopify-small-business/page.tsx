@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { ArrowRight } from 'lucide-react';
 import RelatedLinks from '@/components/RelatedLinks';
 import { relatedForBlog } from '@/lib/internal-links';
@@ -195,7 +193,6 @@ export default function BlogArticle() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <Navbar />
       <section className="pt-40 pb-28 bg-white dark:bg-slate-950 min-h-screen">
         <div className="container mx-auto px-4">
 
@@ -255,7 +252,6 @@ export default function BlogArticle() {
 
         </div>
       </section>
-      <Footer />
     </>
   );
 }
