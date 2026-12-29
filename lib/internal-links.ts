@@ -22,6 +22,12 @@ export const SERVICE_TITLES: Record<string, string> = {
   "ebook-services": "eBook Services"
 };
 export const BLOG_TITLES: Record<string, string> = {
+  "website-design-for-orthodontists-cost-2027": "Website Design for Orthodontists: Costs and Must-Haves for 2027",
+  "shopify-cro-agency-cost-2027": "Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget",
+  "how-to-get-cited-by-chatgpt-small-business-2027": "How to Get Cited by ChatGPT: A Small Business Guide for 2027",
+  "answer-engine-optimization-service-cost-2027": "Answer Engine Optimization Service Cost in 2027: $249 to $6,850 a Month",
+  "ai-chatbot-for-small-business-cost-2027": "AI Chatbot for Small Business Cost in 2027: $19 to $6,000, Explained",
+  "ai-chatbot-for-ecommerce-website-cost-2027": "AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores",
   "ai-website-builder-vs-hiring-a-web-designer": "AI Website Builder vs Hiring a Web Designer: What Is Right for You?",
   "avatar-fire-and-ash-immersive-website-experience": "Avatar: Fire and Ash and the Art of Building a Website People Step Inside",
   "avengers-doomsday-website-teamwork-lessons": "Avengers: Doomsday-Level Teamwork: What It Takes to Build a Website That Works as One",
@@ -132,6 +138,7 @@ const POOLS: Record<string, string[]> = {
     "how-to-increase-website-conversion-rate-small-business"
   ],
   "cost": [
+    "ai-chatbot-for-small-business-cost-2027",
     "how-much-does-a-logo-cost-small-business",
     "how-much-does-a-website-cost-2027",
     "how-much-does-a-website-cost-small-business-2026",
@@ -142,6 +149,8 @@ const POOLS: Record<string, string[]> = {
     "website-redesign-cost-small-business-2026"
   ],
   "ecommerce": [
+    "shopify-cro-agency-cost-2027",
+    "ai-chatbot-for-ecommerce-website-cost-2027",
     "how-much-does-a-shopify-website-cost-2026",
     "how-much-does-an-ecommerce-website-cost-2026",
     "how-to-start-selling-online-small-business",
@@ -150,6 +159,8 @@ const POOLS: Record<string, string[]> = {
     "wordpress-vs-shopify-vs-squarespace"
   ],
   "seo": [
+    "how-to-get-cited-by-chatgpt-small-business-2027",
+    "answer-engine-optimization-service-cost-2027",
     "how-much-does-seo-cost-small-business-2027",
     "how-to-get-more-google-reviews-small-business",
     "local-seo-playbook-2026",
@@ -158,6 +169,7 @@ const POOLS: Record<string, string[]> = {
     "why-is-my-website-not-showing-on-google"
   ],
   "industry": [
+    "website-design-for-orthodontists-cost-2027",
     "website-design-for-accountants",
     "website-design-for-auto-repair-shops",
     "website-design-for-car-dealerships",
@@ -251,6 +263,12 @@ const rotate = <T,>(items: T[], seed: string): T =>
   items[[...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % items.length];
 
 const BLOG_SERVICE_OVERRIDES: Record<string, string[]> = {
+  'ai-chatbot-for-small-business-cost-2027': ['ai-chatbot-development', 'web-design'],
+  'ai-chatbot-for-ecommerce-website-cost-2027': ['ai-chatbot-development', 'ecommerce-web-development'],
+  'answer-engine-optimization-service-cost-2027': ['answer-engine-optimization-aeo-geo', 'search-engine-optimization-seo'],
+  'how-to-get-cited-by-chatgpt-small-business-2027': ['answer-engine-optimization-aeo-geo', 'search-engine-optimization-seo'],
+  'shopify-cro-agency-cost-2027': ['shopify-conversion-rate-optimization', 'ecommerce-web-development'],
+  'website-design-for-orthodontists-cost-2027': ['web-design', 'search-engine-optimization-seo'],
   'how-much-does-a-logo-cost-small-business': ['logo-design', 'branding', 'mascot-logo', 'ThreeDlogo'],
   'website-redesign-cost-small-business-2026': ['website-redesign', 'web-design'],
   'website-redesign-checklist-2027': ['website-redesign', 'web-design'],
