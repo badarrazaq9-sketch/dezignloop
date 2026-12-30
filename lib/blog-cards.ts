@@ -3,6 +3,36 @@
 export type BlogCard = { slug: string; title: string; description: string; learn: string };
 export const BLOG_CARDS: BlogCard[] = [
   {
+    "slug": "ai-chatbot-for-real-estate-agents-cost-2027",
+    "title": "AI Chatbot for Real Estate Agents Cost in 2027: What Drives the Quote",
+    "description": "Wondering about ai chatbot for real estate agents cost? See what drives the price, what a good chatbot should do, and how to get a clear quote before you buy.",
+    "learn": ""
+  },
+  {
+    "slug": "website-design-for-solar-companies-cost-2027",
+    "title": "Website Design for Solar Companies Cost in 2027: Build a Site That Books Surveys",
+    "description": "Checking website design for solar companies cost? Learn what drives the quote, which pages turn visitors into survey bookings, and what to ask before you sign.",
+    "learn": ""
+  },
+  {
+    "slug": "website-design-for-home-care-agencies-cost-2027",
+    "title": "Website Design for Home Care Agencies Cost in 2027: Earn Family Trust Online",
+    "description": "Researching website design for home care agencies cost? See what drives the quote, what families need to read before enquiring, and how to choose a web partner.",
+    "learn": ""
+  },
+  {
+    "slug": "website-design-for-solicitors-cost-2027",
+    "title": "Website Design for Solicitors Cost in 2027: A UK Guide to Better Enquiries",
+    "description": "Checking website design for solicitors cost in the UK? Learn what drives the quote, what clients need before instructing you, and how to compare web partners fairly.",
+    "learn": ""
+  },
+  {
+    "slug": "website-design-for-property-management-companies-cost-2027",
+    "title": "Website Design for Property Management Companies Cost in 2027: Win Landlords Online",
+    "description": "Researching website design for property management companies cost? See what drives the quote, what landlords and tenants need, and how to get a website that wins instructions.",
+    "learn": ""
+  },
+  {
     "slug": "ai-chatbot-for-ecommerce-website-cost-2027",
     "title": "AI Chatbot for Ecommerce Website Cost in 2027: Budget Guide for Online Stores",
     "description": "What does an AI chatbot for ecommerce website cost in 2027? See SaaS and setup ranges, cart abandonment context, and what to keep human.",
