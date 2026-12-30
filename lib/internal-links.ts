@@ -24,6 +24,11 @@ export const SERVICE_TITLES: Record<string, string> = {
   "ebook-services": "eBook Services"
 };
 export const BLOG_TITLES: Record<string, string> = {
+  "ai-chatbot-for-real-estate-agents-cost-2027": "AI Chatbot for Real Estate Agents Cost in 2027: What Drives the Quote",
+  "website-design-for-solar-companies-cost-2027": "Website Design for Solar Companies Cost in 2027: Build a Site That Books Surveys",
+  "website-design-for-home-care-agencies-cost-2027": "Website Design for Home Care Agencies Cost in 2027: Earn Family Trust Online",
+  "website-design-for-solicitors-cost-2027": "Website Design for Solicitors Cost in 2027: A UK Guide to Better Enquiries",
+  "website-design-for-property-management-companies-cost-2027": "Website Design for Property Management Companies Cost in 2027: Win Landlords Online",
   "website-design-for-orthodontists-cost-2027": "Website Design for Orthodontists: Costs and Must-Haves for 2027",
   "shopify-cro-agency-cost-2027": "Shopify CRO Agency Cost in 2027: What USA and UK Stores Should Budget",
   "how-to-get-cited-by-chatgpt-small-business-2027": "How to Get Cited by ChatGPT: A Small Business Guide for 2027",
@@ -140,6 +145,7 @@ const POOLS: Record<string, string[]> = {
     "how-to-increase-website-conversion-rate-small-business"
   ],
   "cost": [
+    "ai-chatbot-for-real-estate-agents-cost-2027",
     "ai-chatbot-for-small-business-cost-2027",
     "how-much-does-a-logo-cost-small-business",
     "how-much-does-a-website-cost-2027",
@@ -171,6 +177,10 @@ const POOLS: Record<string, string[]> = {
     "why-is-my-website-not-showing-on-google"
   ],
   "industry": [
+    "website-design-for-solar-companies-cost-2027",
+    "website-design-for-home-care-agencies-cost-2027",
+    "website-design-for-solicitors-cost-2027",
+    "website-design-for-property-management-companies-cost-2027",
     "website-design-for-orthodontists-cost-2027",
     "website-design-for-accountants",
     "website-design-for-auto-repair-shops",
@@ -267,6 +277,11 @@ const rotate = <T,>(items: T[], seed: string): T =>
   items[[...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % items.length];
 
 const BLOG_SERVICE_OVERRIDES: Record<string, string[]> = {
+  'ai-chatbot-for-real-estate-agents-cost-2027': ['ai-chatbot-development', 'lead-generation'],
+  'website-design-for-solar-companies-cost-2027': ['web-design', 'landing-page-design'],
+  'website-design-for-home-care-agencies-cost-2027': ['web-design', 'search-engine-optimization-seo'],
+  'website-design-for-solicitors-cost-2027': ['web-design', 'answer-engine-optimization-aeo-geo'],
+  'website-design-for-property-management-companies-cost-2027': ['web-design', 'ai-chatbot-development'],
   'ai-chatbot-for-small-business-cost-2027': ['ai-chatbot-development', 'web-design'],
   'ai-chatbot-for-ecommerce-website-cost-2027': ['ai-chatbot-development', 'ecommerce-web-development'],
   'answer-engine-optimization-service-cost-2027': ['answer-engine-optimization-aeo-geo', 'search-engine-optimization-seo'],
