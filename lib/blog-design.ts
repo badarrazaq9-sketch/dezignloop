@@ -47,10 +47,10 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
     label: 'Costs & Pricing',
   },
   branding: {
-    src: 'https://images.pexels.com/photos/17845/pexels-photo-17845.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'A hand reviewing logo design concepts printed on paper',
-    credit: 'Roman Pohorecki',
-    source: 'https://www.pexels.com/photo/hand-on-top-of-paper-17845/',
+    src: 'https://images.pexels.com/photos/285814/pexels-photo-285814.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    alt: 'A laptop and monitors showing a design in progress on a studio desk',
+    credit: 'Tranmautritam',
+    source: 'https://www.pexels.com/photo/macbook-pro-displaying-website-version-2-on-table-285814/',
     label: 'Branding',
   },
   restaurant: {
