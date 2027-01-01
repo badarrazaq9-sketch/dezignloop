@@ -78,15 +78,15 @@ export default function BlogArticle() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <section className="pt-36 pb-20 bg-transparent min-h-screen">
+      <section className="pt-44 pb-20 bg-transparent min-h-screen">
         <div className="container mx-auto px-4">
-          <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="text-center max-w-5xl mx-auto mb-10">
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">Guides</span>
             <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Website Design for Solar Companies Cost in 2027: <span className="gradient-text">Build a Site That Books Surveys</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">Checking website design for solar companies cost? Learn what drives the quote, which pages turn visitors into survey bookings, and what to ask before you sign.</p>
           </div>
           <BlogArticleTop slug="website-design-for-solar-companies-cost-2027" />
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <div
               className="blog-article [&>h2]:text-3xl [&>h2]:font-black [&>h2]:tracking-tighter [&>h2]:text-slate-900 [&>h2]:dark:text-white [&>h2]:mt-12 [&>h2]:mb-4 [&>h3]:text-xl [&>h3]:font-black [&>h3]:text-slate-900 [&>h3]:dark:text-white [&>h3]:mt-8 [&>h3]:mb-3 [&>p]:text-slate-500 [&>p]:dark:text-slate-400 [&>p]:font-medium [&>p]:leading-relaxed [&>p]:mb-6 [&_a]:text-primary [&_a]:font-bold [&_a]:hover:underline [&_strong]:text-slate-900 [&_strong]:dark:text-white [&_em]:text-slate-500 [&_em]:dark:text-slate-400 [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:mb-6 [&>ul]:space-y-2 [&>ol]:list-decimal [&>ol]:pl-6 [&>ol]:mb-6 [&>ol]:space-y-2 [&_li]:text-slate-500 [&_li]:dark:text-slate-400 [&_li]:font-medium [&_li]:leading-relaxed [&>hr]:my-8 [&>hr]:border-slate-200 [&>hr]:dark:border-slate-800"
               dangerouslySetInnerHTML={{ __html: bodyHtml }}

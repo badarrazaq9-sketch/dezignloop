@@ -20,7 +20,7 @@ export function BlogArticleTop({ slug }: { slug: string }) {
   const image = blogImageForSlug(slug);
   const takeaways = BLOG_TAKEAWAYS[slug] ?? [];
   return (
-    <div className="mx-auto mb-12 max-w-4xl">
+    <div className="mx-auto mb-12 max-w-5xl">
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1 text-sm font-bold text-slate-500 dark:text-slate-400">
         <Link href="/" className="hover:text-primary">Home</Link>
         <ChevronRight size={16} aria-hidden />
@@ -83,7 +83,7 @@ export function BlogArticleEnd({ slug }: { slug: string }) {
   });
 
   return (
-    <div className="mx-auto mt-16 max-w-4xl">
+    <div className="mx-auto mt-16 max-w-5xl">
       {/* Related services */}
       <section aria-label="Related DezignLoop services" className="rounded-[2rem] border border-slate-200 bg-slate-50 p-7 dark:border-slate-800 dark:bg-slate-900 md:p-9">
         <h2 className="mb-2 text-2xl font-black tracking-tight text-slate-900 dark:text-white">

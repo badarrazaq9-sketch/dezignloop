@@ -200,7 +200,7 @@ h2::after {
    One readable measure and rhythm for every article body, whatever
    utility classes an individual post was generated with. */
 .blog-article {
-  max-width: 44rem;
+  max-width: 56rem;
   margin-inline: auto;
   font-size: 1.125rem;
   line-height: 1.85;
