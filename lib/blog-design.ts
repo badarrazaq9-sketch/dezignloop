@@ -172,6 +172,10 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
 export function blogImageForSlug(slug: string): BlogImage {
   const s = slug.toLowerCase();
   const pick = (key: string) => BLOG_IMAGES[key];
+  // Exact-slug overrides so neighbouring Keep reading cost cards differ.
+  if (s === 'how-much-does-a-website-cost-2027') return pick('cost');
+  if (s === 'how-much-does-a-website-cost-small-business-2026') return pick('small-business');
+  if (s === 'how-much-does-a-wordpress-website-cost-2026') return pick('web-design');
   if (/dental|dentist|orthodontist|chiropractor|therapist|physical-therapist|urgent-care|clinic/.test(s)) return pick('healthcare');
   if (/home-services/.test(s)) return pick('home-services');
   if (/coffee-shop/.test(s)) return pick('restaurant');
