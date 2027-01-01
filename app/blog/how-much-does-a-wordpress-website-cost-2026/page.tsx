@@ -79,9 +79,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              How Much Does a WordPress Website Cost in 2026?
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">How Much Does a <span className="gradient-text">WordPress Website Cost in 2026?</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               How much does a WordPress website cost in 2026? Honest build and running ranges for small businesses, what drives the price, and how to judge a quote.
             </p>

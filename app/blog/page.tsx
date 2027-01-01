@@ -48,8 +48,8 @@ export default function BlogIndex() {
             <span className="mb-4 block text-xs font-black uppercase tracking-[0.2em] text-primary">
               Blog
             </span>
-            <h1 className="mb-6 text-4xl font-black tracking-tighter text-slate-900 dark:text-white md:text-6xl">
-              Guides &amp; Playbooks
+            <h1 className="mb-6 text-5xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white md:text-7xl">
+              Guides &amp;<br /> <span className="gradient-text">Playbooks</span>
             </h1>
             <p className="mb-8 text-lg font-medium leading-relaxed text-slate-500 dark:text-slate-400">
               Practical guides for US small businesses &mdash; websites, SEO, and

@@ -150,9 +150,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              How Much Does a Website Cost in 2027?
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">How Much Does a <span className="gradient-text">Website Cost in 2027?</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               How much does a website cost in 2027? Real price ranges for a DIY build, freelancer and agency website, what drives the cost, and the hidden extras to budget for.
             </p>

@@ -79,9 +79,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Website Design for Locksmiths: Win 24/7 Winter Emergency Calls Without Wasting Money
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Website Design for Locksmiths: <span className="gradient-text">Win 24/7 Winter Emergency Calls Without Wasting Money</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Website design for locksmiths that wins winter lockout calls with click to call, honest prices, licence proof and real 2026 website costs from template to agency.
             </p>

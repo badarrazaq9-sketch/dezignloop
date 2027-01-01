@@ -79,9 +79,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Website Design for Car Dealerships: Turn January Shoppers Into Test Drives
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Website Design for Car Dealerships: <span className="gradient-text">Turn January Shoppers Into Test Drives</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Website design for car dealerships that helps January buyers search stock, check finance honestly and book a test drive with confidence.
             </p>

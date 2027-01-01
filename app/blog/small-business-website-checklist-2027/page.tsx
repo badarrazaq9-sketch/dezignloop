@@ -110,9 +110,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Small Business Website Checklist 2027: What Your Site Needs
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Small Business Website Checklist 2027: <span className="gradient-text">What Your Site Needs</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               A practical small business website checklist for 2027: clear pages, easy contact, mobile speed, local details, reviews, accessibility, security and being readable by AI search.
             </p>

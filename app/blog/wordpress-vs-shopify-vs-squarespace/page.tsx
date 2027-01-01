@@ -83,9 +83,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              WordPress vs Shopify vs Squarespace (2026): Which Fits Your Business?
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">WordPress vs Shopify vs Squarespace (2026): <span className="gradient-text">Which Fits Your Business?</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Compare WordPress, Shopify and Squarespace on cost, ease of use, selling online and SEO, then choose the platform that fits your small business in 2026.
             </p>

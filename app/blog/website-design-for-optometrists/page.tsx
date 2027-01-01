@@ -79,9 +79,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Website Design for Optometrists: Costs, January Benefits and More Booked Eye Exams
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Website Design for Optometrists: <span className="gradient-text">Costs, January Benefits and More Booked Eye Exams</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Website design for optometrists explained with real 2026 costs, January vision benefit resets, online eye exam booking and insurance pages that turn searches into patients.
             </p>

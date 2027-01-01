@@ -111,9 +111,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              How to Improve Website Speed: A Practical Guide for Small Business Websites
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">How to Improve Website Speed: <span className="gradient-text">A Practical Guide for Small Business Websites</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               How to improve website speed: measure it properly, fix the images, scripts, fonts and hosting that slow most small business sites down, and keep it fast.
             </p>

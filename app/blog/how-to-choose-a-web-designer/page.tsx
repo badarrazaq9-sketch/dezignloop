@@ -83,9 +83,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              How to Choose a Web Designer: 12 Questions to Ask Before You Hire
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">How to Choose a Web Designer: <span className="gradient-text">12 Questions to Ask Before You Hire</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               How to choose a web designer for your small business: the 12 questions to ask, what good answers sound like, red flags, and freelancer vs agency explained.
             </p>
