@@ -22,7 +22,7 @@ export default function BlogEnhancements() {
       const cta = document.createElement('div');
       cta.setAttribute('data-mid-cta', '1');
       cta.className = 'my-10 rounded-[1.75rem] bg-gradient-to-br from-sky-500 to-blue-700 p-7 text-white md:p-9';
-      cta.innerHTML = '<p class="mb-2 text-xs font-black uppercase tracking-[0.2em] text-sky-100">Free strategy session</p><p class="mb-5 text-2xl font-black tracking-tight">Want this done for your business?</p><a href="/contact" class="inline-flex rounded-full bg-white px-6 py-3 font-black text-blue-700">Schedule your free call</a>';
+      cta.innerHTML = '<p class="mb-2 text-xs font-black uppercase tracking-[0.2em] text-sky-100">Free strategy session</p><p class="mb-5 text-2xl font-black tracking-tight">Want this done for your business?</p><a href="#booking-form" class="inline-flex rounded-full bg-white px-6 py-3 font-black text-blue-700">Schedule your free call</a>';
       heads[Math.floor(heads.length / 2)].before(cta);
     }
   }, []);

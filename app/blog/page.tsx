@@ -58,7 +58,7 @@ export default function BlogIndex() {
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/questionnaire"
+                href="#booking-form"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-black text-white transition-opacity hover:opacity-90"
               >
                 Get a straight quote in 2 minutes <ArrowRight size={18} aria-hidden />
@@ -159,7 +159,7 @@ export default function BlogIndex() {
               <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-black text-white transition-colors hover:border-primary hover:text-sky-300">
                 Contact us
               </Link>
-              <Link href="/questionnaire" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-black text-white transition-colors hover:border-primary hover:text-sky-300">
+              <Link href="#booking-form" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-black text-white transition-colors hover:border-primary hover:text-sky-300">
                 Get a straight quote in 2 minutes
               </Link>
             </div>
