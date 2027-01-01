@@ -7,6 +7,7 @@ import { relatedForBlog } from '@/lib/internal-links';
 import KeepReadingSlider from '@/components/KeepReadingSlider';
 import BlogEnhancements from '@/components/BlogEnhancements';
 import BlogPricingSlider from '@/components/BlogPricingSlider';
+import BlogServicesSlider from '@/components/BlogServicesSlider';
 
 /**
  * Shared blog article template pieces (2026-12-30 design update).
@@ -79,36 +80,7 @@ export function BlogArticleEnd({ slug }: { slug: string }) {
 
   return (
     <div className="mx-auto mt-16 max-w-5xl">
-      {/* Related services */}
-      <section aria-label="Related DezignLoop services" className="rounded-[2rem] border border-slate-200 bg-slate-50 p-7 dark:border-slate-800 dark:bg-slate-900 md:p-9">
-        <h2 className="mb-2 text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-          Related services
-        </h2>
-        <p className="mb-6 font-medium text-slate-500 dark:text-slate-400">
-          Want this done for your business instead of doing it yourself?
-        </p>
-        <ul className="flex flex-wrap gap-3">
-          {related.services.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 font-black text-slate-900 transition-colors hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-              >
-                {link.label} <ArrowRight size={16} aria-hidden />
-              </Link>
-            </li>
-          ))}
-          <li>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 font-black text-slate-900 transition-colors hover:border-primary hover:text-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-            >
-              All services <ArrowRight size={16} aria-hidden />
-            </Link>
-          </li>
-        </ul>
-      </section>
-
+      <BlogServicesSlider slug={slug} />
       <BlogPricingSlider slug={slug} />
       {relatedBlogs.length > 0 && <KeepReadingSlider posts={relatedBlogs} />}
 
