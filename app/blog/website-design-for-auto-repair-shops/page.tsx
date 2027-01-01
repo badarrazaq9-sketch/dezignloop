@@ -79,9 +79,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Website Design for Auto Repair Shops: Turn Breakdown Searches into Booked Bays
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Website Design for Auto Repair Shops: <span className="gradient-text">Turn Breakdown Searches into Booked Bays</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Website design for auto repair shops explained, with 2026 market costs, service and estimate pages, online booking and reviews that fill your bays.
             </p>

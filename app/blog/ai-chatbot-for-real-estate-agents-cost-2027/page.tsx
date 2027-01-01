@@ -80,7 +80,7 @@ export default function BlogArticle() {
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">Guides</span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">AI Chatbot for Real Estate Agents Cost in 2027: What Drives the Quote</h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">AI Chatbot for Real Estate Agents Cost in 2027: <span className="gradient-text">What Drives the Quote</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">Wondering about ai chatbot for real estate agents cost? See what drives the price, what a good chatbot should do, and how to get a clear quote before you buy.</p>
           </div>
           <BlogArticleTop slug="ai-chatbot-for-real-estate-agents-cost-2027" />

@@ -107,9 +107,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Avatar: Fire and Ash and the Art of Building a Website People Step Inside
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Avatar: <span className="gradient-text">Fire and Ash and the Art of Building a Website People Step Inside</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Avatar: Fire and Ash shows what an immersive world feels like. The same craft applies to websites: a world visitors step inside, explore, and remember.
             </p>

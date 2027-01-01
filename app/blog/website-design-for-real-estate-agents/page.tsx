@@ -103,9 +103,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Website Design for Real Estate Agents: Costs, IDX and Lead Capture in 2026
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Website Design for Real Estate Agents: <span className="gradient-text">Costs, IDX and Lead Capture in 2026</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Website design for real estate agents explained: 2026 platform, IDX and custom build costs, plus the pages and lead capture that turn visits into buyers and sellers.
             </p>

@@ -110,9 +110,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              SEO Trends 2027: What Small Businesses Need to Know
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">SEO Trends 2027: <span className="gradient-text">What Small Businesses Need to Know</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               SEO trends 2027 for small businesses: AI Overviews and AI Mode, zero-click searches, E-E-A-T and original expertise, and local search, with practical steps to take now.
             </p>

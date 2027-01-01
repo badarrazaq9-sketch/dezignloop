@@ -79,9 +79,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              How Much Does SEO Cost for Small Business in 2027?
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">How Much Does SEO Cost <span className="gradient-text">for Small Business in 2027?</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               How much does SEO cost for small business in 2027? Most pay $1,000 to $2,500 a month. See retainers, hourly rates and red flags.
             </p>

@@ -191,9 +191,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Shopify vs WordPress for Small Business
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Shopify vs WordPress <span className="gradient-text">for Small Business</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Shopify vs WordPress: which is best for your small business? Honest 2026 comparison of costs, ease of use, e-commerce power, SEO, and ownership.
             </p>

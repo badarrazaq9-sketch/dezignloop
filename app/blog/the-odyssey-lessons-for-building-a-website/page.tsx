@@ -107,9 +107,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              The Odyssey: What an Epic Journey Teaches Us About Building a Website People Remember
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">The Odyssey: <span className="gradient-text">What an Epic Journey Teaches Us About Building a Website People Remember</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               What The Odyssey teaches about building a website people remember: planning, craft, discipline and an epic journey, applied to web design that wins customers.
             </p>

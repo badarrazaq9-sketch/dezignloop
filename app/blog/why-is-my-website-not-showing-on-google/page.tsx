@@ -103,9 +103,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Why Is My Website Not Showing on Google? Fixes for Small Business
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Why Is My Website Not Showing <span className="gradient-text">on Google? Fixes for Small Business</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Why is my website not showing on Google? Work through the common causes in order: indexing, noindex settings, robots.txt, Search Console, thin pages and local ranking.
             </p>

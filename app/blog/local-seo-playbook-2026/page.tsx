@@ -83,9 +83,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              Local SEO for Small Businesses: The 2026 Playbook
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">Local SEO for Small Businesses: <span className="gradient-text">The 2026 Playbook</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               Local SEO for small businesses: the 2026 playbook. Google Business Profile, reviews, local keywords & citations — the exact steps that win nearby customers.
             </p>

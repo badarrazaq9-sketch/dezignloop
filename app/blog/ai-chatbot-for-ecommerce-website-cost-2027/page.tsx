@@ -89,9 +89,7 @@ export default function BlogArticle() {
             <span className="text-primary font-black uppercase tracking-[0.2em] text-xs mb-4 block">
               Guides
             </span>
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-slate-900 dark:text-white mb-6">
-              AI Chatbot for Ecommerce Cost 2027: Budget Guide
-            </h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter leading-[0.95] text-slate-900 dark:text-white mb-6">AI Chatbot for Ecommerce Cost 2027: <span className="gradient-text">Budget Guide</span></h1>
             <p className="text-slate-500 dark:text-slate-400 text-lg">
               What does an AI chatbot for ecommerce website cost in 2027? See SaaS and setup ranges, cart abandonment context, and what to keep human.
             </p>
