@@ -86,11 +86,17 @@ export function BlogArticleEnd({ slug }: { slug: string }) {
         <BlogServicesSlider slug={slug} />
         <BlogPricingSlider slug={slug} />
       </div>
-      <TestimonialsSection />
+      {/* Full-bleed breakout: same width as homepage/other pages, not the
+          narrow article column (Muzammil 2027-01-01). */}
+      <div className="relative left-1/2 w-screen -translate-x-1/2">
+        <TestimonialsSection />
+      </div>
       <div className="mx-auto max-w-5xl">
         {relatedBlogs.length > 0 && <KeepReadingSlider posts={relatedBlogs} />}
       </div>
-      <BookingSection />
+      <div className="relative left-1/2 w-screen -translate-x-1/2">
+        <BookingSection />
+      </div>
     </>
   );
 }
