@@ -6,6 +6,7 @@ import { BLOG_CARDS, BLOG_TAKEAWAYS } from '@/lib/blog-cards';
 import { relatedForBlog } from '@/lib/internal-links';
 import KeepReadingSlider from '@/components/KeepReadingSlider';
 import BlogEnhancements from '@/components/BlogEnhancements';
+import BlogPricingSlider from '@/components/BlogPricingSlider';
 
 /**
  * Shared blog article template pieces (2026-12-30 design update).
@@ -108,6 +109,7 @@ export function BlogArticleEnd({ slug }: { slug: string }) {
         </ul>
       </section>
 
+      <BlogPricingSlider slug={slug} />
       {relatedBlogs.length > 0 && <KeepReadingSlider posts={relatedBlogs} />}
 
     </div>
