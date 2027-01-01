@@ -3,6 +3,72 @@
 export type BlogCard = { slug: string; title: string; description: string; learn: string };
 export const BLOG_CARDS: BlogCard[] = [
   {
+    "slug": "ai-chatbot-for-dental-clinics-cost-2027",
+    "title": "AI Chatbot for Dental Clinics Cost in 2027: From $19 a Month, Explained",
+    "description": "AI chatbot for dental clinics cost in 2027 for USA and UK practices: market ranges from $19 a month, set-up fees, booking and privacy checks before you buy.",
+    "learn": ""
+  },
+  {
+    "slug": "ai-chatbot-for-home-services-cost-2027",
+    "title": "AI Chatbot for Home Services Cost 2027: Capture Jobs While You Are on Site",
+    "description": "AI chatbot for home services cost in 2027 for USA and UK trades: what drives the price, job enquiries it should capture, and checks before you buy.",
+    "learn": ""
+  },
+  {
+    "slug": "ai-chatbot-for-law-firms-cost-2027",
+    "title": "AI Chatbot for Law Firms Cost in 2027: From $19 a Month, Explained",
+    "description": "AI chatbot for law firms cost in 2027 for USA and UK firms: market ranges from $19 a month, intake and confidentiality checks, and how to compare quotes.",
+    "learn": ""
+  },
+  {
+    "slug": "ai-chatbot-for-restaurants-cost-2027",
+    "title": "AI Chatbot for Restaurants Cost 2027: Book More Tables, Miss Fewer Calls",
+    "description": "AI chatbot for restaurants cost in 2027 for USA and UK venues: what drives the price, booking and menu questions it should handle, and checks before you buy.",
+    "learn": ""
+  },
+  {
+    "slug": "answer-engine-optimization-for-local-business-cost-2027",
+    "title": "Answer Engine Optimization for Local Business Cost in 2027: What to Budget",
+    "description": "Answer engine optimization for local business cost in 2027 explained for USA and UK owners: market ranges, what drives the price, and how to get quoted fairly.",
+    "learn": ""
+  },
+  {
+    "slug": "custom-crm-development-cost-small-business-2027",
+    "title": "Custom CRM Development Cost for Small Business in 2027: What Drives the Quote",
+    "description": "Custom CRM development cost for small business in 2027 explained for USA and UK owners: market ranges, build versus subscription maths, hidden costs, and how to scope a quote.",
+    "learn": ""
+  },
+  {
+    "slug": "ecommerce-website-redesign-cost-2027",
+    "title": "Ecommerce Website Redesign Cost in 2027: What Stores Really Pay",
+    "description": "Ecommerce website redesign cost in 2027 explained for USA and UK store owners: market ranges by store size, hidden costs, and how to protect sales during a redesign.",
+    "learn": ""
+  },
+  {
+    "slug": "landing-page-design-cost-2027",
+    "title": "Landing Page Design Cost 2027: One Page That Turns Clicks Into Enquiries",
+    "description": "Landing page design cost in 2027 for USA and UK businesses: what drives the price, what a converting page must include, and how to judge a quote before you buy.",
+    "learn": ""
+  },
+  {
+    "slug": "website-design-for-coffee-shops-cost-2027",
+    "title": "Website Design for Coffee Shops Cost 2027: From $244, Built for Regulars",
+    "description": "Website design for coffee shops cost in 2027 for USA and UK caf\u00e9s: packages from $244, menu and location pages that work, and how to compare quotes.",
+    "learn": ""
+  },
+  {
+    "slug": "website-design-for-dentists-cost-2027",
+    "title": "Website Design for Dentists Cost 2027: From $244, Built to Book Patients",
+    "description": "Website design for dentists cost in 2027 for USA and UK practices: packages from $244, what drives the price, and the pages that turn searches into appointments.",
+    "learn": ""
+  },
+  {
+    "slug": "website-design-for-urgent-care-clinics-cost-2027",
+    "title": "Website Design for Urgent Care Clinics Cost in 2027: From $244 Packages to Custom Builds",
+    "description": "Website design for urgent care clinics cost in 2027 explained for USA and UK operators: market ranges, what drives the price, booking and trust features, and how to choose.",
+    "learn": ""
+  },
+  {
     "slug": "ai-chatbot-for-real-estate-agents-cost-2027",
     "title": "AI Chatbot for Real Estate Agents Cost in 2027: What Drives the Quote",
     "description": "Wondering about ai chatbot for real estate agents cost? See what drives the price, what a good chatbot should do, and how to get a clear quote before you buy.",
@@ -563,6 +629,72 @@ export const BLOG_CARDS: BlogCard[] = [
 ];
 
 export const BLOG_TAKEAWAYS: Record<string, string[]> = {
+  "ai-chatbot-for-dental-clinics-cost-2027": [
+    "What dental practices should budget in 2027",
+    "What a dental chatbot should actually do",
+    "The cost drivers behind two very different quotes",
+    "How to compare quotes fairly"
+  ],
+  "ai-chatbot-for-home-services-cost-2027": [
+    "What you are actually paying for",
+    "What a home-services chatbot should capture",
+    "The cost drivers behind two very different quotes",
+    "How to compare quotes fairly"
+  ],
+  "ai-chatbot-for-law-firms-cost-2027": [
+    "What law firms should budget in 2027",
+    "What a law firm chatbot should actually do",
+    "The cost drivers behind two very different quotes",
+    "How to compare quotes fairly"
+  ],
+  "ai-chatbot-for-restaurants-cost-2027": [
+    "What you are actually paying for",
+    "What a restaurant chatbot should handle",
+    "The cost drivers behind two very different quotes",
+    "How to compare quotes fairly"
+  ],
+  "answer-engine-optimization-for-local-business-cost-2027": [
+    "What answer engine optimisation actually is",
+    "Answer engine optimization for local business cost: market ranges",
+    "What drives the price up or down",
+    "Why AEO and SEO belong together"
+  ],
+  "custom-crm-development-cost-small-business-2027": [
+    "What the market typically charges",
+    "Build versus subscribe: the honest maths",
+    "What actually drives the quote",
+    "Hidden costs owners forget"
+  ],
+  "ecommerce-website-redesign-cost-2027": [
+    "Ecommerce website redesign cost: market ranges by store size",
+    "What actually drives the quote",
+    "Redesign for conversion, not just looks",
+    "Hidden costs owners forget"
+  ],
+  "landing-page-design-cost-2027": [
+    "Why landing page quotes vary so much",
+    "What a converting landing page must include",
+    "Landing page or full website?",
+    "How to compare landing page quotes fairly"
+  ],
+  "website-design-for-coffee-shops-cost-2027": [
+    "What a coffee shop website should cost, and why quotes differ",
+    "The pages that bring people through the door",
+    "Local search is where caf\u00e9s win",
+    "How to compare caf\u00e9 website quotes"
+  ],
+  "website-design-for-dentists-cost-2027": [
+    "What a dental website should cost, and why quotes differ",
+    "The pages that actually win patients",
+    "Local search is where the money is",
+    "How to compare dental website quotes"
+  ],
+  "website-design-for-urgent-care-clinics-cost-2027": [
+    "What the market typically charges",
+    "Why urgent care websites cost more than basic business sites",
+    "The features that earn their keep",
+    "Hidden costs and common traps"
+  ],
   "ai-chatbot-for-ecommerce-website-cost-2027": [
     "What an ai chatbot for ecommerce website costs",
     "Why fast answers matter for cart abandonment",
