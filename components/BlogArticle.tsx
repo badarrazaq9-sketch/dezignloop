@@ -43,12 +43,6 @@ export function BlogArticleTop({ slug }: { slug: string }) {
             {image.label}
           </span>
         </div>
-        <figcaption className="mt-3 text-right text-xs font-medium text-slate-400 dark:text-slate-500">
-          Photo:{' '}
-          <a href={image.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary">
-            {image.credit} via Pexels
-          </a>
-        </figcaption>
       </figure>
 
       {takeaways.length > 0 && (
