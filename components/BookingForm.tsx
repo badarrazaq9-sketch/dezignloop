@@ -338,11 +338,28 @@ export default function BookingSection() {
                           onChange={handleInputChange}
                           className="w-full px-5 py-4 rounded-2xl border-2 border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white focus:bg-white dark:focus:bg-slate-800 focus:border-primary font-bold transition"
                         >
-                          <option>Web Design</option>
-                          <option>Branding</option>
-                          <option>Custom Development</option>
-                          <option>Mobile App Development</option>
-                          <option>Growth Marketing</option>
+                          <option value="Web Design">Web Design</option>
+                          <option value="Website Redesign">Website Redesign</option>
+                          <option value="Landing Page Design">Landing Page Design</option>
+                          <option value="E-commerce Development">E-commerce Development</option>
+                          <option value="Shopify CRO">Shopify CRO</option>
+                          <option value="Logo Design">Logo Design</option>
+                          <option value="3D Logo Design">3D Logo Design</option>
+                          <option value="Mascot Logo Design">Mascot Logo Design</option>
+                          <option value="Branding">Branding</option>
+                          <option value="Mobile App Development">Mobile App Development</option>
+                          <option value="Custom Development">Custom Development</option>
+                          <option value="Enterprise Software Development">Enterprise Software Development</option>
+                          <option value="Custom CRM Development">Custom CRM Development</option>
+                          <option value="AI Chatbot Development">AI Chatbot Development</option>
+                          <option value="AEO / GEO AI Search Visibility">AEO / GEO AI Search Visibility</option>
+                          <option value="SEO">SEO</option>
+                          <option value="Lead Generation">Lead Generation</option>
+                          <option value="Social Media Marketing">Social Media Marketing</option>
+                          <option value="Video Editing">Video Editing</option>
+                          <option value="eBook Services">eBook Services</option>
+                          <option value="Growth Marketing">Growth Marketing</option>
+                          <option value="Other">Other</option>
                         </select>
                       </div>
 
