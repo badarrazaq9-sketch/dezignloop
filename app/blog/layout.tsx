@@ -1,7 +1,5 @@
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import BookingSection from '@/components/BookingForm';
-import TestimonialsSection from '@/components/TestimonialsSection';
 
 /**
  * Every blog page gets the DezignLoop navbar (top) and footer (last) from
@@ -17,8 +15,6 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
     <div className="min-h-screen bg-white text-slate-900 selection:bg-primary/20 selection:text-primary dark:bg-slate-950 dark:text-white">
       <Navbar />
       <div className="relative">{children}</div>
-      <TestimonialsSection />
-      <BookingSection />
       <Footer />
     </div>
   );

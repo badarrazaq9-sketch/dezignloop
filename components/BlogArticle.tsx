@@ -8,6 +8,8 @@ import KeepReadingSlider from '@/components/KeepReadingSlider';
 import BlogEnhancements from '@/components/BlogEnhancements';
 import BlogPricingSlider from '@/components/BlogPricingSlider';
 import BlogServicesSlider from '@/components/BlogServicesSlider';
+import TestimonialsSection from '@/components/TestimonialsSection';
+import BookingSection from '@/components/BookingForm';
 
 /**
  * Shared blog article template pieces (2026-12-30 design update).
@@ -79,11 +81,16 @@ export function BlogArticleEnd({ slug }: { slug: string }) {
   });
 
   return (
-    <div className="mx-auto mt-16 max-w-5xl">
-      <BlogServicesSlider slug={slug} />
-      <BlogPricingSlider slug={slug} />
-      {relatedBlogs.length > 0 && <KeepReadingSlider posts={relatedBlogs} />}
-
-    </div>
+    <>
+      <div className="mx-auto mt-16 max-w-5xl">
+        <BlogServicesSlider slug={slug} />
+        <BlogPricingSlider slug={slug} />
+      </div>
+      <TestimonialsSection />
+      <div className="mx-auto max-w-5xl">
+        {relatedBlogs.length > 0 && <KeepReadingSlider posts={relatedBlogs} />}
+      </div>
+      <BookingSection />
+    </>
   );
 }

@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BLOG_CARDS } from '@/lib/blog-cards';
 import { blogImageForSlug, BLOG_IMAGES } from '@/lib/blog-design';
+import TestimonialsSection from '@/components/TestimonialsSection';
+import BookingSection from '@/components/BookingForm';
 
 export const metadata: Metadata = {
   title: 'Small Business Website, SEO & Marketing Guides',
@@ -40,6 +42,7 @@ export const metadata: Metadata = {
 export default function BlogIndex() {
   const hero = BLOG_IMAGES['web-design'];
   return (
+    <>
     <section className="bg-transparent pb-24 pt-36">
       <div className="container mx-auto px-4">
         {/* Header */}
@@ -167,5 +170,8 @@ export default function BlogIndex() {
         </div>
       </div>
     </section>
+    <TestimonialsSection />
+    <BookingSection />
+    </>
   );
 }
