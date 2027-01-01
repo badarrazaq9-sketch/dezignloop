@@ -24,6 +24,17 @@ export const SERVICE_TITLES: Record<string, string> = {
   "ebook-services": "eBook Services"
 };
 export const BLOG_TITLES: Record<string, string> = {
+  "ai-chatbot-for-dental-clinics-cost-2027": "AI Chatbot for Dental Clinics Cost in 2027: From $19 a Month, Explained",
+  "ai-chatbot-for-home-services-cost-2027": "AI Chatbot for Home Services Cost 2027: Capture Jobs While You Are on Site",
+  "ai-chatbot-for-law-firms-cost-2027": "AI Chatbot for Law Firms Cost in 2027: From $19 a Month, Explained",
+  "ai-chatbot-for-restaurants-cost-2027": "AI Chatbot for Restaurants Cost 2027: Book More Tables, Miss Fewer Calls",
+  "answer-engine-optimization-for-local-business-cost-2027": "Answer Engine Optimization for Local Business Cost in 2027: What to Budget",
+  "custom-crm-development-cost-small-business-2027": "Custom CRM Development Cost for Small Business in 2027: What Drives the Quote",
+  "ecommerce-website-redesign-cost-2027": "Ecommerce Website Redesign Cost in 2027: What Stores Really Pay",
+  "landing-page-design-cost-2027": "Landing Page Design Cost 2027: One Page That Turns Clicks Into Enquiries",
+  "website-design-for-coffee-shops-cost-2027": "Website Design for Coffee Shops Cost 2027: From $244, Built for Regulars",
+  "website-design-for-dentists-cost-2027": "Website Design for Dentists Cost 2027: From $244, Built to Book Patients",
+  "website-design-for-urgent-care-clinics-cost-2027": "Website Design for Urgent Care Clinics Cost in 2027: From $244 Packages to Custom Builds",
   "ai-chatbot-for-real-estate-agents-cost-2027": "AI Chatbot for Real Estate Agents Cost in 2027: What Drives the Quote",
   "website-design-for-solar-companies-cost-2027": "Website Design for Solar Companies Cost in 2027: Build a Site That Books Surveys",
   "website-design-for-home-care-agencies-cost-2027": "Website Design for Home Care Agencies Cost in 2027: Earn Family Trust Online",
@@ -139,12 +150,18 @@ const POOLS: Record<string, string[]> = {
     "wordpress-vs-wix-small-business"
   ],
   "conversion": [
+    "landing-page-design-cost-2027",
     "how-much-does-a-landing-page-cost-2026",
     "how-to-add-online-booking-to-your-website",
     "how-to-get-more-leads-from-your-website",
     "how-to-increase-website-conversion-rate-small-business"
   ],
   "cost": [
+    "custom-crm-development-cost-small-business-2027",
+    "ai-chatbot-for-restaurants-cost-2027",
+    "ai-chatbot-for-law-firms-cost-2027",
+    "ai-chatbot-for-home-services-cost-2027",
+    "ai-chatbot-for-dental-clinics-cost-2027",
     "ai-chatbot-for-real-estate-agents-cost-2027",
     "ai-chatbot-for-small-business-cost-2027",
     "how-much-does-a-logo-cost-small-business",
@@ -157,6 +174,7 @@ const POOLS: Record<string, string[]> = {
     "website-redesign-cost-small-business-2026"
   ],
   "ecommerce": [
+    "ecommerce-website-redesign-cost-2027",
     "shopify-cro-agency-cost-2027",
     "ai-chatbot-for-ecommerce-website-cost-2027",
     "how-much-does-a-shopify-website-cost-2026",
@@ -167,6 +185,7 @@ const POOLS: Record<string, string[]> = {
     "wordpress-vs-shopify-vs-squarespace"
   ],
   "seo": [
+    "answer-engine-optimization-for-local-business-cost-2027",
     "how-to-get-cited-by-chatgpt-small-business-2027",
     "answer-engine-optimization-service-cost-2027",
     "how-much-does-seo-cost-small-business-2027",
@@ -177,6 +196,9 @@ const POOLS: Record<string, string[]> = {
     "why-is-my-website-not-showing-on-google"
   ],
   "industry": [
+    "website-design-for-urgent-care-clinics-cost-2027",
+    "website-design-for-dentists-cost-2027",
+    "website-design-for-coffee-shops-cost-2027",
     "website-design-for-solar-companies-cost-2027",
     "website-design-for-home-care-agencies-cost-2027",
     "website-design-for-solicitors-cost-2027",
@@ -277,6 +299,17 @@ const rotate = <T,>(items: T[], seed: string): T =>
   items[[...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % items.length];
 
 const BLOG_SERVICE_OVERRIDES: Record<string, string[]> = {
+  'ai-chatbot-for-dental-clinics-cost-2027': ['ai-chatbot-development', 'web-design'],
+  'ai-chatbot-for-home-services-cost-2027': ['ai-chatbot-development', 'web-design', 'lead-generation'],
+  'ai-chatbot-for-law-firms-cost-2027': ['ai-chatbot-development', 'web-design', 'lead-generation'],
+  'ai-chatbot-for-restaurants-cost-2027': ['ai-chatbot-development', 'web-design', 'lead-generation'],
+  'answer-engine-optimization-for-local-business-cost-2027': ['answer-engine-optimization-aeo-geo', 'search-engine-optimization-seo'],
+  'custom-crm-development-cost-small-business-2027': ['custom-crm-development', 'enterprise-software-development', 'custom-development'],
+  'ecommerce-website-redesign-cost-2027': ['shopify-conversion-rate-optimization', 'ecommerce-web-development', 'website-redesign'],
+  'landing-page-design-cost-2027': ['landing-page-design', 'lead-generation', 'ai-chatbot-development'],
+  'website-design-for-coffee-shops-cost-2027': ['web-design', 'ecommerce-web-development', 'ai-chatbot-development'],
+  'website-design-for-dentists-cost-2027': ['web-design', 'ai-chatbot-development', 'website-redesign'],
+  'website-design-for-urgent-care-clinics-cost-2027': ['ai-chatbot-development', 'web-design'],
   'ai-chatbot-for-real-estate-agents-cost-2027': ['ai-chatbot-development', 'lead-generation'],
   'website-design-for-solar-companies-cost-2027': ['web-design', 'landing-page-design'],
   'website-design-for-home-care-agencies-cost-2027': ['web-design', 'search-engine-optimization-seo'],
