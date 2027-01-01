@@ -6,9 +6,9 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 dark:bg-slate-950 pt-20 pb-12 border-t border-slate-200 dark:border-slate-900">
+    <footer className="bg-slate-50 dark:bg-slate-950 pt-12 pb-8 border-t border-slate-200 dark:border-slate-900">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-10">
           <div className="md:col-span-4">
             <div className="flex items-center gap-2 mb-8 group cursor-pointer">
               {/* Light mode logo */}
@@ -209,9 +209,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-12 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-slate-400 dark:text-slate-500 font-bold text-xs uppercase tracking-widest">
-            © 2019-2026 DezignLoop. All rights reserved.
+            © 2019-2027 DezignLoop. All rights reserved.
             <span className="block mt-2 normal-case tracking-normal font-medium">DezignLoop is a brand of CORETECH SOLUTIONS LTD (company number 17242506), the company behind this website. Payments may appear as CORETECH SOLUTIONS LTD on your statement.</span>
           </p>
 

@@ -1,7 +1,7 @@
 // Blog visual system (2026-12-30): every blog gets a real photo hero from
 // Pexels (free license, served from the Pexels CDN (images.pexels.com),
 // never AI-generated). Source + photographer for each file are recorded in
-// lib/blog-image-credits.md and shown as a caption under the hero.
+// lib/blog-image-credits.md. No visible photo credit on the page (Muzammil 2027-01-01).
 export type BlogImage = {
   src: string;
   alt: string;
@@ -172,7 +172,9 @@ export const BLOG_IMAGES: Record<string, BlogImage> = {
 export function blogImageForSlug(slug: string): BlogImage {
   const s = slug.toLowerCase();
   const pick = (key: string) => BLOG_IMAGES[key];
-  if (/dentist|orthodontist|chiropractor|therapist|physical-therapist/.test(s)) return pick('healthcare');
+  if (/dental|dentist|orthodontist|chiropractor|therapist|physical-therapist|urgent-care|clinic/.test(s)) return pick('healthcare');
+  if (/home-services/.test(s)) return pick('home-services');
+  if (/coffee-shop/.test(s)) return pick('restaurant');
   if (/restaurant/.test(s)) return pick('restaurant');
   if (/hotel/.test(s)) return pick('hotel');
   if (/gym|personal-trainer/.test(s)) return pick('fitness');
@@ -187,7 +189,7 @@ export function blogImageForSlug(slug: string): BlogImage {
   if (/cleaning/.test(s)) return pick('cleaning');
   if (/interior-designer/.test(s)) return pick('hotel');
   if (/contractor|electrician|plumber|hvac|home-builder|landscaper|roofing/.test(s)) return pick('home-services');
-  if (/law-firm|accountant|financial-advisor|insurance|funeral/.test(s)) return pick('professional');
+  if (/law-firm|law-firms|accountant|financial-advisor|insurance|funeral|solicitor/.test(s)) return pick('professional');
   if (/ai-chatbot|chatgpt|answer-engine|ai-website/.test(s)) return pick('ai');
   if (/shopify|ecommerce|woocommerce|selling-online/.test(s)) return pick('ecommerce');
   if (/seo|google-review|not-showing-on-google|conversion|more-leads/.test(s)) return pick('seo');
