@@ -6,9 +6,9 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-50 dark:bg-slate-950 pt-32 pb-12 border-t border-slate-200 dark:border-slate-900">
+    <footer className="bg-slate-50 dark:bg-slate-950 pt-20 pb-12 border-t border-slate-200 dark:border-slate-900">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           <div className="md:col-span-4">
             <div className="flex items-center gap-2 mb-8 group cursor-pointer">
               {/* Light mode logo */}
@@ -64,166 +64,13 @@ export default function Footer() {
               Services
             </h4>
             <ul className="space-y-4 font-bold text-slate-600 dark:text-slate-300">
-              <li>
-                <Link
-                  href="/services/web-design"
-                  className="hover:text-primary transition-colors"
-                >
-                  Web Design
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/branding"
-                  className="hover:text-primary transition-colors"
-                >
-                  Branding
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/mobile-app-development"
-                  className="hover:text-primary transition-colors"
-                >
-                  Mobile App
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/lead-generation"
-                  className="hover:text-primary transition-colors"
-                >
-                  Lead Generation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/social-media-marketing-smm"
-                  className="hover:text-primary transition-colors"
-                >
-                  Social Media Marketing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/search-engine-optimization-seo"
-                  className="hover:text-primary transition-colors"
-                >
-                  SEO
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/answer-engine-optimization-aeo-geo"
-                  className="hover:text-primary transition-colors"
-                >
-                  AEO / GEO
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ai-chatbot-development"
-                  className="hover:text-primary transition-colors"
-                >
-                  AI Chatbots
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/shopify-conversion-rate-optimization"
-                  className="hover:text-primary transition-colors"
-                >
-                  Shopify CRO
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/landing-page-design"
-                  className="hover:text-primary transition-colors"
-                >
-                  Landing Page Design
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/website-redesign"
-                  className="hover:text-primary transition-colors"
-                >
-                  Website Redesign
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/logo-design"
-                  className="hover:text-primary transition-colors"
-                >
-                  Logo Design
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ecommerce-web-development"
-                  className="hover:text-primary transition-colors"
-                >
-                  E-commerce Development
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/custom-development"
-                  className="hover:text-primary transition-colors"
-                >
-                  Custom Development
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/enterprise-software-development"
-                  className="hover:text-primary transition-colors"
-                >
-                  Enterprise Software
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/custom-crm-development"
-                  className="hover:text-primary transition-colors"
-                >
-                  Custom CRM Development
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/mascot-logo"
-                  className="hover:text-primary transition-colors"
-                >
-                  Mascot Logo Design
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ThreeDlogo"
-                  className="hover:text-primary transition-colors"
-                >
-                  3D Logo Design
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/video-editing"
-                  className="hover:text-primary transition-colors"
-                >
-                  Video Editing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ebook-services"
-                  className="hover:text-primary transition-colors"
-                >
-                  eBook Services
-                </Link>
-              </li>
+              <li><Link href="/services/web-design" className="hover:text-primary transition-colors">Web Design</Link></li>
+              <li><Link href="/services/branding" className="hover:text-primary transition-colors">Branding</Link></li>
+              <li><Link href="/services/mobile-app-development" className="hover:text-primary transition-colors">Mobile App</Link></li>
+              <li><Link href="/services/search-engine-optimization-seo" className="hover:text-primary transition-colors">SEO</Link></li>
+              <li><Link href="/services/ai-chatbot-development" className="hover:text-primary transition-colors">AI Chatbots</Link></li>
+              <li><Link href="/services/enterprise-software-development" className="hover:text-primary transition-colors">Enterprise Software</Link></li>
+              <li className="pt-2"><Link href="/services" className="text-primary hover:underline transition-colors">View all services &rarr;</Link></li>
             </ul>
           </div>
 
@@ -380,7 +227,7 @@ export default function Footer() {
               href="/terms-of-services"
               className="hover:text-slate-900 dark:hover:text-white transition-colors"
             >
-              Terms And Condtions
+              Terms and Conditions
             </Link>
 
             <Link

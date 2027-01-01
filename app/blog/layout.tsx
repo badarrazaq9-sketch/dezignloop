@@ -12,12 +12,7 @@ import Footer from '@/components/Footer';
  */
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-100 via-white to-slate-50 text-slate-900 selection:bg-primary/20 selection:text-primary dark:from-slate-950 dark:via-slate-950 dark:to-black dark:text-white">
-      {/* Brand glow behind the header, same blue as the homepage hero */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(60rem_20rem_at_50%_-6rem,rgba(28,159,240,0.28),transparent_70%)]"
-      />
+    <div className="min-h-screen bg-white text-slate-900 selection:bg-primary/20 selection:text-primary dark:bg-slate-950 dark:text-white">
       <Navbar />
       <div className="relative">{children}</div>
       <Footer />
