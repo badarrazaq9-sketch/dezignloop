@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
 import { blogImageForSlug } from '@/lib/blog-design';
 import { BLOG_CARDS, BLOG_TAKEAWAYS } from '@/lib/blog-cards';
 import { relatedForBlog } from '@/lib/internal-links';
+import KeepReadingSlider from '@/components/KeepReadingSlider';
 
 /**
  * Shared blog article template pieces (2026-12-30 design update).
@@ -73,7 +74,7 @@ export function BlogArticleTop({ slug }: { slug: string }) {
 
 export function BlogArticleEnd({ slug }: { slug: string }) {
   const related = relatedForBlog(slug);
-  const relatedBlogs = related.blogs.slice(0, 3).map((link) => {
+  const relatedBlogs = related.blogs.slice(0, 9).map((link) => {
     const cardSlug = link.href.replace('/blog/', '');
     const card = BLOG_CARDS.find((c) => c.slug === cardSlug);
     return { ...link, slug: cardSlug, image: blogImageForSlug(cardSlug), description: card?.description ?? '' };
@@ -111,103 +112,8 @@ export function BlogArticleEnd({ slug }: { slug: string }) {
         </ul>
       </section>
 
-      {/* Related guides */}
-      {relatedBlogs.length > 0 && (
-        <section aria-label="Related guides" className="mt-14">
-          <h2 className="mb-6 text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-            Keep reading
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-3">
-            {relatedBlogs.map((post) => (
-              <article
-                key={post.href}
-                className="group overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white transition-shadow hover:shadow-2xl dark:border-slate-800 dark:bg-slate-900"
-              >
-                <Link href={post.href} className="block">
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image
-                      src={post.image.src}
-                      alt={post.image.alt}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 300px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <span className="mb-2 block text-[11px] font-black uppercase tracking-widest text-primary">
-                      {post.image.label}
-                    </span>
-                    <h3 className="mb-2 font-black leading-snug text-slate-900 group-hover:text-primary dark:text-white">
-                      {post.label}
-                    </h3>
-                    {post.description && (
-                      <p className="line-clamp-3 text-sm font-medium leading-relaxed text-slate-500 dark:text-slate-400">
-                        {post.description}
-                      </p>
-                    )}
-                    <span className="mt-4 inline-flex items-center gap-2 font-black text-slate-900 dark:text-white">
-                      Read Article <ArrowRight size={16} aria-hidden />
-                    </span>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
-          <p className="mt-6 font-medium text-slate-500 dark:text-slate-400">
-            <Link href="/blog" className="font-bold text-primary hover:underline">
-              Browse all DezignLoop guides
-            </Link>
-          </p>
-        </section>
-      )}
+      {relatedBlogs.length > 0 && <KeepReadingSlider posts={relatedBlogs} />}
 
-      {/* CTA */}
-      <section className="relative mt-14 overflow-hidden rounded-[2rem] bg-slate-900 p-8 text-white md:p-12">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/30 blur-3xl" aria-hidden />
-        <div className="relative">
-          <div className="mb-2 text-xs font-bold uppercase tracking-widest text-sky-300">
-            Free Strategy Session
-          </div>
-          <h2 className="mb-4 max-w-xl text-3xl font-black tracking-tight">
-            Ready for a website that actually brings in customers?
-          </h2>
-          <p className="mb-8 max-w-xl font-medium leading-relaxed text-slate-300">
-            Book a free launch strategy session and we&apos;ll map out exactly
-            what your business needs, what it should cost, and how fast it can
-            pay for itself. No pressure, no jargon.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/questionnaire"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-black text-white transition-opacity hover:opacity-90"
-            >
-              Get a straight quote in 2 minutes <ArrowRight size={18} aria-hidden />
-            </Link>
-            <Link
-              href="/pricing"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-black text-white transition-colors hover:border-primary hover:text-sky-300"
-            >
-              See pricing
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-black text-white transition-colors hover:border-primary hover:text-sky-300"
-            >
-              Book Your Free Strategy Session
-            </Link>
-          </div>
-          <p className="mt-6 text-sm text-slate-400">
-            Prefer to talk?{' '}
-            <a href="tel:+18432843078" className="font-semibold text-sky-300">
-              +1 (843) 284 3078
-            </a>{' '}
-            &middot;{' '}
-            <a href="mailto:support@dezignloop.com" className="font-semibold text-sky-300">
-              support@dezignloop.com
-            </a>
-          </p>
-        </div>
-      </section>
     </div>
   );
 }

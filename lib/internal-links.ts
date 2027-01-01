@@ -322,7 +322,7 @@ export function relatedForBlog(slug: string): { services: InternalLink[]; blogs:
   const serviceSlugs = BLOG_SERVICE_OVERRIDES[slug] ?? [...CLUSTER_SERVICES[cluster]];
   if (cluster === 'industry') serviceSlugs.push(rotate(INDUSTRY_SECOND, slug));
   if (cluster === 'design' && !BLOG_SERVICE_OVERRIDES[slug]) serviceSlugs.push(rotate(DESIGN_SECOND, slug));
-  const blogSlugs = ring(POOLS[cluster], slug, cluster === 'industry' ? 2 : 3);
+  const blogSlugs = ring(POOLS[cluster], slug, cluster === 'industry' ? 8 : 9);
   if (cluster === 'industry') {
     blogSlugs.push(rotate(
       ['how-much-does-a-website-cost-small-business-2026', 'how-to-choose-a-web-design-agency', 'how-to-get-more-leads-from-your-website'],
