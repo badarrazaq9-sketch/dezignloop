@@ -67,6 +67,14 @@ export function BlogArticleTop({ slug }: { slug: string }) {
           </ul>
         </aside>
       )}
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#booking-form" className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 font-black text-white shadow-lg shadow-sky-200 transition hover:opacity-90 dark:shadow-black/40">
+          Get a quote <ArrowRight size={18} aria-hidden />
+        </a>
+        <Link href="/pricing" className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-7 py-3.5 font-black text-slate-900 transition hover:border-primary hover:text-primary dark:border-slate-700 dark:text-white">
+          See pricing from $244
+        </Link>
+      </div>
       <BlogEnhancements />
     </div>
   );
@@ -88,13 +96,13 @@ export function BlogArticleEnd({ slug }: { slug: string }) {
       </div>
       {/* Full-bleed breakout: same width as homepage/other pages, not the
           narrow article column (Muzammil 2027-01-01). */}
-      <div className="relative left-1/2 w-screen -translate-x-1/2">
+      <div className="relative left-1/2 w-[100dvw] max-w-[100dvw] -translate-x-1/2 overflow-x-clip">
         <TestimonialsSection />
       </div>
       <div className="mx-auto max-w-5xl">
         {relatedBlogs.length > 0 && <KeepReadingSlider posts={relatedBlogs} />}
       </div>
-      <div className="relative left-1/2 w-screen -translate-x-1/2">
+      <div className="relative left-1/2 w-[100dvw] max-w-[100dvw] -translate-x-1/2 overflow-x-clip">
         <BookingSection />
       </div>
     </>

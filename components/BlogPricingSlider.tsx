@@ -13,17 +13,20 @@ const WEB: Card[] = [
 ];
 const QUOTE: Record<string, Card[]> = {
   ai: [
+    { name: 'Basic Website', price: '$244', note: 'Real starting price from our pricing page if you also need a website.', href: '/pricing' },
     { name: 'AI Chatbot Development', price: 'Custom quote', note: 'Priced by scope, integrations and training data. Straight quote before work starts.', href: '/services/ai-chatbot-development' },
     { name: 'Answer Engine Optimization', price: 'Custom quote', note: 'AI-search visibility work scoped to your market and pages.', href: '/services/answer-engine-optimization-aeo-geo' },
     { name: 'Custom CRM Development', price: 'Custom quote', note: 'Built around your sales process, not a fixed package.', href: '/services/custom-crm-development' },
     { name: 'Enterprise Software', price: 'Custom quote', note: 'Dedicated product team for larger platforms and systems.', href: '/services/enterprise-software-development' },
   ],
   seo: [
+    { name: 'Website Redesign', price: 'From $244', note: 'Website packages start at $244 on our pricing page.', href: '/pricing' },
     { name: 'SEO Services', price: 'Custom quote', note: 'Scoped by competition, locations and pages. No invented package price.', href: '/services/search-engine-optimization-seo' },
     { name: 'Answer Engine Optimization', price: 'Custom quote', note: 'Get found in AI answers as well as Google.', href: '/services/answer-engine-optimization-aeo-geo' },
-    { name: 'Website Redesign', price: 'From $244', note: 'Website packages start at $244 on our pricing page.', href: '/pricing' },
+    { name: 'Professional Website', price: '$699', note: 'Existing website package from our pricing page.', href: '/pricing' },
   ],
   ecommerce: [
+    { name: 'Basic Website', price: '$244', note: 'Real starting price from our pricing page for a simple online presence.', href: '/pricing' },
     { name: 'E-commerce Development', price: 'Custom quote', note: 'Store scope, products and payments decide the quote.', href: '/services/ecommerce-web-development' },
     { name: 'Shopify CRO', price: 'Custom quote', note: 'Conversion work scoped to your store and traffic.', href: '/services/shopify-conversion-rate-optimization' },
     { name: 'Professional Website', price: '$699', note: 'Existing website package from our pricing page.', href: '/pricing' },
@@ -57,7 +60,10 @@ export default function BlogPricingSlider({ slug }: { slug: string }) {
             <h3 className="mb-2 font-black text-slate-900 dark:text-white">{c.name}</h3>
             <p className="mb-3 text-3xl font-black tracking-tight"><span className="gradient-text">{c.price}</span></p>
             <p className="mb-5 min-h-[4.5rem] text-sm font-medium leading-relaxed text-slate-500 dark:text-slate-400">{c.note}</p>
-            <Link href={c.href} className="inline-flex items-center gap-2 font-black text-primary hover:underline">See details <ArrowRight size={16} /></Link>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href="#booking-form" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-black text-white hover:opacity-90">Get a quote <ArrowRight size={16} /></a>
+              <Link href={c.href} className="inline-flex items-center gap-2 font-black text-primary hover:underline">See details</Link>
+            </div>
           </article>
         ))}
       </div>
