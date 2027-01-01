@@ -5,6 +5,7 @@ import { blogImageForSlug } from '@/lib/blog-design';
 import { BLOG_CARDS, BLOG_TAKEAWAYS } from '@/lib/blog-cards';
 import { relatedForBlog } from '@/lib/internal-links';
 import KeepReadingSlider from '@/components/KeepReadingSlider';
+import BlogEnhancements from '@/components/BlogEnhancements';
 
 /**
  * Shared blog article template pieces (2026-12-30 design update).
@@ -68,6 +69,7 @@ export function BlogArticleTop({ slug }: { slug: string }) {
           </ul>
         </aside>
       )}
+      <BlogEnhancements />
     </div>
   );
 }
